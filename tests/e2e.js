@@ -7,20 +7,35 @@ const assert = require('assert');
 const mock = require('./mock-fylo');
 
 const SRC = path.resolve(__dirname, '..');
+const SHOTS = path.join(__dirname, 'shots');
 let step = 0;
 const ok = (m) => console.log(`  ✓ ${++step}. ${m}`);
 
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const PAGE_HTML = '<!DOCTYPE html><html><head><title>Coffee page</title></head><body><h1>Coffee &amp; Co</h1></body></html>';
 const CHAT = `<!DOCTYPE html><html><head><title>Coffee page - Claude</title></head><body><main>
 <div data-test-render-count="1"><div data-testid="user-message"><p>Make me a landing page for my café, one HTML file.</p></div></div>
 <div data-test-render-count="2"><div class="font-claude-response">
-  <div class="standard-markdown"><p>Here is your landing page for the café.</p><pre><code class="language-html">${PAGE_HTML.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code></pre></div>
+  <div class="standard-markdown"><p>Here is your landing page for the café.</p>
+    <div data-testid="code-block"><div id="codeHead" style="display:flex;gap:4px"><span>html</span><button aria-label="Copy code">Copy code</button></div><pre><code class="language-html">${esc(PAGE_HTML)}</code></pre></div></div>
   <div class="actions"><button aria-label="Copy">Copy</button><button aria-label="Retry">Retry</button></div>
 </div></div>
 </main>
 <aside id="artifact"><div class="head">Coffee page <button id="artCopy">Copy</button></div></aside>
 <script>document.getElementById('artCopy').onclick = () => navigator.clipboard.writeText(${JSON.stringify(PAGE_HTML)});</script>
 </body></html>`;
+
+/* ChatGPT: an HTML code block showing its Preview tab, so its code isn't in the page until "Code" is clicked. */
+const GPT_CHAT = `<!DOCTYPE html><html><head><title>Write HTML Heading</title></head><body><main>
+<article data-turn="user"><div data-message-author-role="user"><p>Write me an HTML page.</p></div></article>
+<article data-turn="assistant"><div data-message-author-role="assistant"><div class="markdown"><p>Here is the complete page for your website.</p>
+<div data-markdown-copy="code-block"><div data-markdown-copy="exclude"><div class="flex items-center gap-px" style="display:flex"><button aria-label="Code">Code</button><button aria-label="Preview">Preview</button><button aria-label="Copy">Copy</button></div></div>
+<div id="body"><div data-code-block-preview-pane="html">(rendered preview)</div></div></div></div></div></article></main>
+<script>
+const body = document.getElementById('body');
+document.querySelector('[aria-label="Code"]').onclick = () => setTimeout(() => { body.innerHTML = '<pre><code>' + ${JSON.stringify(esc(PAGE_HTML))} + '</code></pre>'; }, 200);
+document.querySelector('[aria-label="Preview"]').onclick = () => { body.innerHTML = '<div data-code-block-preview-pane="html">(rendered preview)</div>'; };
+</script></body></html>`;
 
 function buildTestCopy(base) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cs-ext-'));
@@ -54,17 +69,19 @@ async function toast(page, text) {
 }
 
 (async () => {
+  fs.mkdirSync(SHOTS, { recursive: true });
   const base = await mock.start();
   const ext = buildTestCopy(base);
   const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), 'cs-prof-')), {
     executablePath: process.env.CHROME_PATH, headless: true,
     args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`, '--no-sandbox'],
-    viewport: { width: 1280, height: 900 }
+    viewport: { width: 1280, height: 900 }, colorScheme: 'dark'
   });
   const errors = [];
   try {
     await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'https://claude.ai' });
     await ctx.route('https://claude.ai/**', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: CHAT }));
+    await ctx.route('https://chatgpt.com/**', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: GPT_CHAT }));
 
     let [sw] = ctx.serviceWorkers();
     if (!sw) sw = await ctx.waitForEvent('serviceworker', { timeout: 15000 });
@@ -90,12 +107,14 @@ async function toast(page, text) {
     assert.equal(labels['publish-page'], 'Update web page');
     assert.equal(labels['publish-code'], 'Publish code as a live site');
     assert(await page.isVisible('.cx-menu [data-opt="asNew"]'));
+    await page.screenshot({ path: `${SHOTS}/1-menu.png` });
+    assert.deepEqual(await page.$$eval('.cx-item em', (es) => es.map((e) => [e.textContent, getComputedStyle(e).color])), [['Fylo.Host', 'rgb(255, 255, 255)'], ['Fylo.Host', 'rgb(255, 255, 255)']]);
     const stored = await sw.evaluate(() => chrome.storage.local.get('fylo.sites'));
     const keys = Object.keys(stored['fylo.sites']);
     assert.equal(keys.length, 1);
     assert(/^[0-9a-f]{64}$/.test(keys[0]), keys[0]);
     assert(!JSON.stringify(stored).includes('claude.ai'), 'no chat URL in storage');
-    ok('Old raw-URL entry moved to a SHA-256 key (no chat URL stored); menu says "Update web page" + shows "Publish as a new site"');
+    ok('Old raw-URL entry moved to a SHA-256 key (no chat URL stored); menu says "Update web page" + shows "Publish as a new site"; Fylo.Host tags in white');
 
     /* ---------- fix 1: republish updates ---------- */
     await page.click('.cx-item[data-id="publish-page"]'); // not connected yet → OAuth against the mock, then publish
@@ -133,6 +152,18 @@ async function toast(page, text) {
     assert.equal(sitePosts().length, 1);
     ok('Artifact-panel Publish on the same chat with ?query/#hash updates the same code site');
 
+    /* Code block's own toolbar: Publish pill before its Copy, same code site. */
+    await page.waitForSelector('#codeHead .cx-code');
+    assert.deepEqual(await page.$$eval('#codeHead > *', (es) => es.map((e) => e.textContent.trim())), ['html', 'Publish', 'Copy code']);
+    await page.click('#codeHead .cx-code');
+    t = await toast(page, 'Your site is updated');
+    assert.equal(t.links[0].href, codeUrl);
+    assert.equal(sitePosts().length, 1);
+    /* Fylo Deployer installed too: its pill shows, ours steps aside. */
+    await page.evaluate(() => { const s = document.createElement('span'); s.setAttribute('data-fylo-deployer', 'code'); document.getElementById('codeHead').prepend(s); });
+    await page.waitForFunction(() => !document.querySelector('#codeHead .cx-code'));
+    ok('Code block: Publish pill before its Copy updates the same code site; steps aside when Fylo Deployer shows its own');
+
     /* Publish as a new site */
     labels = await openMenu(page);
     await page.check('.cx-menu [data-opt="asNew"]');
@@ -157,6 +188,23 @@ async function toast(page, text) {
     const saved = Object.values((await sw.evaluate(() => chrome.storage.local.get('fylo.sites')))['fylo.sites']).map((s) => s.url);
     assert(saved.includes(newPageUrl) && !saved.some((u) => u.includes('/preview/')), 'saved URL is the live one');
     ok('AI Safe Mode (202 pending): "Waiting for your approval" with Open preview + Approve in Fylo; saved URL unchanged');
+
+    /* ---------- ChatGPT block in Preview: pill in its toolbar; publishing reads the code and flips back ---------- */
+    const gpt = await ctx.newPage();
+    gpt.on('pageerror', (e) => errors.push('chatgpt: ' + e.message));
+    await gpt.goto('https://chatgpt.com/c/xyz');
+    await gpt.waitForSelector('[data-markdown-copy="exclude"] .cx-code', { timeout: 10000 });
+    assert.equal(await gpt.$eval('[data-markdown-copy="exclude"] .flex', (r) => r.firstElementChild.textContent.trim()), 'Publish');
+    await gpt.screenshot({ path: `${SHOTS}/2-chatgpt-pill.png` });
+    const posts = sitePosts().length;
+    await gpt.click('.cx-code');
+    t = await toast(gpt, 'Published');
+    assert.equal(sitePosts().length, posts + 1);
+    const gptBody = JSON.parse(sitePosts().at(-1).body);
+    assert.equal(gptBody.name, 'Coffee page');
+    assert.equal(gptBody.files[0].content, PAGE_HTML);
+    assert(await gpt.$('[data-code-block-preview-pane="html"]'), 'flipped back to Preview');
+    ok('ChatGPT: Publish pill first in the code block toolbar; from Preview it reads the code, publishes it, flips back');
 
     assert.deepEqual(errors, []);
     ok('no page errors');

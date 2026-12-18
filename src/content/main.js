@@ -24,6 +24,27 @@
       row.insertBefore(btn, sib);
     }
   }
+  /* Indigo "Publish" pill (code blocks and artifact panels). getCode() returns the HTML to publish. */
+  const isPage = (t) => /<!doctype html|<html[\s>]|<body[\s>]|<head[\s>]/i.test(t || '');
+  function pubPill(getCode) {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'cx-btn cx-pub'; btn.title = 'Publish this code as a live site on Fylo.Host';
+    btn.innerHTML = `${CX.ui.ICON.publish}<span>Publish</span>`;
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (btn.disabled) return;
+      btn.disabled = true; btn.lastChild.textContent = 'Publishing…';
+      try {
+        const code = await getCode();
+        if (!isPage(code)) return CX.ui.toast('This code isn\'t an HTML web page, so there\'s nothing to publish.', 'error');
+        const title = (code.match(/<title[^>]*>([^<]*)/i) || [])[1]?.trim() || document.title;
+        await publish({ url: location.href, title }, { kind: 'code', files: [{ path: 'index.html', content: code }] });
+      } catch (err) { CX.ui.toast(err.message || 'Publish failed', 'error'); }
+      finally { btn.disabled = false; btn.lastChild.textContent = 'Publish'; }
+    });
+    return btn;
+  }
+
   /* Artifact / canvas panels (Claude artifacts, ChatGPT canvas) keep their code
      outside the reply, behind a header "Copy" button. Like Tiiny Host: add a
      button beside it, click Copy, read the clipboard, publish if it's HTML. */
@@ -33,33 +54,71 @@
       const isCopy = copyBtn.textContent.trim() === 'Copy' || copyBtn.getAttribute('aria-label') === 'Copy';
       if (!isCopy || copyBtn.closest('pre, .cx-btn') || copyBtn.closest(SEL.assistantMessage.join(','))) continue;
       copyBtn.dataset.cxPanel = '1';
-      const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'cx-btn cx-pub'; btn.title = 'Publish this code as a live site on Fylo';
-      btn.innerHTML = `${CX.ui.ICON.rocket}<span>Publish</span>`;
-      btn.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        if (btn.disabled) return;
-        btn.disabled = true; btn.lastChild.textContent = 'Publishing…';
-        try {
-          copyBtn.click(); // the site's own Copy; its "Copied" badge is expected
-          await new Promise((r) => setTimeout(r, 400));
-          let code = '';
-          try { code = await navigator.clipboard.readText(); } catch (_) {}
-          if (!/<html|<!doctype|<body|<head/i.test(code)) return CX.ui.toast('Open an HTML artifact first — this one isn\'t a web page.', 'error');
-          await publish({ url: location.href, title: document.title }, { kind: 'code', files: [{ path: 'index.html', content: code }] });
-        } finally { btn.disabled = false; btn.lastChild.textContent = 'Publish'; }
-      });
-      copyBtn.after(btn);
+      copyBtn.after(pubPill(async () => {
+        copyBtn.click(); // the site's own Copy; its "Copied" badge is expected
+        await new Promise((r) => setTimeout(r, 400));
+        try { return await navigator.clipboard.readText(); } catch (_) { return ''; }
+      }));
+    }
+  }
+
+  /* HTML code blocks in replies: a Publish pill in the block's own toolbar, placed
+     the way Fylo Deployer does it. Where Fylo Deployer already shows its own, ours steps aside. */
+  const GPT = { block: '[data-markdown-copy="code-block"]', toolbar: '[data-markdown-copy="exclude"] .flex.items-center.gap-px', preview: '[data-code-block-preview-pane="html"]' };
+  const gptCode = (block) => block.querySelector('pre code')?.textContent || '';
+  /* A ChatGPT HTML block may be showing its Preview tab (no code in the page): flip to Code, read, flip back. */
+  async function gptRead(block) {
+    if (!block.querySelector(GPT.preview)) return gptCode(block);
+    block.querySelector('button[aria-label="Code"]')?.click();
+    for (let i = 0; i < 40 && gptCode(block).trim().length < 10; i++) await new Promise((r) => setTimeout(r, 120));
+    const text = gptCode(block);
+    block.querySelector('button[aria-label="Preview"]')?.click();
+    return text;
+  }
+  /* The row holding a code block's Copy button (Claude, Gemini and others). */
+  function codeToolbar(pre) {
+    if (location.hostname === 'gemini.google.com') {
+      const deco = pre.closest('code-block, .code-block, [class*="code-block"]')?.querySelector('.code-block-decoration');
+      const row = deco && (deco.querySelector('.buttons') || deco.querySelector('[class*="toolbar"], [class*="actions"]'));
+      return row ? { row, before: null } : null;
+    }
+    const box = pre.closest('[data-testid="code-block"]') || pre.parentElement;
+    const copy = box && [...box.querySelectorAll('button')].find((b) => !pre.contains(b) && !b.closest('.cx-btn, [data-fylo-deployer]') && /copy/i.test(`${b.getAttribute('aria-label') || ''} ${b.textContent || ''}`));
+    if (!copy) return null;
+    let branch = copy;
+    for (let n = copy.parentElement, i = 0; n && n !== box.parentElement && i < 6; n = n.parentElement, i++) {
+      const cs = getComputedStyle(n);
+      if (cs.display.endsWith('flex') && !cs.flexDirection.startsWith('column')) return { row: n, before: branch };
+      branch = n;
+    }
+    return null;
+  }
+  function placePill(scope, row, before, getCode) {
+    const mine = scope.querySelector(':scope .cx-code');
+    if (scope.querySelector('[data-fylo-deployer="code"]')) return mine?.remove();
+    if (mine || !row) return;
+    const pill = pubPill(getCode); pill.classList.add('cx-code');
+    row.insertBefore(pill, before || row.firstChild);
+  }
+  function injectCodeButtons() {
+    for (const block of document.querySelectorAll(GPT.block)) {
+      if (block.closest('[data-is-streaming="true"]') || !(block.querySelector(GPT.preview) || isPage(gptCode(block)))) continue;
+      placePill(block, block.querySelector(GPT.toolbar), null, () => gptRead(block));
+    }
+    for (const pre of document.querySelectorAll('pre')) {
+      if (pre.closest(`${GPT.block}, [data-is-streaming="true"], .cx-menu`) || !isPage(pre.textContent)) continue;
+      const tb = codeToolbar(pre);
+      if (tb) placePill(tb.row, tb.row, tb.before, () => (pre.querySelector('code') || pre).textContent);
     }
   }
   let scheduled = false;
   const observer = new MutationObserver(() => {
     if (scheduled) return;
     scheduled = true;
-    requestAnimationFrame(() => { scheduled = false; injectMessageButtons(); injectPanelButtons(); });
+    requestAnimationFrame(() => { scheduled = false; injectMessageButtons(); injectPanelButtons(); injectCodeButtons(); });
   });
   observer.observe(document.body, { childList: true, subtree: true });
-  injectMessageButtons(); injectPanelButtons();
+  injectMessageButtons(); injectPanelButtons(); injectCodeButtons();
 
   /* ---------- menu + actions ---------- */
   function convFor(btn, scope) {

@@ -13,7 +13,7 @@
     copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     globe: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>',
     notion: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8v8M8 8l8 8M16 8v8" stroke-linecap="round"/></svg>',
-    rocket: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4M14 4l6 6-8 8-6-6z"/><path d="M4.5 19.5c1.5-1.5 3-1.5 3-1.5s0 1.5-1.5 3L3 22z"/></svg>'
+    publish: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>'
   };
 
   const ITEMS = [
@@ -26,8 +26,8 @@
     { id: 'json', label: 'Save as JSON', icon: ICON.json },
     { sep: true },
     { id: 'notion', label: 'Sync to Notion', icon: ICON.notion },
-    { id: 'publish-page', label: 'Publish as web page', icon: ICON.globe, hint: 'Fylo' },
-    { id: 'publish-code', label: 'Publish code as a live site', icon: ICON.rocket, hint: 'Fylo', when: 'hasCode' }
+    { id: 'publish-page', label: 'Publish as web page', icon: ICON.globe, hint: 'Fylo.Host' },
+    { id: 'publish-code', label: 'Publish code as a live site', icon: ICON.publish, hint: 'Fylo.Host', when: 'hasCode' }
   ];
 
   const UPDATE_LABEL = { 'publish-page': 'Update web page', 'publish-code': 'Update live site' };
@@ -69,7 +69,7 @@
       });
       document.body.appendChild(m);
       const r = anchor.getBoundingClientRect();
-      const mw = 280, mh = m.offsetHeight || 380;
+      const mw = 300, mh = m.offsetHeight || 380;
       let left = Math.min(r.left, window.innerWidth - mw - 12);
       let top = r.bottom + 6;
       if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 6);

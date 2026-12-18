@@ -55,7 +55,7 @@ Exporters consume the model, never the DOM, so adding ChatGPT or Gemini later me
 | HTML | client | Self-contained share page (same design as the Fylo publish). |
 | Text / JSON | client | JSON includes the full block model. |
 | Publish as web page | Fylo | Chat → `index.html` → `POST /api/v1/sites`. Re-publishing the same chat does `PUT /api/v1/sites/:id` so the URL stays (menu reads **Update web page**; **Publish as a new site** skips it). Chats are remembered in `fylo.sites` by a SHA-256 of origin + path, never the raw URL. With AI Safe Mode on, the PUT returns 202 and the toast says the change waits for approval. |
-| Publish code as a live site | Fylo | Shown only when the reply contains an HTML code block or artifact code. |
+| Publish code as a live site | Fylo | Shown only when the reply contains an HTML code block or artifact code. HTML code blocks also get an indigo **Publish** pill in their own toolbar (placed like Fylo Deployer's; hidden where Fylo Deployer already shows one). |
 
 Tool-use chips, thinking summaries, artifact cards and file cards are skipped (parsing is limited to Claude's Markdown roots), and any text Claude renders in stacked duplicate layers is collapsed. For whole-chat exports the extension first scrolls to the top until no more turns load, since Claude lazy-loads older messages. Artifact cards are captured as title + kind (the artifact's code isn't in the chat DOM; see roadmap).
 
