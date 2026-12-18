@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: የAI ውይይት ላኪ – ChatGPT፣ Claude፣ Geminiን በPDF፣ MD ያስቀምጡ"
+ },
+ "extDesc": {
+  "message": "ChatGPT፣ Claude፣ Gemini፣ Grok፣ DeepSeek እና ሌሎችን ወደ PDF፣ Word፣ Markdown፣ Notion ይላኩ። ነጻ፣ ያለ መለያ፣ ሁሉም በአሳሽዎ ውስጥ።"
+ },
+ "m_head_chat": {
+  "message": "ሙሉውን ውይይት ላክ"
+ },
+ "m_head_reply": {
+  "message": "ይህን ምላሽ ላክ"
+ },
+ "m_md": {
+  "message": "እንደ Markdown አስቀምጥ"
+ },
+ "m_copy": {
+  "message": "እንደ Markdown ቅዳ"
+ },
+ "m_docx": {
+  "message": "እንደ Word አስቀምጥ (.docx)"
+ },
+ "m_pdf": {
+  "message": "እንደ PDF አስቀምጥ"
+ },
+ "m_html": {
+  "message": "እንደ ድረ-ገጽ አስቀምጥ (HTML)"
+ },
+ "m_txt": {
+  "message": "እንደ ጽሑፍ አስቀምጥ"
+ },
+ "m_json": {
+  "message": "እንደ JSON አስቀምጥ"
+ },
+ "m_notion": {
+  "message": "ከNotion ጋር አመሳስል"
+ },
+ "m_pubpage": {
+  "message": "እንደ ድረ-ገጽ አትም"
+ },
+ "m_pubcode": {
+  "message": "ኮዱን እንደ ቀጥታ ጣቢያ አትም"
+ },
+ "m_updpage": {
+  "message": "ድረ-ገጹን አዘምን"
+ },
+ "m_updcode": {
+  "message": "ቀጥታ ጣቢያውን አዘምን"
+ },
+ "m_prompts": {
+  "message": "ጥያቄዎቼንም አካትት"
+ },
+ "m_asnew": {
+  "message": "እንደ አዲስ ጣቢያ አትም"
+ },
+ "b_publish": {
+  "message": "አትም"
+ },
+ "b_publishing": {
+  "message": "በማተም ላይ…"
+ },
+ "b_pub_title": {
+  "message": "ይህን ኮድ በFylo.Host ላይ እንደ ቀጥታ ጣቢያ አትም"
+ },
+ "t_notpage": {
+  "message": "ይህ ኮድ የHTML ድረ-ገጽ አይደለም፣ ስለዚህ የሚታተም ነገር የለም።"
+ },
+ "t_pubfail": {
+  "message": "ማተም አልተሳካም"
+ },
+ "t_empty": {
+  "message": "እስካሁን የሚላክ ነገር የለም። ውይይቱ ባዶ ይመስላል።"
+ },
+ "t_saved_md": {
+  "message": "እንደ Markdown ተቀምጧል"
+ },
+ "t_copied_md": {
+  "message": "Markdown ተቀድቷል"
+ },
+ "t_saved_txt": {
+  "message": "እንደ ጽሑፍ ተቀምጧል"
+ },
+ "t_saved_json": {
+  "message": "እንደ JSON ተቀምጧል"
+ },
+ "t_saved_docx": {
+  "message": "እንደ Word ተቀምጧል"
+ },
+ "t_saved_html": {
+  "message": "እንደ ድረ-ገጽ ተቀምጧል"
+ },
+ "t_notion_sending": {
+  "message": "ወደ Notion በመላክ ላይ…"
+ },
+ "t_notion_fail": {
+  "message": "ከNotion ጋር ማመሳሰል አልተሳካም"
+ },
+ "t_notion_saved": {
+  "message": "በNotion ተቀምጧል ($1 ብሎኮች)"
+ },
+ "t_print_fail": {
+  "message": "የህትመት እይታውን መክፈት አልተቻለም"
+ },
+ "t_pdf_hint": {
+  "message": "በህትመት መስኮቱ ውስጥ \"እንደ PDF አስቀምጥ\" ይምረጡ"
+ },
+ "t_export_fail": {
+  "message": "መላክ አልተሳካም"
+ },
+ "t_connect_first": {
+  "message": "መጀመሪያ የFylo.Host መለያዎን ያገናኙ (የChatSave አዶ → አገናኝ)።"
+ },
+ "t_connected_as": {
+  "message": "እንደ $1 ተገናኝቷል"
+ },
+ "t_publishing_site": {
+  "message": "ጣቢያውን በማተም ላይ…"
+ },
+ "t_publishing_page": {
+  "message": "ገጹን በማተም ላይ…"
+ },
+ "t_pending": {
+  "message": "የእርስዎን ማጽደቅ በመጠበቅ ላይ · AI Safe Mode በርቷል፣ ስለዚህ ይህ ለውጥ ገና ቀጥታ አልወጣም። በFylo ዳሽቦርድ ውስጥ ያጽድቁት እና በዚህ URL ላይ ይወጣል።"
+ },
+ "t_open_preview": {
+  "message": "ቅድመ-እይታ ክፈት"
+ },
+ "t_approve": {
+  "message": "በFylo ውስጥ አጽድቅ"
+ },
+ "t_updated": {
+  "message": "ጣቢያዎ ተዘምኗል · ያው URL፣ አዲስ ስሪት · ሊንኩ ተቀድቷል"
+ },
+ "t_published": {
+  "message": "ታትሟል · ሊንኩ ተቀድቷል"
+ },
+ "t_open": {
+  "message": "ክፈት"
+ },
+ "t_plans": {
+  "message": "እቅዶችን ይመልከቱ"
+ },
+ "t_loading": {
+  "message": "ሙሉውን ውይይት በመጫን ላይ… $1 መልዕክቶች"
+ },
+ "e_not_connected": {
+  "message": "ከFylo.Host ጋር አልተገናኘም"
+ },
+ "e_plan": {
+  "message": "የFylo እቅድዎ ገደብ ላይ ደርሰዋል።"
+ },
+ "e_rate": {
+  "message": "በጣም ብዙ ጥያቄዎች። ከአንድ ደቂቃ በኋላ እንደገና ይሞክሩ።"
+ },
+ "e_signin": {
+  "message": "መግባት ተቋርጧል። እንደገና ይሞክሩ።"
+ },
+ "e_notion_nc": {
+  "message": "ከNotion ጋር አልተገናኘም"
+ },
+ "e_notion_token": {
+  "message": "መጀመሪያ በChatSave ብቅ-ባይ መስኮት ውስጥ የNotion ቶከንዎን ያክሉ።"
+ },
+ "e_notion_parent": {
+  "message": "በChatSave ብቅ-ባይ መስኮት ውስጥ ለNotion መላኪያ ገጽ ይምረጡ።"
+ },
+ "p_tab_export": {
+  "message": "ላክ"
+ },
+ "p_tab_connect": {
+  "message": "ግንኙነቶች"
+ },
+ "p_tab_settings": {
+  "message": "ቅንብሮች"
+ },
+ "p_save_chat": {
+  "message": "ሙሉውን ውይይት አስቀምጥ"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "ድረ-ገጽ"
+ },
+ "p_text": {
+  "message": "ጽሑፍ"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "የሚሰራው በ"
+ },
+ "p_diag": {
+  "message": "የገጽ ምርመራ ቅዳ"
+ },
+ "p_diag_done": {
+  "message": "ምርመራው ተቀድቷል"
+ },
+ "p_open_chat": {
+  "message": "የAI ውይይት ይክፈቱ"
+ },
+ "p_reload": {
+  "message": "የውይይት ትሩን እንደገና ይጫኑ"
+ },
+ "p_no_msgs": {
+  "message": "እስካሁን መልዕክት የለም"
+ },
+ "p_msgs": {
+  "message": "$1 መልዕክቶች"
+ },
+ "p_fylo_desc": {
+  "message": "ውይይትን እንደ ድረ-ገጽ፣ ወይም የምላሽን ኮድ እንደ ቀጥታ ጣቢያ ያትሙ።"
+ },
+ "p_connect": {
+  "message": "አገናኝ"
+ },
+ "p_disconnect": {
+  "message": "ግንኙነት አቋርጥ"
+ },
+ "p_connected": {
+  "message": "ተገናኝቷል"
+ },
+ "p_not_connected": {
+  "message": "አልተገናኘም"
+ },
+ "p_notion_desc": {
+  "message": "በnotion.so/my-integrations ላይ ውስጣዊ ውህደት ይፍጠሩ፣ ገጽ ያጋሩት፣ ከዚያ ቶከኑን ይለጥፉ።"
+ },
+ "p_save_under": {
+  "message": "እዚህ አስቀምጥ"
+ },
+ "p_choose_page": {
+  "message": "ገጽ ይምረጡ…"
+ },
+ "p_loading_pages": {
+  "message": "ገጾችን በመጫን ላይ…"
+ },
+ "p_no_pages": {
+  "message": "ከውህደቱ ጋር የተጋራ ገጽ የለም"
+ },
+ "p_paste_token": {
+  "message": "የNotion ውህደት ቶከንዎን ይለጥፉ"
+ },
+ "p_token_rejected": {
+  "message": "Notion ቶከኑን አልተቀበለም"
+ },
+ "p_no_pages_yet": {
+  "message": "ተገናኝቷል፣ ግን ከውህደቱ ጋር እስካሁን የተጋራ ገጽ የለም"
+ },
+ "p_wrong": {
+  "message": "የሆነ ችግር ተፈጥሯል"
+ },
+ "p_show_menu": {
+  "message": "በላክ ምናሌ ውስጥ አሳይ"
+ },
+ "p_pub_web": {
+  "message": "ድረ-ገጽ አትም"
+ },
+ "p_pub_code": {
+  "message": "ኮድ አትም"
+ },
+ "p_keep_one": {
+  "message": "በምናሌው ውስጥ ቢያንስ አንድ ንጥል ይተዉ"
+ },
+ "p_filename": {
+  "message": "የፋይል ስም"
+ },
+ "p_filename_hint": {
+  "message": "{title} {date} {time} {source} ይጠቀሙ"
+ },
+ "p_theme": {
+  "message": "የገጽ ገጽታ"
+ },
+ "p_light": {
+  "message": "ብሩህ"
+ },
+ "p_dark": {
+  "message": "ጨለማ"
+ },
+ "p_auto": {
+  "message": "እንደ ስርዓቱ"
+ },
+ "p_author": {
+  "message": "በገጾች ላይ ስምዎ"
+ },
+ "p_optional": {
+  "message": "አማራጭ"
+ },
+ "p_privacy": {
+  "message": "ሁሉም ነገር በአሳሽዎ ውስጥ ይሠራል። ካላተሙ በስተቀር ምንም አይሰቀልም።"
+ },
+ "pr_nothing": {
+  "message": "የሚታተም ነገር የለም። ወደ ውይይቱ ተመልሰው እንደገና ይሞክሩ።"
+ },
+ "g_title": {
+  "message": "ወደ ChatSave እንኳን በደህና መጡ"
+ },
+ "g_eyebrow": {
+  "message": "ተጭኗል፣ ዝግጁ ነው"
+ },
+ "g_h1": {
+  "message": "ChatSaveን ስለጫኑ እናመሰግናለን"
+ },
+ "g_lead": {
+  "message": "ማንኛውንም የAI ውይይት በአንድ ጠቅታ እንደ PDF፣ Word፣ Markdown እና ሌሎችም ያስቀምጡ። ሁሉም በአሳሽዎ ውስጥ ይከናወናል።"
+ },
+ "g_open": {
+  "message": "$1 ክፈት"
+ },
+ "g_pin_h": {
+  "message": "መጀመሪያ በመሣሪያ አሞሌው ላይ ይሰኩት"
+ },
+ "g_pin_p": {
+  "message": "በChrome ከላይ በቀኝ በኩል ያለውን የእንቆቅልሽ አዶ፣ ከዚያ ከChatSave አጠገብ ያለውን ፒን ጠቅ ያድርጉ።"
+ },
+ "g_how": {
+  "message": "ውይይትን እንዴት ማስቀመጥ እንደሚቻል"
+ },
+ "g_s1_h": {
+  "message": "ውይይት ይክፈቱ"
+ },
+ "g_s1_p": {
+  "message": "በChatGPT፣ Claude፣ Gemini፣ Grok፣ DeepSeek፣ Perplexity፣ Copilot እና ሌሎችም ላይ።"
+ },
+ "g_s2_h": {
+  "message": "ሙሉ ውይይት፦ የመሣሪያ አሞሌ አዶ"
+ },
+ "g_s2_p": {
+  "message": "በመሣሪያ አሞሌው ላይ ChatSaveን ጠቅ ያድርጉ። በላክ ትሩ ላይ PDF፣ Word፣ Markdown፣ ድረ-ገጽ፣ ጽሑፍ ወይም JSON ይምረጡ።"
+ },
+ "g_s3_h": {
+  "message": "አንድ ምላሽ፦ የላክ አዶ"
+ },
+ "g_s3_p": {
+  "message": "ከእያንዳንዱ የAI ምላሽ በታች፣ ከCopy አጠገብ፣ የላክ አዶው ያንን ምላሽ ያስቀምጣል፣ ይቀዳል ወይም ወደ Notion ይልካል።"
+ },
+ "g_tip": {
+  "message": "ለPDF በህትመት መስኮቱ ውስጥ \"እንደ PDF አስቀምጥ\" ይምረጡ።"
+ },
+ "g_more": {
+  "message": "ሌሎች ማድረግ የሚችሏቸው"
+ },
+ "g_pub_h": {
+  "message": "ወደ ድሩ አትም"
+ },
+ "g_pub_p": {
+  "message": "በምላሽ ውስጥ ያለ HTML ኮድ የአትም አዝራር ያገኛል። ውይይት ወይም ኮድ በመስመር ላይ ለማውጣት በግንኙነቶች ትር ላይ Fylo.Hostን ያገናኙ። ከዚያው ውይይት እንደገና ማተም ያንኑ ሊንክ ያዘምናል።"
+ },
+ "g_notion_h": {
+  "message": "ከNotion ጋር አመሳስል"
+ },
+ "g_notion_p": {
+  "message": "በግንኙነቶች ትር ላይ የNotion ውህደት ቶከን ይለጥፉ እና ውይይቶች የሚቀመጡበትን ገጽ ይምረጡ።"
+ },
+ "g_set_h": {
+  "message": "የራስዎ ያድርጉት"
+ },
+ "g_set_p": {
+  "message": "በቅንብሮች ትር ላይ የላክ ምናሌው ምን እንደሚያሳይ፣ የፋይል ስሙን፣ የገጽ ገጽታውን እና በገጾች ላይ ስምዎን ይምረጡ።"
+ },
+ "g_private": {
+  "message": "ግላዊነት በመጀመሪያ፦ አትም ወይም Notion ካልመረጡ በስተቀር ምንም አይሰቀልም።"
+ },
+ "g_help": {
+  "message": "እርዳታ ይፈልጋሉ?"
+ },
+ "g_privacy": {
+  "message": "ግላዊነት"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

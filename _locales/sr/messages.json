@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: извоз AI ћаскања – ChatGPT, Claude, Gemini у PDF, MD и др."
+ },
+ "extDesc": {
+  "message": "Извезите ChatGPT, Claude, Gemini, Grok, DeepSeek и др. у PDF, Word, Markdown, Notion. Бесплатно, без налога, све у прегледачу."
+ },
+ "m_head_chat": {
+  "message": "Извези цело ћаскање"
+ },
+ "m_head_reply": {
+  "message": "Извези овај одговор"
+ },
+ "m_md": {
+  "message": "Сачувај као Markdown"
+ },
+ "m_copy": {
+  "message": "Копирај као Markdown"
+ },
+ "m_docx": {
+  "message": "Сачувај као Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Сачувај као PDF"
+ },
+ "m_html": {
+  "message": "Сачувај као веб-страницу (HTML)"
+ },
+ "m_txt": {
+  "message": "Сачувај као текст"
+ },
+ "m_json": {
+  "message": "Сачувај као JSON"
+ },
+ "m_notion": {
+  "message": "Синхронизуј са Notion-ом"
+ },
+ "m_pubpage": {
+  "message": "Објави као веб-страницу"
+ },
+ "m_pubcode": {
+  "message": "Објави код као сајт"
+ },
+ "m_updpage": {
+  "message": "Ажурирај веб-страницу"
+ },
+ "m_updcode": {
+  "message": "Ажурирај сајт"
+ },
+ "m_prompts": {
+  "message": "Укључи моје упите"
+ },
+ "m_asnew": {
+  "message": "Објави као нови сајт"
+ },
+ "b_publish": {
+  "message": "Објави"
+ },
+ "b_publishing": {
+  "message": "Објављивање…"
+ },
+ "b_pub_title": {
+  "message": "Објави овај код као сајт на Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Овај код није HTML страница, па нема шта да се објави."
+ },
+ "t_pubfail": {
+  "message": "Објављивање није успело"
+ },
+ "t_empty": {
+  "message": "Још нема шта да се извезе. Ћаскање изгледа празно."
+ },
+ "t_saved_md": {
+  "message": "Сачувано као Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown је копиран"
+ },
+ "t_saved_txt": {
+  "message": "Сачувано као текст"
+ },
+ "t_saved_json": {
+  "message": "Сачувано као JSON"
+ },
+ "t_saved_docx": {
+  "message": "Сачувано као Word"
+ },
+ "t_saved_html": {
+  "message": "Сачувано као веб-страница"
+ },
+ "t_notion_sending": {
+  "message": "Слање у Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Синхронизација са Notion-ом није успела"
+ },
+ "t_notion_saved": {
+  "message": "Сачувано у Notion (блокова: $1)"
+ },
+ "t_print_fail": {
+  "message": "Није могуће отворити приказ за штампу"
+ },
+ "t_pdf_hint": {
+  "message": "У прозору за штампу изаберите „Сачувај као PDF“"
+ },
+ "t_export_fail": {
+  "message": "Извоз није успео"
+ },
+ "t_connect_first": {
+  "message": "Прво повежите Fylo.Host налог (икона ChatSave → Повежи)."
+ },
+ "t_connected_as": {
+  "message": "Повезано као $1"
+ },
+ "t_publishing_site": {
+  "message": "Објављивање сајта…"
+ },
+ "t_publishing_page": {
+  "message": "Објављивање странице…"
+ },
+ "t_pending": {
+  "message": "Чека ваше одобрење · AI Safe Mode је укључен, па ова промена још није објављена. Одобрите је на Fylo контролној табли и појавиће се на овој адреси."
+ },
+ "t_open_preview": {
+  "message": "Отвори преглед"
+ },
+ "t_approve": {
+  "message": "Одобри у Fylo-у"
+ },
+ "t_updated": {
+  "message": "Сајт је ажуриран · Иста адреса, нова верзија · веза је копирана"
+ },
+ "t_published": {
+  "message": "Објављено · веза је копирана"
+ },
+ "t_open": {
+  "message": "Отвори"
+ },
+ "t_plans": {
+  "message": "Погледај пакете"
+ },
+ "t_loading": {
+  "message": "Учитавање целог ћаскања… порука: $1"
+ },
+ "e_not_connected": {
+  "message": "Није повезано са Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Достигнуто је ограничење вашег Fylo пакета."
+ },
+ "e_rate": {
+  "message": "Превише захтева. Покушајте поново за минут."
+ },
+ "e_signin": {
+  "message": "Пријављивање је прекинуто. Покушајте поново."
+ },
+ "e_notion_nc": {
+  "message": "Није повезано са Notion-ом"
+ },
+ "e_notion_token": {
+  "message": "Прво додајте Notion токен у ChatSave прозору."
+ },
+ "e_notion_parent": {
+  "message": "Изаберите страницу за извоз у Notion у ChatSave прозору."
+ },
+ "p_tab_export": {
+  "message": "Извоз"
+ },
+ "p_tab_connect": {
+  "message": "Повезивање"
+ },
+ "p_tab_settings": {
+  "message": "Подешавања"
+ },
+ "p_save_chat": {
+  "message": "Сачувај цело ћаскање"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Веб-страница"
+ },
+ "p_text": {
+  "message": "Текст"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Ради на"
+ },
+ "p_diag": {
+  "message": "Копирај дијагностику странице"
+ },
+ "p_diag_done": {
+  "message": "Дијагностика је копирана"
+ },
+ "p_open_chat": {
+  "message": "Отворите AI ћаскање"
+ },
+ "p_reload": {
+  "message": "Поново учитајте картицу ћаскања"
+ },
+ "p_no_msgs": {
+  "message": "Још нема порука"
+ },
+ "p_msgs": {
+  "message": "Порука: $1"
+ },
+ "p_fylo_desc": {
+  "message": "Објавите ћаскање као веб-страницу или код из одговора као сајт."
+ },
+ "p_connect": {
+  "message": "Повежи"
+ },
+ "p_disconnect": {
+  "message": "Прекини везу"
+ },
+ "p_connected": {
+  "message": "Повезано"
+ },
+ "p_not_connected": {
+  "message": "Није повезано"
+ },
+ "p_notion_desc": {
+  "message": "Направите интерну интеграцију на notion.so/my-integrations, поделите страницу са њом и налепите њен токен."
+ },
+ "p_save_under": {
+  "message": "Чувај у"
+ },
+ "p_choose_page": {
+  "message": "Изаберите страницу…"
+ },
+ "p_loading_pages": {
+  "message": "Учитавање страница…"
+ },
+ "p_no_pages": {
+  "message": "Нема страница подељених са интеграцијом"
+ },
+ "p_paste_token": {
+  "message": "Налепите токен Notion интеграције"
+ },
+ "p_token_rejected": {
+  "message": "Notion је одбио токен"
+ },
+ "p_no_pages_yet": {
+  "message": "Повезано, али још нема страница подељених са интеграцијом"
+ },
+ "p_wrong": {
+  "message": "Нешто није у реду"
+ },
+ "p_show_menu": {
+  "message": "Прикажи у менију за извоз"
+ },
+ "p_pub_web": {
+  "message": "Објави страницу"
+ },
+ "p_pub_code": {
+  "message": "Објави код"
+ },
+ "p_keep_one": {
+  "message": "Оставите бар једну ставку у менију"
+ },
+ "p_filename": {
+  "message": "Назив датотеке"
+ },
+ "p_filename_hint": {
+  "message": "Користите {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Тема страница"
+ },
+ "p_light": {
+  "message": "Светла"
+ },
+ "p_dark": {
+  "message": "Тамна"
+ },
+ "p_auto": {
+  "message": "Као систем"
+ },
+ "p_author": {
+  "message": "Ваше име на страницама"
+ },
+ "p_optional": {
+  "message": "опционо"
+ },
+ "p_privacy": {
+  "message": "Све настаје у вашем прегледачу. Ништа се не отпрема осим ако не објавите."
+ },
+ "pr_nothing": {
+  "message": "Нема шта да се штампа. Вратите се у ћаскање и покушајте поново."
+ },
+ "g_title": {
+  "message": "Добро дошли у ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Инсталирано и спремно"
+ },
+ "g_h1": {
+  "message": "Хвала што сте инсталирали ChatSave"
+ },
+ "g_lead": {
+  "message": "Сачувајте било које AI ћаскање као PDF, Word, Markdown и друго, једним кликом. Све се дешава у вашем прегледачу."
+ },
+ "g_open": {
+  "message": "Отвори $1"
+ },
+ "g_pin_h": {
+  "message": "Прво га закачите на траку са алаткама"
+ },
+ "g_pin_p": {
+  "message": "Кликните на икону слагалице горе десно у Chrome-у, па на чиоду поред ChatSave."
+ },
+ "g_how": {
+  "message": "Како сачувати ћаскање"
+ },
+ "g_s1_h": {
+  "message": "Отворите ћаскање"
+ },
+ "g_s1_p": {
+  "message": "На ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot и другима."
+ },
+ "g_s2_h": {
+  "message": "Цело ћаскање: икона на траци"
+ },
+ "g_s2_p": {
+  "message": "Кликните на ChatSave на траци са алаткама. На картици „Извоз“ изаберите PDF, Word, Markdown, Веб-страница, Текст или JSON."
+ },
+ "g_s3_h": {
+  "message": "Један одговор: икона за извоз"
+ },
+ "g_s3_p": {
+  "message": "Испод сваког AI одговора, поред „Копирај“, икона за извоз чува одговор, копира га или шаље у Notion."
+ },
+ "g_tip": {
+  "message": "За PDF у прозору за штампу изаберите „Сачувај као PDF“."
+ },
+ "g_more": {
+  "message": "Шта још можете"
+ },
+ "g_pub_h": {
+  "message": "Објављивање на вебу"
+ },
+ "g_pub_p": {
+  "message": "HTML код у одговору добија дугме „Објави“. Повежите Fylo.Host на картици „Повезивање“ да бисте поставили ћаскање или код на интернет. Поновно објављивање из истог ћаскања ажурира исту везу."
+ },
+ "g_notion_h": {
+  "message": "Синхронизација са Notion-ом"
+ },
+ "g_notion_p": {
+  "message": "На картици „Повезивање“ налепите токен Notion интеграције и изаберите страницу у коју ће се чувати ћаскања."
+ },
+ "g_set_h": {
+  "message": "Прилагодите га себи"
+ },
+ "g_set_p": {
+  "message": "На картици „Подешавања“ изаберите шта мени за извоз приказује, назив датотеке, тему страница и своје име на страницама."
+ },
+ "g_private": {
+  "message": "Приватно по дизајну: ништа се не отпрема осим ако не изаберете „Објави“ или Notion."
+ },
+ "g_help": {
+  "message": "Потребна вам је помоћ?"
+ },
+ "g_privacy": {
+  "message": "Приватност"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

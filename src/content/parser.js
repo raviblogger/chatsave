@@ -198,7 +198,8 @@
       /* Hide the jumping behind a quiet overlay. */
       const veil = document.createElement('div');
       veil.className = 'cx-veil';
-      veil.innerHTML = '<div class="cx-veil-box">Loading full chat…</div>';
+      veil.innerHTML = '<div class="cx-veil-box"></div>';
+      veil.firstChild.textContent = CX.t('t_loading', [String(els.length)]);
       document.body.appendChild(veil);
       try {
         let last = els.length, stable = 0, n = last;
@@ -208,7 +209,7 @@
           await sleep(650);
           n = messageElements().length;
           if (onProgress) onProgress(n);
-          veil.firstChild.textContent = `Loading full chat… ${n} messages`;
+          veil.firstChild.textContent = CX.t('t_loading', [String(n)]);
           stable = n === last ? stable + 1 : 0;
           last = n;
         }

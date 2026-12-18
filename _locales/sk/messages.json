@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: export chatov s AI – ChatGPT, Claude, Gemini do PDF, MD a i."
+ },
+ "extDesc": {
+  "message": "Exportujte ChatGPT, Claude, Gemini, Grok, DeepSeek a ďalšie do PDF, Wordu, Markdownu, Notion. Zadarmo, bez účtu, v prehliadači."
+ },
+ "m_head_chat": {
+  "message": "Exportovať celý chat"
+ },
+ "m_head_reply": {
+  "message": "Exportovať túto odpoveď"
+ },
+ "m_md": {
+  "message": "Uložiť ako Markdown"
+ },
+ "m_copy": {
+  "message": "Kopírovať ako Markdown"
+ },
+ "m_docx": {
+  "message": "Uložiť ako Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Uložiť ako PDF"
+ },
+ "m_html": {
+  "message": "Uložiť ako webovú stránku (HTML)"
+ },
+ "m_txt": {
+  "message": "Uložiť ako text"
+ },
+ "m_json": {
+  "message": "Uložiť ako JSON"
+ },
+ "m_notion": {
+  "message": "Synchronizovať s Notion"
+ },
+ "m_pubpage": {
+  "message": "Publikovať ako webovú stránku"
+ },
+ "m_pubcode": {
+  "message": "Publikovať kód ako živý web"
+ },
+ "m_updpage": {
+  "message": "Aktualizovať webovú stránku"
+ },
+ "m_updcode": {
+  "message": "Aktualizovať živý web"
+ },
+ "m_prompts": {
+  "message": "Zahrnúť moje otázky"
+ },
+ "m_asnew": {
+  "message": "Publikovať ako nový web"
+ },
+ "b_publish": {
+  "message": "Publikovať"
+ },
+ "b_publishing": {
+  "message": "Publikuje sa…"
+ },
+ "b_pub_title": {
+  "message": "Publikovať tento kód ako živý web na Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Tento kód nie je webová stránka HTML, takže nie je čo publikovať."
+ },
+ "t_pubfail": {
+  "message": "Publikovanie zlyhalo"
+ },
+ "t_empty": {
+  "message": "Zatiaľ nie je čo exportovať. Chat vyzerá prázdny."
+ },
+ "t_saved_md": {
+  "message": "Uložené ako Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown skopírovaný"
+ },
+ "t_saved_txt": {
+  "message": "Uložené ako text"
+ },
+ "t_saved_json": {
+  "message": "Uložené ako JSON"
+ },
+ "t_saved_docx": {
+  "message": "Uložené ako Word"
+ },
+ "t_saved_html": {
+  "message": "Uložené ako webová stránka"
+ },
+ "t_notion_sending": {
+  "message": "Odosiela sa do Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Synchronizácia s Notion zlyhala"
+ },
+ "t_notion_saved": {
+  "message": "Uložené do Notion (blokov: $1)"
+ },
+ "t_print_fail": {
+  "message": "Ukážku tlače sa nepodarilo otvoriť"
+ },
+ "t_pdf_hint": {
+  "message": "V okne tlače zvoľte „Uložiť ako PDF“"
+ },
+ "t_export_fail": {
+  "message": "Export zlyhal"
+ },
+ "t_connect_first": {
+  "message": "Najprv pripojte účet Fylo.Host (ikona ChatSave → Pripojiť)."
+ },
+ "t_connected_as": {
+  "message": "Pripojené ako $1"
+ },
+ "t_publishing_site": {
+  "message": "Publikuje sa web…"
+ },
+ "t_publishing_page": {
+  "message": "Publikuje sa stránka…"
+ },
+ "t_pending": {
+  "message": "Čaká na vaše schválenie · AI Safe Mode je zapnutý, takže zmena ešte nie je živá. Schváľte ju v paneli Fylo a na tejto adrese sa zverejní."
+ },
+ "t_open_preview": {
+  "message": "Otvoriť ukážku"
+ },
+ "t_approve": {
+  "message": "Schváliť vo Fylo"
+ },
+ "t_updated": {
+  "message": "Web je aktualizovaný · Rovnaká adresa, nová verzia · odkaz skopírovaný"
+ },
+ "t_published": {
+  "message": "Publikované · odkaz skopírovaný"
+ },
+ "t_open": {
+  "message": "Otvoriť"
+ },
+ "t_plans": {
+  "message": "Zobraziť plány"
+ },
+ "t_loading": {
+  "message": "Načítava sa celý chat… správ: $1"
+ },
+ "e_not_connected": {
+  "message": "Nepripojené k Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Dosiahli ste limit plánu Fylo."
+ },
+ "e_rate": {
+  "message": "Príliš veľa požiadaviek. Skúste to o minútu."
+ },
+ "e_signin": {
+  "message": "Prihlásenie sa prerušilo. Skúste to znova."
+ },
+ "e_notion_nc": {
+  "message": "Nepripojené k Notion"
+ },
+ "e_notion_token": {
+  "message": "Najprv pridajte token Notion v okne ChatSave."
+ },
+ "e_notion_parent": {
+  "message": "V okne ChatSave vyberte stránku pre exporty do Notion."
+ },
+ "p_tab_export": {
+  "message": "Export"
+ },
+ "p_tab_connect": {
+  "message": "Pripojenia"
+ },
+ "p_tab_settings": {
+  "message": "Nastavenia"
+ },
+ "p_save_chat": {
+  "message": "Uložiť celý chat"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Webová stránka"
+ },
+ "p_text": {
+  "message": "Text"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Funguje na"
+ },
+ "p_diag": {
+  "message": "Kopírovať diagnostiku stránky"
+ },
+ "p_diag_done": {
+  "message": "Diagnostika skopírovaná"
+ },
+ "p_open_chat": {
+  "message": "Otvorte chat s AI"
+ },
+ "p_reload": {
+  "message": "Znova načítajte kartu chatu"
+ },
+ "p_no_msgs": {
+  "message": "Zatiaľ žiadne správy"
+ },
+ "p_msgs": {
+  "message": "Správ: $1"
+ },
+ "p_fylo_desc": {
+  "message": "Publikujte chat ako webovú stránku alebo kód z odpovede ako živý web."
+ },
+ "p_connect": {
+  "message": "Pripojiť"
+ },
+ "p_disconnect": {
+  "message": "Odpojiť"
+ },
+ "p_connected": {
+  "message": "Pripojené"
+ },
+ "p_not_connected": {
+  "message": "Nepripojené"
+ },
+ "p_notion_desc": {
+  "message": "Vytvorte internú integráciu na notion.so/my-integrations, zdieľajte s ňou stránku a vložte jej token."
+ },
+ "p_save_under": {
+  "message": "Ukladať do"
+ },
+ "p_choose_page": {
+  "message": "Vyberte stránku…"
+ },
+ "p_loading_pages": {
+  "message": "Načítavajú sa stránky…"
+ },
+ "p_no_pages": {
+  "message": "S integráciou nie sú zdieľané žiadne stránky"
+ },
+ "p_paste_token": {
+  "message": "Vložte token integrácie Notion"
+ },
+ "p_token_rejected": {
+  "message": "Notion token odmietol"
+ },
+ "p_no_pages_yet": {
+  "message": "Pripojené, ale s integráciou zatiaľ nie sú zdieľané žiadne stránky"
+ },
+ "p_wrong": {
+  "message": "Niečo sa pokazilo"
+ },
+ "p_show_menu": {
+  "message": "Zobraziť v ponuke exportu"
+ },
+ "p_pub_web": {
+  "message": "Publikovať stránku"
+ },
+ "p_pub_code": {
+  "message": "Publikovať kód"
+ },
+ "p_keep_one": {
+  "message": "Nechajte v ponuke aspoň jednu položku"
+ },
+ "p_filename": {
+  "message": "Názov súboru"
+ },
+ "p_filename_hint": {
+  "message": "Použite {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Motív stránok"
+ },
+ "p_light": {
+  "message": "Svetlý"
+ },
+ "p_dark": {
+  "message": "Tmavý"
+ },
+ "p_auto": {
+  "message": "Podľa systému"
+ },
+ "p_author": {
+  "message": "Vaše meno na stránkach"
+ },
+ "p_optional": {
+  "message": "voliteľné"
+ },
+ "p_privacy": {
+  "message": "Všetko vzniká vo vašom prehliadači. Nič sa nenahráva, kým nepublikujete."
+ },
+ "pr_nothing": {
+  "message": "Nie je čo tlačiť. Vráťte sa do chatu a skúste to znova."
+ },
+ "g_title": {
+  "message": "Vitajte v ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Nainštalované a pripravené"
+ },
+ "g_h1": {
+  "message": "Ďakujeme za inštaláciu ChatSave"
+ },
+ "g_lead": {
+  "message": "Uložte akýkoľvek chat s AI ako PDF, Word, Markdown a ďalšie jedným kliknutím. Všetko prebieha vo vašom prehliadači."
+ },
+ "g_open": {
+  "message": "Otvoriť $1"
+ },
+ "g_pin_h": {
+  "message": "Najprv ho pripnite na panel nástrojov"
+ },
+ "g_pin_p": {
+  "message": "Kliknite na ikonu dielika skladačky vpravo hore v Chrome a potom na špendlík vedľa ChatSave."
+ },
+ "g_how": {
+  "message": "Ako uložiť chat"
+ },
+ "g_s1_h": {
+  "message": "Otvorte chat"
+ },
+ "g_s1_p": {
+  "message": "V ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot a ďalších."
+ },
+ "g_s2_h": {
+  "message": "Celý chat: ikona na paneli"
+ },
+ "g_s2_p": {
+  "message": "Kliknite na ChatSave na paneli nástrojov. Na karte Export zvoľte PDF, Word, Markdown, Webová stránka, Text alebo JSON."
+ },
+ "g_s3_h": {
+  "message": "Jedna odpoveď: ikona exportu"
+ },
+ "g_s3_p": {
+  "message": "Pod každou odpoveďou AI, vedľa Kopírovať, ikona exportu odpoveď uloží, skopíruje alebo pošle do Notion."
+ },
+ "g_tip": {
+  "message": "Pre PDF zvoľte v okne tlače „Uložiť ako PDF“."
+ },
+ "g_more": {
+  "message": "Čo ďalšie môžete robiť"
+ },
+ "g_pub_h": {
+  "message": "Publikovať na webe"
+ },
+ "g_pub_p": {
+  "message": "Kód HTML v odpovedi dostane tlačidlo Publikovať. Pripojte Fylo.Host na karte Pripojenia a dajte chat alebo kód online. Opätovné publikovanie z rovnakého chatu aktualizuje rovnaký odkaz."
+ },
+ "g_notion_h": {
+  "message": "Synchronizácia s Notion"
+ },
+ "g_notion_p": {
+  "message": "Na karte Pripojenia vložte token integrácie Notion a vyberte stránku, pod ktorú sa budú chaty ukladať."
+ },
+ "g_set_h": {
+  "message": "Prispôsobte si ho"
+ },
+ "g_set_p": {
+  "message": "Na karte Nastavenia zvoľte, čo ponuka exportu zobrazuje, názov súboru, motív stránok a vaše meno na stránkach."
+ },
+ "g_private": {
+  "message": "Súkromie v základe: nič sa nenahráva, kým nezvolíte Publikovať alebo Notion."
+ },
+ "g_help": {
+  "message": "Potrebujete pomoc?"
+ },
+ "g_privacy": {
+  "message": "Súkromie"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

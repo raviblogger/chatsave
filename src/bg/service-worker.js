@@ -9,6 +9,7 @@ import { notion } from './notion.js';
 const FYLO = 'https://fylo.host';
 const REDIRECT = chrome.identity.getRedirectURL(); // https://<ext-id>.chromiumapp.org/
 const CLIENT_NAME = 'ChatSave (browser extension)';
+const t = (k) => chrome.i18n.getMessage(k) || k;
 
 /* ---------- storage ---------- */
 const store = {
@@ -76,7 +77,7 @@ async function connect() {
   }).toString();
   const back = await chrome.identity.launchWebAuthFlow({ url: u.toString(), interactive: true });
   const q = new URL(back).searchParams;
-  if (q.get('state') !== state) throw new Error('Sign-in was interrupted. Try again.');
+  if (q.get('state') !== state) throw new Error(t('e_signin'));
   if (q.get('error')) throw new Error(q.get('error_description') || q.get('error'));
   const code = q.get('code');
   const r = await fetch(meta.token_endpoint, {
@@ -126,7 +127,7 @@ class ApiError extends Error { constructor(msg, status, code) { super(msg); this
 
 async function api(method, path, body) {
   const token = await accessToken();
-  if (!token) throw new ApiError('Not connected to Fylo', 401, 'not_connected');
+  if (!token) throw new ApiError(t('e_not_connected'), 401, 'not_connected');
   const r = await fetch(FYLO + path, {
     method, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-Fylo-Source': 'extension:chatsave' },
     body: body ? JSON.stringify(body) : undefined
@@ -138,7 +139,7 @@ async function api(method, path, body) {
     const e = j.error && typeof j.error === 'object' ? j.error : j;
     const code = e.code || j.code || (r.status === 402 ? 'plan_limit' : r.status === 429 ? 'rate_limit' : r.status === 401 ? 'not_connected' : 'error');
     let msg = (typeof j.error === 'string' && j.error) || e.message || e.detail || j.message || '';
-    if (!msg || typeof msg !== 'string') msg = code === 'plan_limit' ? 'Your Fylo plan limit was reached.' : code === 'rate_limit' ? 'Too many requests — try again in a minute.' : `Fylo returned ${r.status}`;
+    if (!msg || typeof msg !== 'string') msg = code === 'plan_limit' ? t('e_plan') : code === 'rate_limit' ? t('e_rate') : `Fylo returned ${r.status}`;
     throw new ApiError(msg, r.status, code);
   }
   return j;
@@ -226,13 +227,13 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
         }
         case 'notion.status': { const n = await store.get('notion', null); return reply({ connected: !!n?.token, parent: n?.parent || null, name: n?.name || null }); }
         case 'notion.connect': { const v = await notion.verify(msg.token); const pages = await notion.pages(msg.token); await store.set({ notion: { token: msg.token, name: v.name, parent: null } }); return reply({ ok: true, name: v.name, pages }); }
-        case 'notion.pages': { const n = await store.get('notion'); if (!n?.token) throw new ApiError('Not connected to Notion', 401, 'not_connected'); return reply({ ok: true, pages: await notion.pages(n.token) }); }
+        case 'notion.pages': { const n = await store.get('notion'); if (!n?.token) throw new ApiError(t('e_notion_nc'), 401, 'not_connected'); return reply({ ok: true, pages: await notion.pages(n.token) }); }
         case 'notion.parent': { const n = await store.get('notion'); await store.set({ notion: { ...n, parent: msg.parent } }); return reply({ ok: true }); }
         case 'notion.disconnect': { await store.remove('notion'); return reply({ ok: true }); }
         case 'notion.export': {
           const n = await store.get('notion');
-          if (!n?.token) return reply({ ok: false, code: 'not_connected', error: 'Add your Notion token in the extension popup first.' });
-          if (!n.parent?.id) return reply({ ok: false, code: 'no_parent', error: 'Pick a parent page for Notion exports in the extension popup.' });
+          if (!n?.token) return reply({ ok: false, code: 'not_connected', error: t('e_notion_token') });
+          if (!n.parent?.id) return reply({ ok: false, code: 'no_parent', error: t('e_notion_parent') });
           const r = await notion.exportConversation(n.token, n.parent.id, msg.conv, msg.opts || {});
           return reply({ ok: true, ...r });
         }

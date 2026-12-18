@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: ייצוא צ'אטים של AI – שמירת ChatGPT,‏ Claude,‏ Gemini כ-PDF"
+ },
+ "extDesc": {
+  "message": "ייצוא ChatGPT,‏ Claude,‏ Gemini,‏ Grok,‏ DeepSeek ועוד ל-PDF,‏ Word,‏ Markdown,‏ Notion. חינם, בלי חשבון, הכול בדפדפן."
+ },
+ "m_head_chat": {
+  "message": "ייצוא כל הצ'אט"
+ },
+ "m_head_reply": {
+  "message": "ייצוא התשובה הזו"
+ },
+ "m_md": {
+  "message": "שמירה כ-Markdown"
+ },
+ "m_copy": {
+  "message": "העתקה כ-Markdown"
+ },
+ "m_docx": {
+  "message": "שמירה כ-Word ‏(.docx)"
+ },
+ "m_pdf": {
+  "message": "שמירה כ-PDF"
+ },
+ "m_html": {
+  "message": "שמירה כדף אינטרנט (HTML)"
+ },
+ "m_txt": {
+  "message": "שמירה כטקסט"
+ },
+ "m_json": {
+  "message": "שמירה כ-JSON"
+ },
+ "m_notion": {
+  "message": "סנכרון עם Notion"
+ },
+ "m_pubpage": {
+  "message": "פרסום כדף אינטרנט"
+ },
+ "m_pubcode": {
+  "message": "פרסום הקוד כאתר חי"
+ },
+ "m_updpage": {
+  "message": "עדכון דף האינטרנט"
+ },
+ "m_updcode": {
+  "message": "עדכון האתר החי"
+ },
+ "m_prompts": {
+  "message": "לכלול את השאלות שלי"
+ },
+ "m_asnew": {
+  "message": "פרסום כאתר חדש"
+ },
+ "b_publish": {
+  "message": "פרסום"
+ },
+ "b_publishing": {
+  "message": "מפרסם…"
+ },
+ "b_pub_title": {
+  "message": "פרסום הקוד הזה כאתר חי ב-Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "הקוד הזה אינו דף אינטרנט ב-HTML, ולכן אין מה לפרסם."
+ },
+ "t_pubfail": {
+  "message": "הפרסום נכשל"
+ },
+ "t_empty": {
+  "message": "עדיין אין מה לייצא. הצ'אט נראה ריק."
+ },
+ "t_saved_md": {
+  "message": "נשמר כ-Markdown"
+ },
+ "t_copied_md": {
+  "message": "ה-Markdown הועתק"
+ },
+ "t_saved_txt": {
+  "message": "נשמר כטקסט"
+ },
+ "t_saved_json": {
+  "message": "נשמר כ-JSON"
+ },
+ "t_saved_docx": {
+  "message": "נשמר כ-Word"
+ },
+ "t_saved_html": {
+  "message": "נשמר כדף אינטרנט"
+ },
+ "t_notion_sending": {
+  "message": "שולח ל-Notion…"
+ },
+ "t_notion_fail": {
+  "message": "הסנכרון עם Notion נכשל"
+ },
+ "t_notion_saved": {
+  "message": "נשמר ב-Notion ‏($1 בלוקים)"
+ },
+ "t_print_fail": {
+  "message": "לא ניתן לפתוח את תצוגת ההדפסה"
+ },
+ "t_pdf_hint": {
+  "message": "בחרו \"שמירה כ-PDF\" בחלון ההדפסה"
+ },
+ "t_export_fail": {
+  "message": "הייצוא נכשל"
+ },
+ "t_connect_first": {
+  "message": "קודם חברו את חשבון Fylo.Host (סמל ChatSave ← חיבור)."
+ },
+ "t_connected_as": {
+  "message": "מחובר בתור $1"
+ },
+ "t_publishing_site": {
+  "message": "מפרסם את האתר…"
+ },
+ "t_publishing_page": {
+  "message": "מפרסם את הדף…"
+ },
+ "t_pending": {
+  "message": "ממתין לאישורכם · AI Safe Mode פעיל, ולכן השינוי עדיין לא באוויר. אשרו אותו בלוח הבקרה של Fylo והוא יעלה בכתובת הזו."
+ },
+ "t_open_preview": {
+  "message": "פתיחת תצוגה מקדימה"
+ },
+ "t_approve": {
+  "message": "אישור ב-Fylo"
+ },
+ "t_updated": {
+  "message": "האתר עודכן · אותה כתובת, גרסה חדשה · הקישור הועתק"
+ },
+ "t_published": {
+  "message": "פורסם · הקישור הועתק"
+ },
+ "t_open": {
+  "message": "פתיחה"
+ },
+ "t_plans": {
+  "message": "לצפייה בתוכניות"
+ },
+ "t_loading": {
+  "message": "טוען את כל הצ'אט… $1 הודעות"
+ },
+ "e_not_connected": {
+  "message": "לא מחובר ל-Fylo.Host"
+ },
+ "e_plan": {
+  "message": "הגעתם למגבלת התוכנית שלכם ב-Fylo."
+ },
+ "e_rate": {
+  "message": "יותר מדי בקשות. נסו שוב בעוד דקה."
+ },
+ "e_signin": {
+  "message": "ההתחברות נקטעה. נסו שוב."
+ },
+ "e_notion_nc": {
+  "message": "לא מחובר ל-Notion"
+ },
+ "e_notion_token": {
+  "message": "קודם הוסיפו את אסימון ה-Notion בחלון של ChatSave."
+ },
+ "e_notion_parent": {
+  "message": "בחרו דף לייצוא ל-Notion בחלון של ChatSave."
+ },
+ "p_tab_export": {
+  "message": "ייצוא"
+ },
+ "p_tab_connect": {
+  "message": "חיבורים"
+ },
+ "p_tab_settings": {
+  "message": "הגדרות"
+ },
+ "p_save_chat": {
+  "message": "שמירת כל הצ'אט"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "דף אינטרנט"
+ },
+ "p_text": {
+  "message": "טקסט"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "עובד ב-"
+ },
+ "p_diag": {
+  "message": "העתקת אבחון הדף"
+ },
+ "p_diag_done": {
+  "message": "האבחון הועתק"
+ },
+ "p_open_chat": {
+  "message": "פתחו צ'אט AI"
+ },
+ "p_reload": {
+  "message": "טענו מחדש את כרטיסיית הצ'אט"
+ },
+ "p_no_msgs": {
+  "message": "אין עדיין הודעות"
+ },
+ "p_msgs": {
+  "message": "$1 הודעות"
+ },
+ "p_fylo_desc": {
+  "message": "פרסמו צ'אט כדף אינטרנט, או את הקוד מתשובה כאתר חי."
+ },
+ "p_connect": {
+  "message": "חיבור"
+ },
+ "p_disconnect": {
+  "message": "ניתוק"
+ },
+ "p_connected": {
+  "message": "מחובר"
+ },
+ "p_not_connected": {
+  "message": "לא מחובר"
+ },
+ "p_notion_desc": {
+  "message": "צרו שילוב פנימי ב-notion.so/my-integrations, שתפו איתו דף והדביקו את האסימון שלו."
+ },
+ "p_save_under": {
+  "message": "שמירה תחת"
+ },
+ "p_choose_page": {
+  "message": "בחרו דף…"
+ },
+ "p_loading_pages": {
+  "message": "טוען דפים…"
+ },
+ "p_no_pages": {
+  "message": "אין דפים ששותפו עם השילוב"
+ },
+ "p_paste_token": {
+  "message": "הדביקו את אסימון השילוב של Notion"
+ },
+ "p_token_rejected": {
+  "message": "Notion דחה את האסימון"
+ },
+ "p_no_pages_yet": {
+  "message": "מחובר, אבל עדיין לא שותפו דפים עם השילוב"
+ },
+ "p_wrong": {
+  "message": "משהו השתבש"
+ },
+ "p_show_menu": {
+  "message": "להציג בתפריט הייצוא"
+ },
+ "p_pub_web": {
+  "message": "פרסום דף אינטרנט"
+ },
+ "p_pub_code": {
+  "message": "פרסום קוד"
+ },
+ "p_keep_one": {
+  "message": "השאירו לפחות פריט אחד בתפריט"
+ },
+ "p_filename": {
+  "message": "שם הקובץ"
+ },
+ "p_filename_hint": {
+  "message": "אפשר להשתמש ב-{title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "ערכת נושא לדפים"
+ },
+ "p_light": {
+  "message": "בהירה"
+ },
+ "p_dark": {
+  "message": "כהה"
+ },
+ "p_auto": {
+  "message": "לפי המערכת"
+ },
+ "p_author": {
+  "message": "השם שלכם בדפים"
+ },
+ "p_optional": {
+  "message": "אופציונלי"
+ },
+ "p_privacy": {
+  "message": "הכול נוצר בדפדפן שלכם. שום דבר לא מועלה אלא אם תפרסמו."
+ },
+ "pr_nothing": {
+  "message": "אין מה להדפיס. חזרו לצ'אט ונסו שוב."
+ },
+ "g_title": {
+  "message": "ברוכים הבאים ל-ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "מותקן ומוכן"
+ },
+ "g_h1": {
+  "message": "תודה שהתקנתם את ChatSave"
+ },
+ "g_lead": {
+  "message": "שמרו כל צ'אט AI כ-PDF,‏ Word,‏ Markdown ועוד בלחיצה אחת. הכול קורה בדפדפן שלכם."
+ },
+ "g_open": {
+  "message": "פתיחת $1"
+ },
+ "g_pin_h": {
+  "message": "קודם כול, הצמידו אותו לסרגל הכלים"
+ },
+ "g_pin_p": {
+  "message": "לחצו על סמל הפאזל בפינה העליונה של Chrome, ואז על הנעץ שליד ChatSave."
+ },
+ "g_how": {
+  "message": "איך שומרים צ'אט"
+ },
+ "g_s1_h": {
+  "message": "פתחו צ'אט"
+ },
+ "g_s1_p": {
+  "message": "ב-ChatGPT,‏ Claude,‏ Gemini,‏ Grok,‏ DeepSeek,‏ Perplexity,‏ Copilot ועוד."
+ },
+ "g_s2_h": {
+  "message": "כל הצ'אט: הסמל בסרגל הכלים"
+ },
+ "g_s2_p": {
+  "message": "לחצו על ChatSave בסרגל הכלים. בכרטיסייה \"ייצוא\" בחרו PDF,‏ Word,‏ Markdown, דף אינטרנט, טקסט או JSON."
+ },
+ "g_s3_h": {
+  "message": "תשובה אחת: סמל הייצוא"
+ },
+ "g_s3_p": {
+  "message": "מתחת לכל תשובת AI, ליד \"העתקה\", סמל הייצוא שומר את התשובה, מעתיק אותה או שולח אותה ל-Notion."
+ },
+ "g_tip": {
+  "message": "ל-PDF בחרו \"שמירה כ-PDF\" בחלון ההדפסה."
+ },
+ "g_more": {
+  "message": "עוד דברים שאפשר לעשות"
+ },
+ "g_pub_h": {
+  "message": "פרסום ברשת"
+ },
+ "g_pub_p": {
+  "message": "קוד HTML בתשובה מקבל כפתור \"פרסום\". חברו את Fylo.Host בכרטיסייה \"חיבורים\" כדי להעלות צ'אט או קוד לרשת. פרסום חוזר מאותו צ'אט מעדכן את אותו קישור."
+ },
+ "g_notion_h": {
+  "message": "סנכרון עם Notion"
+ },
+ "g_notion_p": {
+  "message": "בכרטיסייה \"חיבורים\" הדביקו אסימון שילוב של Notion ובחרו דף שתחתיו יישמרו הצ'אטים."
+ },
+ "g_set_h": {
+  "message": "התאימו אותו לעצמכם"
+ },
+ "g_set_p": {
+  "message": "בכרטיסייה \"הגדרות\" בחרו מה יופיע בתפריט הייצוא, את שם הקובץ, את ערכת הנושא לדפים ואת השם שלכם בדפים."
+ },
+ "g_private": {
+  "message": "פרטיות כברירת מחדל: שום דבר לא מועלה אלא אם תבחרו \"פרסום\" או Notion."
+ },
+ "g_help": {
+  "message": "צריכים עזרה?"
+ },
+ "g_privacy": {
+  "message": "פרטיות"
+ },
+ "dir": {
+  "message": "rtl"
+ }
+}

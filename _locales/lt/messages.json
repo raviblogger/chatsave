@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: DI pokalbių eksportas – ChatGPT, Claude, Gemini į PDF, MD"
+ },
+ "extDesc": {
+  "message": "Eksportuokite ChatGPT, Claude, Gemini, Grok, DeepSeek ir kt. į PDF, Word, Markdown, Notion. Nemokamai, be paskyros, naršyklėje."
+ },
+ "m_head_chat": {
+  "message": "Eksportuoti visą pokalbį"
+ },
+ "m_head_reply": {
+  "message": "Eksportuoti šį atsakymą"
+ },
+ "m_md": {
+  "message": "Išsaugoti kaip Markdown"
+ },
+ "m_copy": {
+  "message": "Kopijuoti kaip Markdown"
+ },
+ "m_docx": {
+  "message": "Išsaugoti kaip Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Išsaugoti kaip PDF"
+ },
+ "m_html": {
+  "message": "Išsaugoti kaip tinklalapį (HTML)"
+ },
+ "m_txt": {
+  "message": "Išsaugoti kaip tekstą"
+ },
+ "m_json": {
+  "message": "Išsaugoti kaip JSON"
+ },
+ "m_notion": {
+  "message": "Sinchronizuoti su Notion"
+ },
+ "m_pubpage": {
+  "message": "Paskelbti kaip tinklalapį"
+ },
+ "m_pubcode": {
+  "message": "Paskelbti kodą kaip svetainę"
+ },
+ "m_updpage": {
+  "message": "Atnaujinti tinklalapį"
+ },
+ "m_updcode": {
+  "message": "Atnaujinti svetainę"
+ },
+ "m_prompts": {
+  "message": "Įtraukti mano klausimus"
+ },
+ "m_asnew": {
+  "message": "Paskelbti kaip naują svetainę"
+ },
+ "b_publish": {
+  "message": "Paskelbti"
+ },
+ "b_publishing": {
+  "message": "Skelbiama…"
+ },
+ "b_pub_title": {
+  "message": "Paskelbti šį kodą kaip svetainę Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Šis kodas nėra HTML tinklalapis, todėl nėra ką skelbti."
+ },
+ "t_pubfail": {
+  "message": "Nepavyko paskelbti"
+ },
+ "t_empty": {
+  "message": "Kol kas nėra ką eksportuoti. Pokalbis atrodo tuščias."
+ },
+ "t_saved_md": {
+  "message": "Išsaugota kaip Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown nukopijuotas"
+ },
+ "t_saved_txt": {
+  "message": "Išsaugota kaip tekstas"
+ },
+ "t_saved_json": {
+  "message": "Išsaugota kaip JSON"
+ },
+ "t_saved_docx": {
+  "message": "Išsaugota kaip Word"
+ },
+ "t_saved_html": {
+  "message": "Išsaugota kaip tinklalapis"
+ },
+ "t_notion_sending": {
+  "message": "Siunčiama į Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Nepavyko sinchronizuoti su Notion"
+ },
+ "t_notion_saved": {
+  "message": "Išsaugota Notion (blokų: $1)"
+ },
+ "t_print_fail": {
+  "message": "Nepavyko atidaryti spausdinimo peržiūros"
+ },
+ "t_pdf_hint": {
+  "message": "Spausdinimo lange pasirinkite „Išsaugoti kaip PDF“"
+ },
+ "t_export_fail": {
+  "message": "Nepavyko eksportuoti"
+ },
+ "t_connect_first": {
+  "message": "Pirmiausia prijunkite savo Fylo.Host paskyrą (ChatSave piktograma → Prijungti)."
+ },
+ "t_connected_as": {
+  "message": "Prisijungta kaip $1"
+ },
+ "t_publishing_site": {
+  "message": "Skelbiama svetainė…"
+ },
+ "t_publishing_page": {
+  "message": "Skelbiamas puslapis…"
+ },
+ "t_pending": {
+  "message": "Laukiama jūsų patvirtinimo · AI Safe Mode įjungtas, todėl pakeitimas dar nepaskelbtas. Patvirtinkite jį Fylo valdymo skydelyje ir jis atsiras šiuo adresu."
+ },
+ "t_open_preview": {
+  "message": "Atidaryti peržiūrą"
+ },
+ "t_approve": {
+  "message": "Patvirtinti Fylo"
+ },
+ "t_updated": {
+  "message": "Svetainė atnaujinta · Tas pats adresas, nauja versija · nuoroda nukopijuota"
+ },
+ "t_published": {
+  "message": "Paskelbta · nuoroda nukopijuota"
+ },
+ "t_open": {
+  "message": "Atidaryti"
+ },
+ "t_plans": {
+  "message": "Žiūrėti planus"
+ },
+ "t_loading": {
+  "message": "Įkeliamas visas pokalbis… žinučių: $1"
+ },
+ "e_not_connected": {
+  "message": "Neprisijungta prie Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Pasiekta jūsų Fylo plano riba."
+ },
+ "e_rate": {
+  "message": "Per daug užklausų. Bandykite dar kartą po minutės."
+ },
+ "e_signin": {
+  "message": "Prisijungimas nutrūko. Bandykite dar kartą."
+ },
+ "e_notion_nc": {
+  "message": "Neprisijungta prie Notion"
+ },
+ "e_notion_token": {
+  "message": "Pirmiausia ChatSave lange pridėkite Notion prieigos raktą."
+ },
+ "e_notion_parent": {
+  "message": "ChatSave lange pasirinkite puslapį eksportui į Notion."
+ },
+ "p_tab_export": {
+  "message": "Eksportas"
+ },
+ "p_tab_connect": {
+  "message": "Prijungimai"
+ },
+ "p_tab_settings": {
+  "message": "Nustatymai"
+ },
+ "p_save_chat": {
+  "message": "Išsaugoti visą pokalbį"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Tinklalapis"
+ },
+ "p_text": {
+  "message": "Tekstas"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Veikia"
+ },
+ "p_diag": {
+  "message": "Kopijuoti puslapio diagnostiką"
+ },
+ "p_diag_done": {
+  "message": "Diagnostika nukopijuota"
+ },
+ "p_open_chat": {
+  "message": "Atidarykite DI pokalbį"
+ },
+ "p_reload": {
+  "message": "Iš naujo įkelkite pokalbio skirtuką"
+ },
+ "p_no_msgs": {
+  "message": "Kol kas žinučių nėra"
+ },
+ "p_msgs": {
+  "message": "Žinučių: $1"
+ },
+ "p_fylo_desc": {
+  "message": "Paskelbkite pokalbį kaip tinklalapį arba atsakymo kodą kaip svetainę."
+ },
+ "p_connect": {
+  "message": "Prijungti"
+ },
+ "p_disconnect": {
+  "message": "Atjungti"
+ },
+ "p_connected": {
+  "message": "Prisijungta"
+ },
+ "p_not_connected": {
+  "message": "Neprisijungta"
+ },
+ "p_notion_desc": {
+  "message": "Sukurkite vidinę integraciją adresu notion.so/my-integrations, bendrinkite su ja puslapį ir įklijuokite jos prieigos raktą."
+ },
+ "p_save_under": {
+  "message": "Išsaugoti į"
+ },
+ "p_choose_page": {
+  "message": "Pasirinkite puslapį…"
+ },
+ "p_loading_pages": {
+  "message": "Įkeliami puslapiai…"
+ },
+ "p_no_pages": {
+  "message": "Su integracija nebendrinamas joks puslapis"
+ },
+ "p_paste_token": {
+  "message": "Įklijuokite Notion integracijos prieigos raktą"
+ },
+ "p_token_rejected": {
+  "message": "Notion atmetė prieigos raktą"
+ },
+ "p_no_pages_yet": {
+  "message": "Prisijungta, bet su integracija dar nebendrinamas joks puslapis"
+ },
+ "p_wrong": {
+  "message": "Kažkas nepavyko"
+ },
+ "p_show_menu": {
+  "message": "Rodyti eksporto meniu"
+ },
+ "p_pub_web": {
+  "message": "Paskelbti puslapį"
+ },
+ "p_pub_code": {
+  "message": "Paskelbti kodą"
+ },
+ "p_keep_one": {
+  "message": "Palikite meniu bent vieną punktą"
+ },
+ "p_filename": {
+  "message": "Failo pavadinimas"
+ },
+ "p_filename_hint": {
+  "message": "Naudokite {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Puslapių tema"
+ },
+ "p_light": {
+  "message": "Šviesi"
+ },
+ "p_dark": {
+  "message": "Tamsi"
+ },
+ "p_auto": {
+  "message": "Kaip sistemoje"
+ },
+ "p_author": {
+  "message": "Jūsų vardas puslapiuose"
+ },
+ "p_optional": {
+  "message": "neprivaloma"
+ },
+ "p_privacy": {
+  "message": "Viskas sukuriama jūsų naršyklėje. Niekas neįkeliama, nebent paskelbiate."
+ },
+ "pr_nothing": {
+  "message": "Nėra ką spausdinti. Grįžkite į pokalbį ir bandykite dar kartą."
+ },
+ "g_title": {
+  "message": "Sveiki atvykę į ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Įdiegta ir paruošta"
+ },
+ "g_h1": {
+  "message": "Ačiū, kad įdiegėte ChatSave"
+ },
+ "g_lead": {
+  "message": "Išsaugokite bet kurį DI pokalbį kaip PDF, Word, Markdown ir kt. vienu spustelėjimu. Viskas vyksta jūsų naršyklėje."
+ },
+ "g_open": {
+  "message": "Atidaryti $1"
+ },
+ "g_pin_h": {
+  "message": "Pirmiausia prisekite jį prie įrankių juostos"
+ },
+ "g_pin_p": {
+  "message": "Spustelėkite dėlionės piktogramą „Chrome“ viršuje dešinėje, tada smeigtuką šalia ChatSave."
+ },
+ "g_how": {
+  "message": "Kaip išsaugoti pokalbį"
+ },
+ "g_s1_h": {
+  "message": "Atidarykite pokalbį"
+ },
+ "g_s1_p": {
+  "message": "ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot ir kt."
+ },
+ "g_s2_h": {
+  "message": "Visas pokalbis: įrankių juostos piktograma"
+ },
+ "g_s2_p": {
+  "message": "Įrankių juostoje spustelėkite ChatSave. Skirtuke Eksportas pasirinkite PDF, Word, Markdown, Tinklalapis, Tekstas arba JSON."
+ },
+ "g_s3_h": {
+  "message": "Vienas atsakymas: eksporto piktograma"
+ },
+ "g_s3_p": {
+  "message": "Po kiekvienu DI atsakymu, šalia Kopijuoti, eksporto piktograma išsaugo atsakymą, nukopijuoja jį arba išsiunčia į Notion."
+ },
+ "g_tip": {
+  "message": "PDF failui spausdinimo lange pasirinkite „Išsaugoti kaip PDF“."
+ },
+ "g_more": {
+  "message": "Ką dar galite daryti"
+ },
+ "g_pub_h": {
+  "message": "Skelbimas internete"
+ },
+ "g_pub_p": {
+  "message": "HTML kodas atsakyme gauna mygtuką Paskelbti. Prijunkite Fylo.Host skirtuke Prijungimai, kad paskelbtumėte pokalbį ar kodą internete. Pakartotinai paskelbus iš to paties pokalbio atnaujinama ta pati nuoroda."
+ },
+ "g_notion_h": {
+  "message": "Sinchronizavimas su Notion"
+ },
+ "g_notion_p": {
+  "message": "Skirtuke Prijungimai įklijuokite Notion integracijos prieigos raktą ir pasirinkite puslapį, kuriame bus saugomi pokalbiai."
+ },
+ "g_set_h": {
+  "message": "Pritaikykite sau"
+ },
+ "g_set_p": {
+  "message": "Skirtuke Nustatymai pasirinkite, ką rodo eksporto meniu, failo pavadinimą, puslapių temą ir savo vardą puslapiuose."
+ },
+ "g_private": {
+  "message": "Privatu iš esmės: niekas neįkeliama, nebent pasirenkate Paskelbti arba Notion."
+ },
+ "g_help": {
+  "message": "Reikia pagalbos?"
+ },
+ "g_privacy": {
+  "message": "Privatumas"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

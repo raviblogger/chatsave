@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: exportador de xats d'IA – ChatGPT, Claude, Gemini a PDF, MD"
+ },
+ "extDesc": {
+  "message": "Exporta ChatGPT, Claude, Gemini, Grok, DeepSeek i més a PDF, Word, Markdown, Notion. Gratuït, sense compte, tot al navegador."
+ },
+ "m_head_chat": {
+  "message": "Exporta tot el xat"
+ },
+ "m_head_reply": {
+  "message": "Exporta aquesta resposta"
+ },
+ "m_md": {
+  "message": "Desa com a Markdown"
+ },
+ "m_copy": {
+  "message": "Copia com a Markdown"
+ },
+ "m_docx": {
+  "message": "Desa com a Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Desa com a PDF"
+ },
+ "m_html": {
+  "message": "Desa com a pàgina web (HTML)"
+ },
+ "m_txt": {
+  "message": "Desa com a text"
+ },
+ "m_json": {
+  "message": "Desa com a JSON"
+ },
+ "m_notion": {
+  "message": "Sincronitza amb Notion"
+ },
+ "m_pubpage": {
+  "message": "Publica com a pàgina web"
+ },
+ "m_pubcode": {
+  "message": "Publica el codi com a lloc en línia"
+ },
+ "m_updpage": {
+  "message": "Actualitza la pàgina web"
+ },
+ "m_updcode": {
+  "message": "Actualitza el lloc en línia"
+ },
+ "m_prompts": {
+  "message": "Inclou les meves peticions"
+ },
+ "m_asnew": {
+  "message": "Publica com a lloc nou"
+ },
+ "b_publish": {
+  "message": "Publica"
+ },
+ "b_publishing": {
+  "message": "S'està publicant…"
+ },
+ "b_pub_title": {
+  "message": "Publica aquest codi com a lloc en línia a Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Aquest codi no és una pàgina web HTML, així que no hi ha res a publicar."
+ },
+ "t_pubfail": {
+  "message": "No s'ha pogut publicar"
+ },
+ "t_empty": {
+  "message": "Encara no hi ha res a exportar. El xat sembla buit."
+ },
+ "t_saved_md": {
+  "message": "Desat com a Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown copiat"
+ },
+ "t_saved_txt": {
+  "message": "Desat com a text"
+ },
+ "t_saved_json": {
+  "message": "Desat com a JSON"
+ },
+ "t_saved_docx": {
+  "message": "Desat com a Word"
+ },
+ "t_saved_html": {
+  "message": "Desat com a pàgina web"
+ },
+ "t_notion_sending": {
+  "message": "S'està enviant a Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Ha fallat la sincronització amb Notion"
+ },
+ "t_notion_saved": {
+  "message": "Desat a Notion ($1 blocs)"
+ },
+ "t_print_fail": {
+  "message": "No s'ha pogut obrir la vista d'impressió"
+ },
+ "t_pdf_hint": {
+  "message": "Tria «Desa com a PDF» a la finestra d'impressió"
+ },
+ "t_export_fail": {
+  "message": "Ha fallat l'exportació"
+ },
+ "t_connect_first": {
+  "message": "Primer connecta el teu compte de Fylo.Host (icona de ChatSave → Connecta)."
+ },
+ "t_connected_as": {
+  "message": "Connectat com a $1"
+ },
+ "t_publishing_site": {
+  "message": "S'està publicant el lloc…"
+ },
+ "t_publishing_page": {
+  "message": "S'està publicant la pàgina…"
+ },
+ "t_pending": {
+  "message": "Pendent de la teva aprovació · AI Safe Mode està activat, així que el canvi encara no és en línia. Aprova'l al tauler de Fylo i es publicarà en aquesta URL."
+ },
+ "t_open_preview": {
+  "message": "Obre la previsualització"
+ },
+ "t_approve": {
+  "message": "Aprova a Fylo"
+ },
+ "t_updated": {
+  "message": "El lloc s'ha actualitzat · Mateixa URL, versió nova · enllaç copiat"
+ },
+ "t_published": {
+  "message": "Publicat · enllaç copiat"
+ },
+ "t_open": {
+  "message": "Obre"
+ },
+ "t_plans": {
+  "message": "Mira els plans"
+ },
+ "t_loading": {
+  "message": "S'està carregant tot el xat… $1 missatges"
+ },
+ "e_not_connected": {
+  "message": "No connectat a Fylo.Host"
+ },
+ "e_plan": {
+  "message": "S'ha arribat al límit del teu pla de Fylo."
+ },
+ "e_rate": {
+  "message": "Massa sol·licituds. Torna-ho a provar d'aquí a un minut."
+ },
+ "e_signin": {
+  "message": "S'ha interromput l'inici de sessió. Torna-ho a provar."
+ },
+ "e_notion_nc": {
+  "message": "No connectat a Notion"
+ },
+ "e_notion_token": {
+  "message": "Primer afegeix el teu testimoni de Notion a la finestra de ChatSave."
+ },
+ "e_notion_parent": {
+  "message": "Tria una pàgina per a les exportacions a Notion a la finestra de ChatSave."
+ },
+ "p_tab_export": {
+  "message": "Exporta"
+ },
+ "p_tab_connect": {
+  "message": "Connexions"
+ },
+ "p_tab_settings": {
+  "message": "Configuració"
+ },
+ "p_save_chat": {
+  "message": "Desa tot el xat"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Pàgina web"
+ },
+ "p_text": {
+  "message": "Text"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Funciona a"
+ },
+ "p_diag": {
+  "message": "Copia el diagnòstic de la pàgina"
+ },
+ "p_diag_done": {
+  "message": "Diagnòstic copiat"
+ },
+ "p_open_chat": {
+  "message": "Obre un xat d'IA"
+ },
+ "p_reload": {
+  "message": "Torna a carregar la pestanya del xat"
+ },
+ "p_no_msgs": {
+  "message": "Encara no hi ha missatges"
+ },
+ "p_msgs": {
+  "message": "$1 missatges"
+ },
+ "p_fylo_desc": {
+  "message": "Publica un xat com a pàgina web, o el codi d'una resposta com a lloc en línia."
+ },
+ "p_connect": {
+  "message": "Connecta"
+ },
+ "p_disconnect": {
+  "message": "Desconnecta"
+ },
+ "p_connected": {
+  "message": "Connectat"
+ },
+ "p_not_connected": {
+  "message": "No connectat"
+ },
+ "p_notion_desc": {
+  "message": "Crea una integració interna a notion.so/my-integrations, comparteix-hi una pàgina i enganxa'n el testimoni."
+ },
+ "p_save_under": {
+  "message": "Desa a"
+ },
+ "p_choose_page": {
+  "message": "Tria una pàgina…"
+ },
+ "p_loading_pages": {
+  "message": "S'estan carregant les pàgines…"
+ },
+ "p_no_pages": {
+  "message": "No hi ha cap pàgina compartida amb la integració"
+ },
+ "p_paste_token": {
+  "message": "Enganxa el testimoni d'integració de Notion"
+ },
+ "p_token_rejected": {
+  "message": "Notion ha rebutjat el testimoni"
+ },
+ "p_no_pages_yet": {
+  "message": "Connectat, però encara no hi ha cap pàgina compartida amb la integració"
+ },
+ "p_wrong": {
+  "message": "Alguna cosa ha fallat"
+ },
+ "p_show_menu": {
+  "message": "Mostra al menú Exporta"
+ },
+ "p_pub_web": {
+  "message": "Publica pàgina web"
+ },
+ "p_pub_code": {
+  "message": "Publica codi"
+ },
+ "p_keep_one": {
+  "message": "Deixa com a mínim un element al menú"
+ },
+ "p_filename": {
+  "message": "Nom del fitxer"
+ },
+ "p_filename_hint": {
+  "message": "Fes servir {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Tema de les pàgines"
+ },
+ "p_light": {
+  "message": "Clar"
+ },
+ "p_dark": {
+  "message": "Fosc"
+ },
+ "p_auto": {
+  "message": "Com el sistema"
+ },
+ "p_author": {
+  "message": "El teu nom a les pàgines"
+ },
+ "p_optional": {
+  "message": "opcional"
+ },
+ "p_privacy": {
+  "message": "Tot es crea al teu navegador. No es puja res tret que publiquis."
+ },
+ "pr_nothing": {
+  "message": "No hi ha res a imprimir. Torna al xat i torna-ho a provar."
+ },
+ "g_title": {
+  "message": "Et donem la benvinguda a ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Instal·lat i a punt"
+ },
+ "g_h1": {
+  "message": "Gràcies per instal·lar ChatSave"
+ },
+ "g_lead": {
+  "message": "Desa qualsevol xat d'IA com a PDF, Word, Markdown i més, amb un clic. Tot passa al teu navegador."
+ },
+ "g_open": {
+  "message": "Obre $1"
+ },
+ "g_pin_h": {
+  "message": "Primer, fixa'l a la barra d'eines"
+ },
+ "g_pin_p": {
+  "message": "Fes clic a la icona del trencaclosques a dalt a la dreta de Chrome i després a la xinxeta al costat de ChatSave."
+ },
+ "g_how": {
+  "message": "Com desar un xat"
+ },
+ "g_s1_h": {
+  "message": "Obre un xat"
+ },
+ "g_s1_p": {
+  "message": "A ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot i més."
+ },
+ "g_s2_h": {
+  "message": "Tot el xat: la icona de la barra"
+ },
+ "g_s2_p": {
+  "message": "Fes clic a ChatSave a la barra d'eines. A la pestanya Exporta, tria PDF, Word, Markdown, Pàgina web, Text o JSON."
+ },
+ "g_s3_h": {
+  "message": "Una resposta: la icona Exporta"
+ },
+ "g_s3_p": {
+  "message": "Sota cada resposta de l'IA, al costat de Copia, la icona Exporta desa la resposta, la copia o l'envia a Notion."
+ },
+ "g_tip": {
+  "message": "Per a PDF, tria «Desa com a PDF» a la finestra d'impressió."
+ },
+ "g_more": {
+  "message": "Més coses que pots fer"
+ },
+ "g_pub_h": {
+  "message": "Publica al web"
+ },
+ "g_pub_p": {
+  "message": "El codi HTML d'una resposta té un botó Publica. Connecta Fylo.Host a la pestanya Connexions per posar en línia un xat o codi. Tornar a publicar des del mateix xat actualitza el mateix enllaç."
+ },
+ "g_notion_h": {
+  "message": "Sincronitza amb Notion"
+ },
+ "g_notion_p": {
+  "message": "A la pestanya Connexions, enganxa un testimoni d'integració de Notion i tria la pàgina on desar els xats."
+ },
+ "g_set_h": {
+  "message": "Fes-lo teu"
+ },
+ "g_set_p": {
+  "message": "A la pestanya Configuració, tria què mostra el menú Exporta, el nom del fitxer, el tema de les pàgines i el teu nom a les pàgines."
+ },
+ "g_private": {
+  "message": "Privat per disseny: no es puja res tret que triïs Publica o Notion."
+ },
+ "g_help": {
+  "message": "Necessites ajuda?"
+ },
+ "g_privacy": {
+  "message": "Privadesa"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave：AI 聊天匯出 – 將 ChatGPT、Claude、Gemini 儲存為 PDF、MD 等"
+ },
+ "extDesc": {
+  "message": "將 ChatGPT、Claude、Gemini、Grok、DeepSeek 等匯出為 PDF、Word、Markdown、Notion。免費、無需帳號，全部在瀏覽器中完成。"
+ },
+ "m_head_chat": {
+  "message": "匯出整個對話"
+ },
+ "m_head_reply": {
+  "message": "匯出此回覆"
+ },
+ "m_md": {
+  "message": "儲存為 Markdown"
+ },
+ "m_copy": {
+  "message": "複製為 Markdown"
+ },
+ "m_docx": {
+  "message": "儲存為 Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "儲存為 PDF"
+ },
+ "m_html": {
+  "message": "儲存為網頁 (HTML)"
+ },
+ "m_txt": {
+  "message": "儲存為文字"
+ },
+ "m_json": {
+  "message": "儲存為 JSON"
+ },
+ "m_notion": {
+  "message": "同步到 Notion"
+ },
+ "m_pubpage": {
+  "message": "釋出為網頁"
+ },
+ "m_pubcode": {
+  "message": "將程式碼釋出為線上網站"
+ },
+ "m_updpage": {
+  "message": "更新網頁"
+ },
+ "m_updcode": {
+  "message": "更新線上網站"
+ },
+ "m_prompts": {
+  "message": "包含我的提問"
+ },
+ "m_asnew": {
+  "message": "釋出為新網站"
+ },
+ "b_publish": {
+  "message": "釋出"
+ },
+ "b_publishing": {
+  "message": "正在釋出…"
+ },
+ "b_pub_title": {
+  "message": "在 Fylo.Host 上將此程式碼釋出為線上網站"
+ },
+ "t_notpage": {
+  "message": "此程式碼不是 HTML 網頁，沒有可釋出的內容。"
+ },
+ "t_pubfail": {
+  "message": "釋出失敗"
+ },
+ "t_empty": {
+  "message": "暫無可匯出的內容，對話似乎是空的。"
+ },
+ "t_saved_md": {
+  "message": "已儲存為 Markdown"
+ },
+ "t_copied_md": {
+  "message": "已複製 Markdown"
+ },
+ "t_saved_txt": {
+  "message": "已儲存為文字"
+ },
+ "t_saved_json": {
+  "message": "已儲存為 JSON"
+ },
+ "t_saved_docx": {
+  "message": "已儲存為 Word"
+ },
+ "t_saved_html": {
+  "message": "已儲存為網頁"
+ },
+ "t_notion_sending": {
+  "message": "正在傳送到 Notion…"
+ },
+ "t_notion_fail": {
+  "message": "同步到 Notion 失敗"
+ },
+ "t_notion_saved": {
+  "message": "已儲存到 Notion（$1 個塊）"
+ },
+ "t_print_fail": {
+  "message": "無法開啟列印預覽"
+ },
+ "t_pdf_hint": {
+  "message": "請在列印視窗中選擇「另存為 PDF」"
+ },
+ "t_export_fail": {
+  "message": "匯出失敗"
+ },
+ "t_connect_first": {
+  "message": "請先連線你的 Fylo.Host 帳號（ChatSave 圖示 → 連線）。"
+ },
+ "t_connected_as": {
+  "message": "已連線：$1"
+ },
+ "t_publishing_site": {
+  "message": "正在釋出網站…"
+ },
+ "t_publishing_page": {
+  "message": "正在釋出頁面…"
+ },
+ "t_pending": {
+  "message": "等待你的批准 · AI Safe Mode 已開啟，因此此更改尚未上線。在 Fylo 控制檯中批准後，它將在此 URL 上線。"
+ },
+ "t_open_preview": {
+  "message": "開啟預覽"
+ },
+ "t_approve": {
+  "message": "在 Fylo 中批准"
+ },
+ "t_updated": {
+  "message": "網站已更新 · 網址不變，版本已更新 · 連結已複製"
+ },
+ "t_published": {
+  "message": "已釋出 · 連結已複製"
+ },
+ "t_open": {
+  "message": "開啟"
+ },
+ "t_plans": {
+  "message": "檢視套餐"
+ },
+ "t_loading": {
+  "message": "正在載入完整對話… $1 條訊息"
+ },
+ "e_not_connected": {
+  "message": "未連線到 Fylo.Host"
+ },
+ "e_plan": {
+  "message": "已達到你的 Fylo 套餐上限。"
+ },
+ "e_rate": {
+  "message": "請求過多，請一分鐘後重試。"
+ },
+ "e_signin": {
+  "message": "登入被中斷，請重試。"
+ },
+ "e_notion_nc": {
+  "message": "未連線到 Notion"
+ },
+ "e_notion_token": {
+  "message": "請先在 ChatSave 彈出式視窗中新增你的 Notion 權杖。"
+ },
+ "e_notion_parent": {
+  "message": "請在 ChatSave 彈出式視窗中選擇 Notion 匯出的頁面。"
+ },
+ "p_tab_export": {
+  "message": "匯出"
+ },
+ "p_tab_connect": {
+  "message": "連線"
+ },
+ "p_tab_settings": {
+  "message": "設定"
+ },
+ "p_save_chat": {
+  "message": "儲存整個對話"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "網頁"
+ },
+ "p_text": {
+  "message": "文字"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "支援平台"
+ },
+ "p_diag": {
+  "message": "複製頁面診斷資訊"
+ },
+ "p_diag_done": {
+  "message": "已複製診斷資訊"
+ },
+ "p_open_chat": {
+  "message": "請開啟 AI 對話"
+ },
+ "p_reload": {
+  "message": "請重新載入對話標籤頁"
+ },
+ "p_no_msgs": {
+  "message": "暫無訊息"
+ },
+ "p_msgs": {
+  "message": "$1 條訊息"
+ },
+ "p_fylo_desc": {
+  "message": "將對話釋出為網頁，或將回復中的程式碼釋出為線上網站。"
+ },
+ "p_connect": {
+  "message": "連線"
+ },
+ "p_disconnect": {
+  "message": "斷開連線"
+ },
+ "p_connected": {
+  "message": "已連線"
+ },
+ "p_not_connected": {
+  "message": "未連線"
+ },
+ "p_notion_desc": {
+  "message": "在 notion.so/my-integrations 建立內部整合，與它分享一個頁面，然後貼上它的權杖。"
+ },
+ "p_save_under": {
+  "message": "儲存到"
+ },
+ "p_choose_page": {
+  "message": "選擇頁面…"
+ },
+ "p_loading_pages": {
+  "message": "正在載入頁面…"
+ },
+ "p_no_pages": {
+  "message": "沒有與該整合分享的頁面"
+ },
+ "p_paste_token": {
+  "message": "貼上你的 Notion 整合權杖"
+ },
+ "p_token_rejected": {
+  "message": "Notion 拒絕了該權杖"
+ },
+ "p_no_pages_yet": {
+  "message": "已連線，但尚未有頁面與該整合分享"
+ },
+ "p_wrong": {
+  "message": "出了點問題"
+ },
+ "p_show_menu": {
+  "message": "在匯出選單中顯示"
+ },
+ "p_pub_web": {
+  "message": "釋出網頁"
+ },
+ "p_pub_code": {
+  "message": "釋出程式碼"
+ },
+ "p_keep_one": {
+  "message": "選單中至少保留一項"
+ },
+ "p_filename": {
+  "message": "檔名"
+ },
+ "p_filename_hint": {
+  "message": "可使用 {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "頁面主題"
+ },
+ "p_light": {
+  "message": "淺色"
+ },
+ "p_dark": {
+  "message": "深色"
+ },
+ "p_auto": {
+  "message": "跟隨系統"
+ },
+ "p_author": {
+  "message": "頁面上顯示的名字"
+ },
+ "p_optional": {
+  "message": "可選"
+ },
+ "p_privacy": {
+  "message": "所有內容都在你的瀏覽器中生成。除非你選擇釋出，否則不會上傳任何內容。"
+ },
+ "pr_nothing": {
+  "message": "沒有可列印的內容。請返回對話後重試。"
+ },
+ "g_title": {
+  "message": "歡迎使用 ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "已安裝，可以使用了"
+ },
+ "g_h1": {
+  "message": "感謝安裝 ChatSave"
+ },
+ "g_lead": {
+  "message": "一鍵將任意 AI 對話儲存為 PDF、Word、Markdown 等格式。一切都在你的瀏覽器中完成。"
+ },
+ "g_open": {
+  "message": "開啟 $1"
+ },
+ "g_pin_h": {
+  "message": "首先，將它固定到工具欄"
+ },
+ "g_pin_p": {
+  "message": "點選 Chrome 右上角的拼圖圖示，然後點選 ChatSave 旁邊的圖釘。"
+ },
+ "g_how": {
+  "message": "如何儲存對話"
+ },
+ "g_s1_h": {
+  "message": "開啟對話"
+ },
+ "g_s1_p": {
+  "message": "支援 ChatGPT、Claude、Gemini、Grok、DeepSeek、Perplexity、Copilot 等。"
+ },
+ "g_s2_h": {
+  "message": "整個對話：工具欄圖示"
+ },
+ "g_s2_p": {
+  "message": "點選工具欄中的 ChatSave，在「匯出」標籤頁中選擇 PDF、Word、Markdown、網頁、文字或 JSON。"
+ },
+ "g_s3_h": {
+  "message": "單條回覆：匯出圖示"
+ },
+ "g_s3_p": {
+  "message": "在每條 AI 回覆下方、「複製」旁邊，匯出圖示可儲存、複製該回復或將其傳送到 Notion。"
+ },
+ "g_tip": {
+  "message": "如需 PDF，請在列印視窗中選擇「另存為 PDF」。"
+ },
+ "g_more": {
+  "message": "更多功能"
+ },
+ "g_pub_h": {
+  "message": "釋出到網上"
+ },
+ "g_pub_p": {
+  "message": "回覆中的 HTML 程式碼會出現「釋出」按鈕。在「連線」標籤頁中連線 Fylo.Host，即可將對話或程式碼釋出到網上。從同一對話再次釋出會更新同一連結。"
+ },
+ "g_notion_h": {
+  "message": "同步到 Notion"
+ },
+ "g_notion_p": {
+  "message": "在「連線」標籤頁中貼上 Notion 整合權杖，並選擇儲存對話的頁面。"
+ },
+ "g_set_h": {
+  "message": "按你的喜好設定"
+ },
+ "g_set_p": {
+  "message": "在「設定」標籤頁中選擇匯出選單顯示的專案、檔名、頁面主題以及頁面上顯示的名字。"
+ },
+ "g_private": {
+  "message": "隱私優先：除非你選擇「釋出」或 Notion，否則不會上傳任何內容。"
+ },
+ "g_help": {
+  "message": "需要幫助？"
+ },
+ "g_privacy": {
+  "message": "隱私政策"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

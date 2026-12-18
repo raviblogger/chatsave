@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: AI-chats exporteren – ChatGPT, Claude, Gemini naar PDF, MD"
+ },
+ "extDesc": {
+  "message": "Exporteer ChatGPT, Claude, Gemini, Grok, DeepSeek en meer naar PDF, Word, Markdown, Notion. Gratis, geen account, alles lokaal."
+ },
+ "m_head_chat": {
+  "message": "Hele chat exporteren"
+ },
+ "m_head_reply": {
+  "message": "Dit antwoord exporteren"
+ },
+ "m_md": {
+  "message": "Opslaan als Markdown"
+ },
+ "m_copy": {
+  "message": "Kopiëren als Markdown"
+ },
+ "m_docx": {
+  "message": "Opslaan als Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Opslaan als PDF"
+ },
+ "m_html": {
+  "message": "Opslaan als webpagina (HTML)"
+ },
+ "m_txt": {
+  "message": "Opslaan als tekst"
+ },
+ "m_json": {
+  "message": "Opslaan als JSON"
+ },
+ "m_notion": {
+  "message": "Synchroniseren met Notion"
+ },
+ "m_pubpage": {
+  "message": "Publiceren als webpagina"
+ },
+ "m_pubcode": {
+  "message": "Code publiceren als live site"
+ },
+ "m_updpage": {
+  "message": "Webpagina bijwerken"
+ },
+ "m_updcode": {
+  "message": "Live site bijwerken"
+ },
+ "m_prompts": {
+  "message": "Mijn prompts opnemen"
+ },
+ "m_asnew": {
+  "message": "Publiceren als nieuwe site"
+ },
+ "b_publish": {
+  "message": "Publiceren"
+ },
+ "b_publishing": {
+  "message": "Publiceren…"
+ },
+ "b_pub_title": {
+  "message": "Deze code als live site publiceren op Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Deze code is geen HTML-webpagina, dus er valt niets te publiceren."
+ },
+ "t_pubfail": {
+  "message": "Publiceren mislukt"
+ },
+ "t_empty": {
+  "message": "Nog niets te exporteren. De chat lijkt leeg."
+ },
+ "t_saved_md": {
+  "message": "Opgeslagen als Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown gekopieerd"
+ },
+ "t_saved_txt": {
+  "message": "Opgeslagen als tekst"
+ },
+ "t_saved_json": {
+  "message": "Opgeslagen als JSON"
+ },
+ "t_saved_docx": {
+  "message": "Opgeslagen als Word"
+ },
+ "t_saved_html": {
+  "message": "Opgeslagen als webpagina"
+ },
+ "t_notion_sending": {
+  "message": "Verzenden naar Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Synchroniseren met Notion mislukt"
+ },
+ "t_notion_saved": {
+  "message": "Opgeslagen in Notion ($1 blokken)"
+ },
+ "t_print_fail": {
+  "message": "Kan het afdrukvoorbeeld niet openen"
+ },
+ "t_pdf_hint": {
+  "message": "Kies 'Opslaan als PDF' in het afdrukvenster"
+ },
+ "t_export_fail": {
+  "message": "Exporteren mislukt"
+ },
+ "t_connect_first": {
+  "message": "Koppel eerst je Fylo.Host-account (ChatSave-icoon → Koppelen)."
+ },
+ "t_connected_as": {
+  "message": "Gekoppeld als $1"
+ },
+ "t_publishing_site": {
+  "message": "Site wordt gepubliceerd…"
+ },
+ "t_publishing_page": {
+  "message": "Pagina wordt gepubliceerd…"
+ },
+ "t_pending": {
+  "message": "Wacht op je goedkeuring · AI Safe Mode staat aan, dus deze wijziging is nog niet live. Keur hem goed in je Fylo-dashboard en hij gaat live op deze URL."
+ },
+ "t_open_preview": {
+  "message": "Voorbeeld openen"
+ },
+ "t_approve": {
+  "message": "Goedkeuren in Fylo"
+ },
+ "t_updated": {
+  "message": "Je site is bijgewerkt · Zelfde URL, nieuwe versie · link gekopieerd"
+ },
+ "t_published": {
+  "message": "Gepubliceerd · link gekopieerd"
+ },
+ "t_open": {
+  "message": "Openen"
+ },
+ "t_plans": {
+  "message": "Abonnementen bekijken"
+ },
+ "t_loading": {
+  "message": "Hele chat laden… $1 berichten"
+ },
+ "e_not_connected": {
+  "message": "Niet gekoppeld aan Fylo.Host"
+ },
+ "e_plan": {
+  "message": "De limiet van je Fylo-abonnement is bereikt."
+ },
+ "e_rate": {
+  "message": "Te veel verzoeken. Probeer het over een minuut opnieuw."
+ },
+ "e_signin": {
+  "message": "Het inloggen is onderbroken. Probeer het opnieuw."
+ },
+ "e_notion_nc": {
+  "message": "Niet gekoppeld aan Notion"
+ },
+ "e_notion_token": {
+  "message": "Voeg eerst je Notion-token toe in de ChatSave-pop-up."
+ },
+ "e_notion_parent": {
+  "message": "Kies een pagina voor Notion-exports in de ChatSave-pop-up."
+ },
+ "p_tab_export": {
+  "message": "Exporteren"
+ },
+ "p_tab_connect": {
+  "message": "Koppelen"
+ },
+ "p_tab_settings": {
+  "message": "Instellingen"
+ },
+ "p_save_chat": {
+  "message": "Hele chat opslaan"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Webpagina"
+ },
+ "p_text": {
+  "message": "Tekst"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Werkt op"
+ },
+ "p_diag": {
+  "message": "Paginadiagnose kopiëren"
+ },
+ "p_diag_done": {
+  "message": "Diagnose gekopieerd"
+ },
+ "p_open_chat": {
+  "message": "Open een AI-chat"
+ },
+ "p_reload": {
+  "message": "Laad het chattabblad opnieuw"
+ },
+ "p_no_msgs": {
+  "message": "Nog geen berichten"
+ },
+ "p_msgs": {
+  "message": "$1 berichten"
+ },
+ "p_fylo_desc": {
+  "message": "Publiceer een chat als webpagina, of de code uit een antwoord als live site."
+ },
+ "p_connect": {
+  "message": "Koppelen"
+ },
+ "p_disconnect": {
+  "message": "Ontkoppelen"
+ },
+ "p_connected": {
+  "message": "Gekoppeld"
+ },
+ "p_not_connected": {
+  "message": "Niet gekoppeld"
+ },
+ "p_notion_desc": {
+  "message": "Maak een interne integratie op notion.so/my-integrations, deel er een pagina mee en plak de token."
+ },
+ "p_save_under": {
+  "message": "Opslaan onder"
+ },
+ "p_choose_page": {
+  "message": "Kies een pagina…"
+ },
+ "p_loading_pages": {
+  "message": "Pagina's laden…"
+ },
+ "p_no_pages": {
+  "message": "Geen pagina's gedeeld met de integratie"
+ },
+ "p_paste_token": {
+  "message": "Plak je Notion-integratietoken"
+ },
+ "p_token_rejected": {
+  "message": "Notion heeft de token geweigerd"
+ },
+ "p_no_pages_yet": {
+  "message": "Gekoppeld, maar er zijn nog geen pagina's gedeeld met de integratie"
+ },
+ "p_wrong": {
+  "message": "Er ging iets mis"
+ },
+ "p_show_menu": {
+  "message": "Tonen in het exportmenu"
+ },
+ "p_pub_web": {
+  "message": "Webpagina publiceren"
+ },
+ "p_pub_code": {
+  "message": "Code publiceren"
+ },
+ "p_keep_one": {
+  "message": "Houd minstens één item in het menu"
+ },
+ "p_filename": {
+  "message": "Bestandsnaam"
+ },
+ "p_filename_hint": {
+  "message": "Gebruik {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Paginathema"
+ },
+ "p_light": {
+  "message": "Licht"
+ },
+ "p_dark": {
+  "message": "Donker"
+ },
+ "p_auto": {
+  "message": "Systeem volgen"
+ },
+ "p_author": {
+  "message": "Je naam op pagina's"
+ },
+ "p_optional": {
+  "message": "optioneel"
+ },
+ "p_privacy": {
+  "message": "Alles wordt in je browser gemaakt. Er wordt niets geüpload, tenzij je publiceert."
+ },
+ "pr_nothing": {
+  "message": "Niets om af te drukken. Ga terug naar de chat en probeer het opnieuw."
+ },
+ "g_title": {
+  "message": "Welkom bij ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Geïnstalleerd en klaar"
+ },
+ "g_h1": {
+  "message": "Bedankt voor het installeren van ChatSave"
+ },
+ "g_lead": {
+  "message": "Sla elke AI-chat op als PDF, Word, Markdown en meer, met één klik. Alles gebeurt in je browser."
+ },
+ "g_open": {
+  "message": "$1 openen"
+ },
+ "g_pin_h": {
+  "message": "Zet hem eerst vast op je werkbalk"
+ },
+ "g_pin_p": {
+  "message": "Klik rechtsboven in Chrome op het puzzelicoon en daarna op de punaise naast ChatSave."
+ },
+ "g_how": {
+  "message": "Zo sla je een chat op"
+ },
+ "g_s1_h": {
+  "message": "Open een chat"
+ },
+ "g_s1_p": {
+  "message": "Op ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot en meer."
+ },
+ "g_s2_h": {
+  "message": "Hele chat: het icoon in de werkbalk"
+ },
+ "g_s2_p": {
+  "message": "Klik op ChatSave in de werkbalk. Kies op het tabblad Exporteren PDF, Word, Markdown, Webpagina, Tekst of JSON."
+ },
+ "g_s3_h": {
+  "message": "Eén antwoord: het exporticoon"
+ },
+ "g_s3_p": {
+  "message": "Onder elk AI-antwoord, naast Kopiëren, slaat het exporticoon dat antwoord op, kopieert het of stuurt het naar Notion."
+ },
+ "g_tip": {
+  "message": "Kies voor PDF 'Opslaan als PDF' in het afdrukvenster."
+ },
+ "g_more": {
+  "message": "Wat je nog meer kunt doen"
+ },
+ "g_pub_h": {
+  "message": "Publiceren op het web"
+ },
+ "g_pub_p": {
+  "message": "HTML-code in een antwoord krijgt een knop Publiceren. Koppel Fylo.Host op het tabblad Koppelen om een chat of code online te zetten. Opnieuw publiceren vanuit dezelfde chat werkt dezelfde link bij."
+ },
+ "g_notion_h": {
+  "message": "Synchroniseren met Notion"
+ },
+ "g_notion_p": {
+  "message": "Plak op het tabblad Koppelen een Notion-integratietoken en kies een pagina om chats onder op te slaan."
+ },
+ "g_set_h": {
+  "message": "Maak het van jou"
+ },
+ "g_set_p": {
+  "message": "Kies op het tabblad Instellingen wat het exportmenu toont, de bestandsnaam, het paginathema en je naam op pagina's."
+ },
+ "g_private": {
+  "message": "Privé vanaf het begin: er wordt niets geüpload, tenzij je Publiceren of Notion kiest."
+ },
+ "g_help": {
+  "message": "Hulp nodig?"
+ },
+ "g_privacy": {
+  "message": "Privacy"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

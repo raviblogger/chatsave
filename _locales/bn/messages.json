@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: AI চ্যাট এক্সপোর্টার – ChatGPT, Claude, Gemini PDF, MD-তে সেভ"
+ },
+ "extDesc": {
+  "message": "ChatGPT, Claude, Gemini, Grok, DeepSeek ইত্যাদি PDF, Word, Markdown, Notion-এ এক্সপোর্ট করুন। ফ্রি, অ্যাকাউন্ট ছাড়া, সব ব্রাউজারে।"
+ },
+ "m_head_chat": {
+  "message": "পুরো চ্যাট এক্সপোর্ট করুন"
+ },
+ "m_head_reply": {
+  "message": "এই উত্তর এক্সপোর্ট করুন"
+ },
+ "m_md": {
+  "message": "Markdown হিসেবে সেভ করুন"
+ },
+ "m_copy": {
+  "message": "Markdown হিসেবে কপি করুন"
+ },
+ "m_docx": {
+  "message": "Word হিসেবে সেভ করুন (.docx)"
+ },
+ "m_pdf": {
+  "message": "PDF হিসেবে সেভ করুন"
+ },
+ "m_html": {
+  "message": "ওয়েব পেজ হিসেবে সেভ করুন (HTML)"
+ },
+ "m_txt": {
+  "message": "টেক্সট হিসেবে সেভ করুন"
+ },
+ "m_json": {
+  "message": "JSON হিসেবে সেভ করুন"
+ },
+ "m_notion": {
+  "message": "Notion-এ সিঙ্ক করুন"
+ },
+ "m_pubpage": {
+  "message": "ওয়েব পেজ হিসেবে প্রকাশ করুন"
+ },
+ "m_pubcode": {
+  "message": "কোড লাইভ সাইট হিসেবে প্রকাশ করুন"
+ },
+ "m_updpage": {
+  "message": "ওয়েব পেজ আপডেট করুন"
+ },
+ "m_updcode": {
+  "message": "লাইভ সাইট আপডেট করুন"
+ },
+ "m_prompts": {
+  "message": "আমার প্রশ্নগুলোও রাখুন"
+ },
+ "m_asnew": {
+  "message": "নতুন সাইট হিসেবে প্রকাশ করুন"
+ },
+ "b_publish": {
+  "message": "প্রকাশ করুন"
+ },
+ "b_publishing": {
+  "message": "প্রকাশ হচ্ছে…"
+ },
+ "b_pub_title": {
+  "message": "এই কোড Fylo.Host-এ লাইভ সাইট হিসেবে প্রকাশ করুন"
+ },
+ "t_notpage": {
+  "message": "এই কোড HTML ওয়েব পেজ নয়, তাই প্রকাশ করার কিছু নেই।"
+ },
+ "t_pubfail": {
+  "message": "প্রকাশ করা যায়নি"
+ },
+ "t_empty": {
+  "message": "এখনও এক্সপোর্ট করার কিছু নেই। চ্যাট খালি মনে হচ্ছে।"
+ },
+ "t_saved_md": {
+  "message": "Markdown হিসেবে সেভ হয়েছে"
+ },
+ "t_copied_md": {
+  "message": "Markdown কপি হয়েছে"
+ },
+ "t_saved_txt": {
+  "message": "টেক্সট হিসেবে সেভ হয়েছে"
+ },
+ "t_saved_json": {
+  "message": "JSON হিসেবে সেভ হয়েছে"
+ },
+ "t_saved_docx": {
+  "message": "Word হিসেবে সেভ হয়েছে"
+ },
+ "t_saved_html": {
+  "message": "ওয়েব পেজ হিসেবে সেভ হয়েছে"
+ },
+ "t_notion_sending": {
+  "message": "Notion-এ পাঠানো হচ্ছে…"
+ },
+ "t_notion_fail": {
+  "message": "Notion সিঙ্ক ব্যর্থ হয়েছে"
+ },
+ "t_notion_saved": {
+  "message": "Notion-এ সেভ হয়েছে ($1টি ব্লক)"
+ },
+ "t_print_fail": {
+  "message": "প্রিন্ট ভিউ খোলা যায়নি"
+ },
+ "t_pdf_hint": {
+  "message": "প্রিন্ট উইন্ডোতে \"PDF হিসেবে সেভ করুন\" বেছে নিন"
+ },
+ "t_export_fail": {
+  "message": "এক্সপোর্ট ব্যর্থ হয়েছে"
+ },
+ "t_connect_first": {
+  "message": "আগে আপনার Fylo.Host অ্যাকাউন্ট কানেক্ট করুন (ChatSave আইকন → কানেক্ট)।"
+ },
+ "t_connected_as": {
+  "message": "$1 হিসেবে কানেক্টেড"
+ },
+ "t_publishing_site": {
+  "message": "সাইট প্রকাশ হচ্ছে…"
+ },
+ "t_publishing_page": {
+  "message": "পেজ প্রকাশ হচ্ছে…"
+ },
+ "t_pending": {
+  "message": "আপনার অনুমোদনের অপেক্ষায় · AI Safe Mode চালু আছে, তাই এই পরিবর্তন এখনও লাইভ নয়। Fylo ড্যাশবোর্ডে অনুমোদন দিন, তারপর এটি এই URL-এ লাইভ হবে।"
+ },
+ "t_open_preview": {
+  "message": "প্রিভিউ খুলুন"
+ },
+ "t_approve": {
+  "message": "Fylo-তে অনুমোদন দিন"
+ },
+ "t_updated": {
+  "message": "আপনার সাইট আপডেট হয়েছে · একই URL, নতুন ভার্সন · লিংক কপি হয়েছে"
+ },
+ "t_published": {
+  "message": "প্রকাশিত · লিংক কপি হয়েছে"
+ },
+ "t_open": {
+  "message": "খুলুন"
+ },
+ "t_plans": {
+  "message": "প্ল্যান দেখুন"
+ },
+ "t_loading": {
+  "message": "পুরো চ্যাট লোড হচ্ছে… $1টি মেসেজ"
+ },
+ "e_not_connected": {
+  "message": "Fylo.Host-এ কানেক্টেড নয়"
+ },
+ "e_plan": {
+  "message": "আপনার Fylo প্ল্যানের সীমা পূর্ণ হয়েছে।"
+ },
+ "e_rate": {
+  "message": "অনেক বেশি অনুরোধ। এক মিনিট পরে আবার চেষ্টা করুন।"
+ },
+ "e_signin": {
+  "message": "সাইন-ইন মাঝপথে থেমে গেছে। আবার চেষ্টা করুন।"
+ },
+ "e_notion_nc": {
+  "message": "Notion-এ কানেক্টেড নয়"
+ },
+ "e_notion_token": {
+  "message": "আগে ChatSave পপআপে আপনার Notion টোকেন যোগ করুন।"
+ },
+ "e_notion_parent": {
+  "message": "ChatSave পপআপে Notion এক্সপোর্টের জন্য একটি পেজ বেছে নিন।"
+ },
+ "p_tab_export": {
+  "message": "এক্সপোর্ট"
+ },
+ "p_tab_connect": {
+  "message": "কানেক্ট"
+ },
+ "p_tab_settings": {
+  "message": "সেটিংস"
+ },
+ "p_save_chat": {
+  "message": "পুরো চ্যাট সেভ করুন"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "ওয়েব পেজ"
+ },
+ "p_text": {
+  "message": "টেক্সট"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "যেখানে কাজ করে"
+ },
+ "p_diag": {
+  "message": "পেজ ডায়াগনস্টিক কপি করুন"
+ },
+ "p_diag_done": {
+  "message": "ডায়াগনস্টিক কপি হয়েছে"
+ },
+ "p_open_chat": {
+  "message": "একটি AI চ্যাট খুলুন"
+ },
+ "p_reload": {
+  "message": "চ্যাট ট্যাব রিলোড করুন"
+ },
+ "p_no_msgs": {
+  "message": "এখনও কোনো মেসেজ নেই"
+ },
+ "p_msgs": {
+  "message": "$1টি মেসেজ"
+ },
+ "p_fylo_desc": {
+  "message": "চ্যাটকে ওয়েব পেজ হিসেবে, বা উত্তরের কোডকে লাইভ সাইট হিসেবে প্রকাশ করুন।"
+ },
+ "p_connect": {
+  "message": "কানেক্ট করুন"
+ },
+ "p_disconnect": {
+  "message": "ডিসকানেক্ট করুন"
+ },
+ "p_connected": {
+  "message": "কানেক্টেড"
+ },
+ "p_not_connected": {
+  "message": "কানেক্টেড নয়"
+ },
+ "p_notion_desc": {
+  "message": "notion.so/my-integrations-এ একটি ইন্টারনাল ইন্টিগ্রেশন তৈরি করুন, তার সঙ্গে একটি পেজ শেয়ার করুন, তারপর তার টোকেন পেস্ট করুন।"
+ },
+ "p_save_under": {
+  "message": "এখানে সেভ করুন"
+ },
+ "p_choose_page": {
+  "message": "একটি পেজ বেছে নিন…"
+ },
+ "p_loading_pages": {
+  "message": "পেজ লোড হচ্ছে…"
+ },
+ "p_no_pages": {
+  "message": "ইন্টিগ্রেশনের সঙ্গে কোনো পেজ শেয়ার করা নেই"
+ },
+ "p_paste_token": {
+  "message": "আপনার Notion ইন্টিগ্রেশন টোকেন পেস্ট করুন"
+ },
+ "p_token_rejected": {
+  "message": "Notion টোকেনটি প্রত্যাখ্যান করেছে"
+ },
+ "p_no_pages_yet": {
+  "message": "কানেক্ট হয়েছে, কিন্তু ইন্টিগ্রেশনের সঙ্গে এখনও কোনো পেজ শেয়ার করা নেই"
+ },
+ "p_wrong": {
+  "message": "কিছু একটা ভুল হয়েছে"
+ },
+ "p_show_menu": {
+  "message": "এক্সপোর্ট মেনুতে দেখান"
+ },
+ "p_pub_web": {
+  "message": "ওয়েব পেজ প্রকাশ"
+ },
+ "p_pub_code": {
+  "message": "কোড প্রকাশ"
+ },
+ "p_keep_one": {
+  "message": "মেনুতে অন্তত একটি আইটেম রাখুন"
+ },
+ "p_filename": {
+  "message": "ফাইলের নাম"
+ },
+ "p_filename_hint": {
+  "message": "{title} {date} {time} {source} ব্যবহার করুন"
+ },
+ "p_theme": {
+  "message": "পেজের থিম"
+ },
+ "p_light": {
+  "message": "লাইট"
+ },
+ "p_dark": {
+  "message": "ডার্ক"
+ },
+ "p_auto": {
+  "message": "সিস্টেম অনুযায়ী"
+ },
+ "p_author": {
+  "message": "পেজে আপনার নাম"
+ },
+ "p_optional": {
+  "message": "ঐচ্ছিক"
+ },
+ "p_privacy": {
+  "message": "সবকিছু আপনার ব্রাউজারে তৈরি হয়। আপনি প্রকাশ না করলে কিছুই আপলোড হয় না।"
+ },
+ "pr_nothing": {
+  "message": "প্রিন্ট করার কিছু নেই। চ্যাটে ফিরে গিয়ে আবার চেষ্টা করুন।"
+ },
+ "g_title": {
+  "message": "ChatSave-এ স্বাগতম"
+ },
+ "g_eyebrow": {
+  "message": "ইনস্টল হয়েছে, প্রস্তুত"
+ },
+ "g_h1": {
+  "message": "ChatSave ইনস্টল করার জন্য ধন্যবাদ"
+ },
+ "g_lead": {
+  "message": "যেকোনো AI চ্যাট এক ক্লিকে PDF, Word, Markdown ইত্যাদিতে সেভ করুন। সবকিছু আপনার ব্রাউজারেই হয়।"
+ },
+ "g_open": {
+  "message": "$1 খুলুন"
+ },
+ "g_pin_h": {
+  "message": "প্রথমে এটি টুলবারে পিন করুন"
+ },
+ "g_pin_p": {
+  "message": "Chrome-এর উপরে ডানদিকে পাজল আইকনে ক্লিক করুন, তারপর ChatSave-এর পাশের পিনে।"
+ },
+ "g_how": {
+  "message": "কীভাবে চ্যাট সেভ করবেন"
+ },
+ "g_s1_h": {
+  "message": "একটি চ্যাট খুলুন"
+ },
+ "g_s1_p": {
+  "message": "ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot ইত্যাদিতে।"
+ },
+ "g_s2_h": {
+  "message": "পুরো চ্যাট: টুলবার আইকন"
+ },
+ "g_s2_p": {
+  "message": "টুলবারে ChatSave-এ ক্লিক করুন। এক্সপোর্ট ট্যাবে PDF, Word, Markdown, ওয়েব পেজ, টেক্সট বা JSON বেছে নিন।"
+ },
+ "g_s3_h": {
+  "message": "একটি উত্তর: এক্সপোর্ট আইকন"
+ },
+ "g_s3_p": {
+  "message": "প্রতিটি AI উত্তরের নিচে, Copy-এর পাশে, এক্সপোর্ট আইকন উত্তরটি সেভ, কপি বা Notion-এ পাঠায়।"
+ },
+ "g_tip": {
+  "message": "PDF-এর জন্য প্রিন্ট উইন্ডোতে \"PDF হিসেবে সেভ করুন\" বেছে নিন।"
+ },
+ "g_more": {
+  "message": "আরও যা করতে পারেন"
+ },
+ "g_pub_h": {
+  "message": "ওয়েবে প্রকাশ করুন"
+ },
+ "g_pub_p": {
+  "message": "উত্তরের HTML কোডে প্রকাশ বোতাম আসে। চ্যাট বা কোড অনলাইনে দিতে কানেক্ট ট্যাবে Fylo.Host কানেক্ট করুন। একই চ্যাট থেকে আবার প্রকাশ করলে একই লিংক আপডেট হয়।"
+ },
+ "g_notion_h": {
+  "message": "Notion-এ সিঙ্ক করুন"
+ },
+ "g_notion_p": {
+  "message": "কানেক্ট ট্যাবে Notion ইন্টিগ্রেশন টোকেন পেস্ট করুন এবং যে পেজে চ্যাট সেভ হবে সেটি বেছে নিন।"
+ },
+ "g_set_h": {
+  "message": "নিজের মতো করে নিন"
+ },
+ "g_set_p": {
+  "message": "সেটিংস ট্যাবে বেছে নিন এক্সপোর্ট মেনুতে কী দেখাবে, ফাইলের নাম, পেজের থিম এবং পেজে আপনার নাম।"
+ },
+ "g_private": {
+  "message": "প্রাইভেসি আগে: আপনি প্রকাশ বা Notion বেছে না নিলে কিছুই আপলোড হয় না।"
+ },
+ "g_help": {
+  "message": "সাহায্য দরকার?"
+ },
+ "g_privacy": {
+  "message": "প্রাইভেসি"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

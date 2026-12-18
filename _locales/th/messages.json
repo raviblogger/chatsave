@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: ส่งออกแชต AI – บันทึก ChatGPT, Claude, Gemini เป็น PDF, MD"
+ },
+ "extDesc": {
+  "message": "ส่งออก ChatGPT, Claude, Gemini, Grok, DeepSeek และอื่นๆ เป็น PDF, Word, Markdown, Notion ฟรี ไม่ต้องมีบัญชี ทำงานในเบราว์เซอร์"
+ },
+ "m_head_chat": {
+  "message": "ส่งออกแชตทั้งหมด"
+ },
+ "m_head_reply": {
+  "message": "ส่งออกคำตอบนี้"
+ },
+ "m_md": {
+  "message": "บันทึกเป็น Markdown"
+ },
+ "m_copy": {
+  "message": "คัดลอกเป็น Markdown"
+ },
+ "m_docx": {
+  "message": "บันทึกเป็น Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "บันทึกเป็น PDF"
+ },
+ "m_html": {
+  "message": "บันทึกเป็นหน้าเว็บ (HTML)"
+ },
+ "m_txt": {
+  "message": "บันทึกเป็นข้อความ"
+ },
+ "m_json": {
+  "message": "บันทึกเป็น JSON"
+ },
+ "m_notion": {
+  "message": "ซิงก์ไปยัง Notion"
+ },
+ "m_pubpage": {
+  "message": "เผยแพร่เป็นหน้าเว็บ"
+ },
+ "m_pubcode": {
+  "message": "เผยแพร่โค้ดเป็นเว็บไซต์ออนไลน์"
+ },
+ "m_updpage": {
+  "message": "อัปเดตหน้าเว็บ"
+ },
+ "m_updcode": {
+  "message": "อัปเดตเว็บไซต์ออนไลน์"
+ },
+ "m_prompts": {
+  "message": "รวมคำถามของฉัน"
+ },
+ "m_asnew": {
+  "message": "เผยแพร่เป็นเว็บไซต์ใหม่"
+ },
+ "b_publish": {
+  "message": "เผยแพร่"
+ },
+ "b_publishing": {
+  "message": "กำลังเผยแพร่…"
+ },
+ "b_pub_title": {
+  "message": "เผยแพร่โค้ดนี้เป็นเว็บไซต์ออนไลน์บน Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "โค้ดนี้ไม่ใช่หน้าเว็บ HTML จึงไม่มีอะไรให้เผยแพร่"
+ },
+ "t_pubfail": {
+  "message": "เผยแพร่ไม่สำเร็จ"
+ },
+ "t_empty": {
+  "message": "ยังไม่มีอะไรให้ส่งออก แชตดูเหมือนจะว่างเปล่า"
+ },
+ "t_saved_md": {
+  "message": "บันทึกเป็น Markdown แล้ว"
+ },
+ "t_copied_md": {
+  "message": "คัดลอก Markdown แล้ว"
+ },
+ "t_saved_txt": {
+  "message": "บันทึกเป็นข้อความแล้ว"
+ },
+ "t_saved_json": {
+  "message": "บันทึกเป็น JSON แล้ว"
+ },
+ "t_saved_docx": {
+  "message": "บันทึกเป็น Word แล้ว"
+ },
+ "t_saved_html": {
+  "message": "บันทึกเป็นหน้าเว็บแล้ว"
+ },
+ "t_notion_sending": {
+  "message": "กำลังส่งไปยัง Notion…"
+ },
+ "t_notion_fail": {
+  "message": "ซิงก์กับ Notion ไม่สำเร็จ"
+ },
+ "t_notion_saved": {
+  "message": "บันทึกลง Notion แล้ว ($1 บล็อก)"
+ },
+ "t_print_fail": {
+  "message": "เปิดหน้าตัวอย่างก่อนพิมพ์ไม่ได้"
+ },
+ "t_pdf_hint": {
+  "message": "เลือก \"บันทึกเป็น PDF\" ในหน้าต่างการพิมพ์"
+ },
+ "t_export_fail": {
+  "message": "ส่งออกไม่สำเร็จ"
+ },
+ "t_connect_first": {
+  "message": "โปรดเชื่อมต่อบัญชี Fylo.Host ก่อน (ไอคอน ChatSave → เชื่อมต่อ)"
+ },
+ "t_connected_as": {
+  "message": "เชื่อมต่อในชื่อ $1"
+ },
+ "t_publishing_site": {
+  "message": "กำลังเผยแพร่เว็บไซต์…"
+ },
+ "t_publishing_page": {
+  "message": "กำลังเผยแพร่หน้า…"
+ },
+ "t_pending": {
+  "message": "รอการอนุมัติจากคุณ · เปิด AI Safe Mode อยู่ การเปลี่ยนแปลงนี้จึงยังไม่ออนไลน์ อนุมัติในแดชบอร์ด Fylo แล้วจะออนไลน์ที่ URL นี้"
+ },
+ "t_open_preview": {
+  "message": "เปิดตัวอย่าง"
+ },
+ "t_approve": {
+  "message": "อนุมัติใน Fylo"
+ },
+ "t_updated": {
+  "message": "อัปเดตเว็บไซต์แล้ว · URL เดิม เวอร์ชันใหม่ · คัดลอกลิงก์แล้ว"
+ },
+ "t_published": {
+  "message": "เผยแพร่แล้ว · คัดลอกลิงก์แล้ว"
+ },
+ "t_open": {
+  "message": "เปิด"
+ },
+ "t_plans": {
+  "message": "ดูแพ็กเกจ"
+ },
+ "t_loading": {
+  "message": "กำลังโหลดแชตทั้งหมด… $1 ข้อความ"
+ },
+ "e_not_connected": {
+  "message": "ไม่ได้เชื่อมต่อกับ Fylo.Host"
+ },
+ "e_plan": {
+  "message": "ถึงขีดจำกัดของแพ็กเกจ Fylo แล้ว"
+ },
+ "e_rate": {
+  "message": "มีคำขอมากเกินไป ลองอีกครั้งในอีกหนึ่งนาที"
+ },
+ "e_signin": {
+  "message": "การลงชื่อเข้าใช้ถูกขัดจังหวะ โปรดลองอีกครั้ง"
+ },
+ "e_notion_nc": {
+  "message": "ไม่ได้เชื่อมต่อกับ Notion"
+ },
+ "e_notion_token": {
+  "message": "โปรดเพิ่มโทเค็น Notion ในหน้าต่าง ChatSave ก่อน"
+ },
+ "e_notion_parent": {
+  "message": "โปรดเลือกหน้าสำหรับส่งออกไปยัง Notion ในหน้าต่าง ChatSave"
+ },
+ "p_tab_export": {
+  "message": "ส่งออก"
+ },
+ "p_tab_connect": {
+  "message": "เชื่อมต่อ"
+ },
+ "p_tab_settings": {
+  "message": "การตั้งค่า"
+ },
+ "p_save_chat": {
+  "message": "บันทึกแชตทั้งหมด"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "หน้าเว็บ"
+ },
+ "p_text": {
+  "message": "ข้อความ"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "ใช้ได้กับ"
+ },
+ "p_diag": {
+  "message": "คัดลอกข้อมูลวินิจฉัยหน้า"
+ },
+ "p_diag_done": {
+  "message": "คัดลอกข้อมูลวินิจฉัยแล้ว"
+ },
+ "p_open_chat": {
+  "message": "เปิดแชต AI"
+ },
+ "p_reload": {
+  "message": "โหลดแท็บแชตใหม่"
+ },
+ "p_no_msgs": {
+  "message": "ยังไม่มีข้อความ"
+ },
+ "p_msgs": {
+  "message": "$1 ข้อความ"
+ },
+ "p_fylo_desc": {
+  "message": "เผยแพร่แชตเป็นหน้าเว็บ หรือโค้ดในคำตอบเป็นเว็บไซต์ออนไลน์"
+ },
+ "p_connect": {
+  "message": "เชื่อมต่อ"
+ },
+ "p_disconnect": {
+  "message": "ยกเลิกการเชื่อมต่อ"
+ },
+ "p_connected": {
+  "message": "เชื่อมต่อแล้ว"
+ },
+ "p_not_connected": {
+  "message": "ไม่ได้เชื่อมต่อ"
+ },
+ "p_notion_desc": {
+  "message": "สร้างการผสานรวมภายในที่ notion.so/my-integrations แชร์หน้าให้การผสานรวมนั้น แล้ววางโทเค็นของมัน"
+ },
+ "p_save_under": {
+  "message": "บันทึกไว้ใต้"
+ },
+ "p_choose_page": {
+  "message": "เลือกหน้า…"
+ },
+ "p_loading_pages": {
+  "message": "กำลังโหลดหน้า…"
+ },
+ "p_no_pages": {
+  "message": "ไม่มีหน้าที่แชร์กับการผสานรวม"
+ },
+ "p_paste_token": {
+  "message": "วางโทเค็นการผสานรวม Notion ของคุณ"
+ },
+ "p_token_rejected": {
+  "message": "Notion ปฏิเสธโทเค็น"
+ },
+ "p_no_pages_yet": {
+  "message": "เชื่อมต่อแล้ว แต่ยังไม่มีหน้าที่แชร์กับการผสานรวม"
+ },
+ "p_wrong": {
+  "message": "เกิดข้อผิดพลาด"
+ },
+ "p_show_menu": {
+  "message": "แสดงในเมนูส่งออก"
+ },
+ "p_pub_web": {
+  "message": "เผยแพร่หน้าเว็บ"
+ },
+ "p_pub_code": {
+  "message": "เผยแพร่โค้ด"
+ },
+ "p_keep_one": {
+  "message": "ต้องเหลืออย่างน้อยหนึ่งรายการในเมนู"
+ },
+ "p_filename": {
+  "message": "ชื่อไฟล์"
+ },
+ "p_filename_hint": {
+  "message": "ใช้ {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "ธีมของหน้า"
+ },
+ "p_light": {
+  "message": "สว่าง"
+ },
+ "p_dark": {
+  "message": "มืด"
+ },
+ "p_auto": {
+  "message": "ตามระบบ"
+ },
+ "p_author": {
+  "message": "ชื่อของคุณบนหน้า"
+ },
+ "p_optional": {
+  "message": "ไม่บังคับ"
+ },
+ "p_privacy": {
+  "message": "ทุกอย่างสร้างขึ้นในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลดใดๆ เว้นแต่คุณจะเผยแพร่"
+ },
+ "pr_nothing": {
+  "message": "ไม่มีอะไรให้พิมพ์ กลับไปที่แชตแล้วลองอีกครั้ง"
+ },
+ "g_title": {
+  "message": "ยินดีต้อนรับสู่ ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "ติดตั้งแล้ว พร้อมใช้งาน"
+ },
+ "g_h1": {
+  "message": "ขอบคุณที่ติดตั้ง ChatSave"
+ },
+ "g_lead": {
+  "message": "บันทึกแชต AI ใดก็ได้เป็น PDF, Word, Markdown และอื่นๆ ในคลิกเดียว ทุกอย่างเกิดขึ้นในเบราว์เซอร์ของคุณ"
+ },
+ "g_open": {
+  "message": "เปิด $1"
+ },
+ "g_pin_h": {
+  "message": "ก่อนอื่น ปักหมุดไว้ที่แถบเครื่องมือ"
+ },
+ "g_pin_p": {
+  "message": "คลิกไอคอนจิ๊กซอว์ที่มุมขวาบนของ Chrome แล้วคลิกหมุดข้าง ChatSave"
+ },
+ "g_how": {
+  "message": "วิธีบันทึกแชต"
+ },
+ "g_s1_h": {
+  "message": "เปิดแชต"
+ },
+ "g_s1_p": {
+  "message": "บน ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot และอื่นๆ"
+ },
+ "g_s2_h": {
+  "message": "ทั้งแชต: ไอคอนบนแถบเครื่องมือ"
+ },
+ "g_s2_p": {
+  "message": "คลิก ChatSave บนแถบเครื่องมือ ในแท็บส่งออก เลือก PDF, Word, Markdown, หน้าเว็บ, ข้อความ หรือ JSON"
+ },
+ "g_s3_h": {
+  "message": "คำตอบเดียว: ไอคอนส่งออก"
+ },
+ "g_s3_p": {
+  "message": "ใต้คำตอบของ AI แต่ละข้อ ข้างปุ่มคัดลอก ไอคอนส่งออกจะบันทึก คัดลอก หรือส่งคำตอบนั้นไปยัง Notion"
+ },
+ "g_tip": {
+  "message": "สำหรับ PDF ให้เลือก \"บันทึกเป็น PDF\" ในหน้าต่างการพิมพ์"
+ },
+ "g_more": {
+  "message": "สิ่งอื่นที่ทำได้"
+ },
+ "g_pub_h": {
+  "message": "เผยแพร่บนเว็บ"
+ },
+ "g_pub_p": {
+  "message": "โค้ด HTML ในคำตอบจะมีปุ่มเผยแพร่ เชื่อมต่อ Fylo.Host ในแท็บเชื่อมต่อเพื่อนำแชตหรือโค้ดขึ้นออนไลน์ การเผยแพร่ซ้ำจากแชตเดิมจะอัปเดตลิงก์เดิม"
+ },
+ "g_notion_h": {
+  "message": "ซิงก์ไปยัง Notion"
+ },
+ "g_notion_p": {
+  "message": "ในแท็บเชื่อมต่อ วางโทเค็นการผสานรวม Notion แล้วเลือกหน้าที่จะบันทึกแชตไว้"
+ },
+ "g_set_h": {
+  "message": "ปรับให้เป็นแบบของคุณ"
+ },
+ "g_set_p": {
+  "message": "ในแท็บการตั้งค่า เลือกรายการที่เมนูส่งออกแสดง ชื่อไฟล์ ธีมของหน้า และชื่อของคุณบนหน้า"
+ },
+ "g_private": {
+  "message": "เป็นส่วนตัวตั้งแต่ต้น: ไม่มีการอัปโหลดใดๆ เว้นแต่คุณจะเลือกเผยแพร่หรือ Notion"
+ },
+ "g_help": {
+  "message": "ต้องการความช่วยเหลือ?"
+ },
+ "g_privacy": {
+  "message": "ความเป็นส่วนตัว"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

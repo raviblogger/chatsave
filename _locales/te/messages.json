@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: AI చాట్ ఎగుమతి – ChatGPT, Claude, Gemini‌ను PDF, MD‌గా సేవ్ చేయి"
+ },
+ "extDesc": {
+  "message": "ChatGPT, Claude, Gemini, Grok, DeepSeek మొదలైనవాటిని PDF, Word, Markdown, Notion‌కు ఎగుమతి చేయండి. ఉచితం, ఖాతా అవసరం లేదు."
+ },
+ "m_head_chat": {
+  "message": "మొత్తం చాట్‌ను ఎగుమతి చేయండి"
+ },
+ "m_head_reply": {
+  "message": "ఈ సమాధానాన్ని ఎగుమతి చేయండి"
+ },
+ "m_md": {
+  "message": "Markdown‌గా సేవ్ చేయండి"
+ },
+ "m_copy": {
+  "message": "Markdown‌గా కాపీ చేయండి"
+ },
+ "m_docx": {
+  "message": "Word‌గా సేవ్ చేయండి (.docx)"
+ },
+ "m_pdf": {
+  "message": "PDF‌గా సేవ్ చేయండి"
+ },
+ "m_html": {
+  "message": "వెబ్ పేజీగా సేవ్ చేయండి (HTML)"
+ },
+ "m_txt": {
+  "message": "టెక్స్ట్‌గా సేవ్ చేయండి"
+ },
+ "m_json": {
+  "message": "JSON‌గా సేవ్ చేయండి"
+ },
+ "m_notion": {
+  "message": "Notion‌తో సింక్ చేయండి"
+ },
+ "m_pubpage": {
+  "message": "వెబ్ పేజీగా ప్రచురించండి"
+ },
+ "m_pubcode": {
+  "message": "కోడ్‌ను లైవ్ సైట్‌గా ప్రచురించండి"
+ },
+ "m_updpage": {
+  "message": "వెబ్ పేజీని అప్‌డేట్ చేయండి"
+ },
+ "m_updcode": {
+  "message": "లైవ్ సైట్‌ను అప్‌డేట్ చేయండి"
+ },
+ "m_prompts": {
+  "message": "నా ప్రశ్నలను కూడా చేర్చండి"
+ },
+ "m_asnew": {
+  "message": "కొత్త సైట్‌గా ప్రచురించండి"
+ },
+ "b_publish": {
+  "message": "ప్రచురించండి"
+ },
+ "b_publishing": {
+  "message": "ప్రచురిస్తోంది…"
+ },
+ "b_pub_title": {
+  "message": "ఈ కోడ్‌ను Fylo.Host‌లో లైవ్ సైట్‌గా ప్రచురించండి"
+ },
+ "t_notpage": {
+  "message": "ఈ కోడ్ HTML వెబ్ పేజీ కాదు, కాబట్టి ప్రచురించడానికి ఏమీ లేదు."
+ },
+ "t_pubfail": {
+  "message": "ప్రచురించడం విఫలమైంది"
+ },
+ "t_empty": {
+  "message": "ఇంకా ఎగుమతి చేయడానికి ఏమీ లేదు. చాట్ ఖాళీగా కనిపిస్తోంది."
+ },
+ "t_saved_md": {
+  "message": "Markdown‌గా సేవ్ అయింది"
+ },
+ "t_copied_md": {
+  "message": "Markdown కాపీ అయింది"
+ },
+ "t_saved_txt": {
+  "message": "టెక్స్ట్‌గా సేవ్ అయింది"
+ },
+ "t_saved_json": {
+  "message": "JSON‌గా సేవ్ అయింది"
+ },
+ "t_saved_docx": {
+  "message": "Word‌గా సేవ్ అయింది"
+ },
+ "t_saved_html": {
+  "message": "వెబ్ పేజీగా సేవ్ అయింది"
+ },
+ "t_notion_sending": {
+  "message": "Notion‌కు పంపుతోంది…"
+ },
+ "t_notion_fail": {
+  "message": "Notion సింక్ విఫలమైంది"
+ },
+ "t_notion_saved": {
+  "message": "Notion‌లో సేవ్ అయింది ($1 బ్లాక్‌లు)"
+ },
+ "t_print_fail": {
+  "message": "ప్రింట్ వ్యూను తెరవలేకపోయింది"
+ },
+ "t_pdf_hint": {
+  "message": "ప్రింట్ విండోలో \"PDF‌గా సేవ్ చేయండి\" ఎంచుకోండి"
+ },
+ "t_export_fail": {
+  "message": "ఎగుమతి విఫలమైంది"
+ },
+ "t_connect_first": {
+  "message": "ముందుగా మీ Fylo.Host ఖాతాను కనెక్ట్ చేయండి (ChatSave చిహ్నం → కనెక్ట్)."
+ },
+ "t_connected_as": {
+  "message": "$1‌గా కనెక్ట్ అయింది"
+ },
+ "t_publishing_site": {
+  "message": "సైట్ ప్రచురిస్తోంది…"
+ },
+ "t_publishing_page": {
+  "message": "పేజీ ప్రచురిస్తోంది…"
+ },
+ "t_pending": {
+  "message": "మీ ఆమోదం కోసం వేచి ఉంది · AI Safe Mode ఆన్‌లో ఉంది, కాబట్టి ఈ మార్పు ఇంకా లైవ్‌లో లేదు. Fylo డ్యాష్‌బోర్డ్‌లో ఆమోదించండి, అప్పుడు ఇది ఈ URL‌లో లైవ్ అవుతుంది."
+ },
+ "t_open_preview": {
+  "message": "ప్రివ్యూ తెరవండి"
+ },
+ "t_approve": {
+  "message": "Fylo‌లో ఆమోదించండి"
+ },
+ "t_updated": {
+  "message": "మీ సైట్ అప్‌డేట్ అయింది · అదే URL, కొత్త వెర్షన్ · లింక్ కాపీ అయింది"
+ },
+ "t_published": {
+  "message": "ప్రచురించబడింది · లింక్ కాపీ అయింది"
+ },
+ "t_open": {
+  "message": "తెరవండి"
+ },
+ "t_plans": {
+  "message": "ప్లాన్‌లు చూడండి"
+ },
+ "t_loading": {
+  "message": "మొత్తం చాట్ లోడ్ అవుతోంది… $1 సందేశాలు"
+ },
+ "e_not_connected": {
+  "message": "Fylo.Host‌కు కనెక్ట్ కాలేదు"
+ },
+ "e_plan": {
+  "message": "మీ Fylo ప్లాన్ పరిమితి చేరుకుంది."
+ },
+ "e_rate": {
+  "message": "అభ్యర్థనలు చాలా ఎక్కువ. ఒక నిమిషం తర్వాత మళ్లీ ప్రయత్నించండి."
+ },
+ "e_signin": {
+  "message": "సైన్-ఇన్ మధ్యలో ఆగిపోయింది. మళ్లీ ప్రయత్నించండి."
+ },
+ "e_notion_nc": {
+  "message": "Notion‌కు కనెక్ట్ కాలేదు"
+ },
+ "e_notion_token": {
+  "message": "ముందుగా ChatSave పాప్‌అప్‌లో మీ Notion టోకెన్‌ను జోడించండి."
+ },
+ "e_notion_parent": {
+  "message": "ChatSave పాప్‌అప్‌లో Notion ఎగుమతుల కోసం పేజీని ఎంచుకోండి."
+ },
+ "p_tab_export": {
+  "message": "ఎగుమతి"
+ },
+ "p_tab_connect": {
+  "message": "కనెక్ట్"
+ },
+ "p_tab_settings": {
+  "message": "సెట్టింగ్‌లు"
+ },
+ "p_save_chat": {
+  "message": "మొత్తం చాట్‌ను సేవ్ చేయండి"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "వెబ్ పేజీ"
+ },
+ "p_text": {
+  "message": "టెక్స్ట్"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "వీటిలో పనిచేస్తుంది"
+ },
+ "p_diag": {
+  "message": "పేజీ డయాగ్నస్టిక్ కాపీ చేయండి"
+ },
+ "p_diag_done": {
+  "message": "డయాగ్నస్టిక్ కాపీ అయింది"
+ },
+ "p_open_chat": {
+  "message": "ఒక AI చాట్ తెరవండి"
+ },
+ "p_reload": {
+  "message": "చాట్ ట్యాబ్‌ను రీలోడ్ చేయండి"
+ },
+ "p_no_msgs": {
+  "message": "ఇంకా సందేశాలు లేవు"
+ },
+ "p_msgs": {
+  "message": "$1 సందేశాలు"
+ },
+ "p_fylo_desc": {
+  "message": "చాట్‌ను వెబ్ పేజీగా, లేదా సమాధానంలోని కోడ్‌ను లైవ్ సైట్‌గా ప్రచురించండి."
+ },
+ "p_connect": {
+  "message": "కనెక్ట్ చేయండి"
+ },
+ "p_disconnect": {
+  "message": "డిస్‌కనెక్ట్ చేయండి"
+ },
+ "p_connected": {
+  "message": "కనెక్ట్ అయింది"
+ },
+ "p_not_connected": {
+  "message": "కనెక్ట్ కాలేదు"
+ },
+ "p_notion_desc": {
+  "message": "notion.so/my-integrations‌లో అంతర్గత ఇంటిగ్రేషన్ సృష్టించి, దానితో ఒక పేజీని షేర్ చేసి, దాని టోకెన్‌ను పేస్ట్ చేయండి."
+ },
+ "p_save_under": {
+  "message": "ఇక్కడ సేవ్ చేయండి"
+ },
+ "p_choose_page": {
+  "message": "పేజీని ఎంచుకోండి…"
+ },
+ "p_loading_pages": {
+  "message": "పేజీలు లోడ్ అవుతున్నాయి…"
+ },
+ "p_no_pages": {
+  "message": "ఇంటిగ్రేషన్‌తో ఏ పేజీ షేర్ చేయబడలేదు"
+ },
+ "p_paste_token": {
+  "message": "మీ Notion ఇంటిగ్రేషన్ టోకెన్‌ను పేస్ట్ చేయండి"
+ },
+ "p_token_rejected": {
+  "message": "Notion టోకెన్‌ను తిరస్కరించింది"
+ },
+ "p_no_pages_yet": {
+  "message": "కనెక్ట్ అయింది, కానీ ఇంటిగ్రేషన్‌తో ఇంకా ఏ పేజీ షేర్ చేయబడలేదు"
+ },
+ "p_wrong": {
+  "message": "ఏదో తప్పు జరిగింది"
+ },
+ "p_show_menu": {
+  "message": "ఎగుమతి మెనూలో చూపించండి"
+ },
+ "p_pub_web": {
+  "message": "వెబ్ పేజీ ప్రచురణ"
+ },
+ "p_pub_code": {
+  "message": "కోడ్ ప్రచురణ"
+ },
+ "p_keep_one": {
+  "message": "మెనూలో కనీసం ఒక అంశం ఉంచండి"
+ },
+ "p_filename": {
+  "message": "ఫైల్ పేరు"
+ },
+ "p_filename_hint": {
+  "message": "{title} {date} {time} {source} ఉపయోగించండి"
+ },
+ "p_theme": {
+  "message": "పేజీ థీమ్"
+ },
+ "p_light": {
+  "message": "లైట్"
+ },
+ "p_dark": {
+  "message": "డార్క్"
+ },
+ "p_auto": {
+  "message": "సిస్టమ్ ప్రకారం"
+ },
+ "p_author": {
+  "message": "పేజీలపై మీ పేరు"
+ },
+ "p_optional": {
+  "message": "ఐచ్ఛికం"
+ },
+ "p_privacy": {
+  "message": "అంతా మీ బ్రౌజర్‌లోనే తయారవుతుంది. మీరు ప్రచురించకపోతే ఏదీ అప్‌లోడ్ కాదు."
+ },
+ "pr_nothing": {
+  "message": "ప్రింట్ చేయడానికి ఏమీ లేదు. చాట్‌కు తిరిగి వెళ్లి మళ్లీ ప్రయత్నించండి."
+ },
+ "g_title": {
+  "message": "ChatSave‌కు స్వాగతం"
+ },
+ "g_eyebrow": {
+  "message": "ఇన్‌స్టాల్ అయింది, సిద్ధంగా ఉంది"
+ },
+ "g_h1": {
+  "message": "ChatSave‌ను ఇన్‌స్టాల్ చేసినందుకు ధన్యవాదాలు"
+ },
+ "g_lead": {
+  "message": "ఏ AI చాట్‌నైనా ఒక్క క్లిక్‌తో PDF, Word, Markdown మొదలైనవాటిగా సేవ్ చేయండి. అంతా మీ బ్రౌజర్‌లోనే జరుగుతుంది."
+ },
+ "g_open": {
+  "message": "$1 తెరవండి"
+ },
+ "g_pin_h": {
+  "message": "ముందుగా దీన్ని టూల్‌బార్‌కు పిన్ చేయండి"
+ },
+ "g_pin_p": {
+  "message": "Chrome పై కుడి మూలలోని పజిల్ చిహ్నంపై, ఆపై ChatSave పక్కనున్న పిన్‌పై క్లిక్ చేయండి."
+ },
+ "g_how": {
+  "message": "చాట్‌ను ఎలా సేవ్ చేయాలి"
+ },
+ "g_s1_h": {
+  "message": "ఒక చాట్ తెరవండి"
+ },
+ "g_s1_p": {
+  "message": "ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot మొదలైనవాటిలో."
+ },
+ "g_s2_h": {
+  "message": "మొత్తం చాట్: టూల్‌బార్ చిహ్నం"
+ },
+ "g_s2_p": {
+  "message": "టూల్‌బార్‌లో ChatSave‌పై క్లిక్ చేయండి. ఎగుమతి ట్యాబ్‌లో PDF, Word, Markdown, వెబ్ పేజీ, టెక్స్ట్ లేదా JSON ఎంచుకోండి."
+ },
+ "g_s3_h": {
+  "message": "ఒక సమాధానం: ఎగుమతి చిహ్నం"
+ },
+ "g_s3_p": {
+  "message": "ప్రతి AI సమాధానం కింద, Copy పక్కన, ఎగుమతి చిహ్నం ఆ సమాధానాన్ని సేవ్, కాపీ చేస్తుంది లేదా Notion‌కు పంపుతుంది."
+ },
+ "g_tip": {
+  "message": "PDF కోసం ప్రింట్ విండోలో \"PDF‌గా సేవ్ చేయండి\" ఎంచుకోండి."
+ },
+ "g_more": {
+  "message": "ఇంకా ఏమి చేయవచ్చు"
+ },
+ "g_pub_h": {
+  "message": "వెబ్‌లో ప్రచురించండి"
+ },
+ "g_pub_p": {
+  "message": "సమాధానంలోని HTML కోడ్‌కు ప్రచురించు బటన్ వస్తుంది. చాట్ లేదా కోడ్‌ను ఆన్‌లైన్‌లో ఉంచడానికి కనెక్ట్ ట్యాబ్‌లో Fylo.Host‌ను కనెక్ట్ చేయండి. అదే చాట్ నుండి మళ్లీ ప్రచురిస్తే అదే లింక్ అప్‌డేట్ అవుతుంది."
+ },
+ "g_notion_h": {
+  "message": "Notion‌తో సింక్ చేయండి"
+ },
+ "g_notion_p": {
+  "message": "కనెక్ట్ ట్యాబ్‌లో Notion ఇంటిగ్రేషన్ టోకెన్‌ను పేస్ట్ చేసి, చాట్‌లు సేవ్ కావాల్సిన పేజీని ఎంచుకోండి."
+ },
+ "g_set_h": {
+  "message": "మీకు నచ్చినట్లు"
+ },
+ "g_set_p": {
+  "message": "సెట్టింగ్‌లు ట్యాబ్‌లో ఎగుమతి మెనూలో ఏవి కనిపించాలో, ఫైల్ పేరు, పేజీ థీమ్, పేజీలపై మీ పేరు ఎంచుకోండి."
+ },
+ "g_private": {
+  "message": "గోప్యతకు ప్రాధాన్యం: మీరు ప్రచురించు లేదా Notion ఎంచుకోకపోతే ఏదీ అప్‌లోడ్ కాదు."
+ },
+ "g_help": {
+  "message": "సహాయం కావాలా?"
+ },
+ "g_privacy": {
+  "message": "గోప్యత"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

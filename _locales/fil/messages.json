@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: AI Chat Exporter – I-save ang ChatGPT, Claude, Gemini sa PDF"
+ },
+ "extDesc": {
+  "message": "I-export ang ChatGPT, Claude, Gemini, Grok, DeepSeek at iba pa sa PDF, Word, Markdown, Notion. Libre, walang account, sa browser."
+ },
+ "m_head_chat": {
+  "message": "I-export ang buong chat"
+ },
+ "m_head_reply": {
+  "message": "I-export ang sagot na ito"
+ },
+ "m_md": {
+  "message": "I-save bilang Markdown"
+ },
+ "m_copy": {
+  "message": "Kopyahin bilang Markdown"
+ },
+ "m_docx": {
+  "message": "I-save bilang Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "I-save bilang PDF"
+ },
+ "m_html": {
+  "message": "I-save bilang web page (HTML)"
+ },
+ "m_txt": {
+  "message": "I-save bilang text"
+ },
+ "m_json": {
+  "message": "I-save bilang JSON"
+ },
+ "m_notion": {
+  "message": "I-sync sa Notion"
+ },
+ "m_pubpage": {
+  "message": "I-publish bilang web page"
+ },
+ "m_pubcode": {
+  "message": "I-publish ang code bilang live na site"
+ },
+ "m_updpage": {
+  "message": "I-update ang web page"
+ },
+ "m_updcode": {
+  "message": "I-update ang live na site"
+ },
+ "m_prompts": {
+  "message": "Isama ang mga prompt ko"
+ },
+ "m_asnew": {
+  "message": "I-publish bilang bagong site"
+ },
+ "b_publish": {
+  "message": "I-publish"
+ },
+ "b_publishing": {
+  "message": "Pina-publish…"
+ },
+ "b_pub_title": {
+  "message": "I-publish ang code na ito bilang live na site sa Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Hindi HTML web page ang code na ito, kaya walang mai-publish."
+ },
+ "t_pubfail": {
+  "message": "Hindi na-publish"
+ },
+ "t_empty": {
+  "message": "Wala pang mae-export. Mukhang walang laman ang chat."
+ },
+ "t_saved_md": {
+  "message": "Na-save bilang Markdown"
+ },
+ "t_copied_md": {
+  "message": "Nakopya ang Markdown"
+ },
+ "t_saved_txt": {
+  "message": "Na-save bilang text"
+ },
+ "t_saved_json": {
+  "message": "Na-save bilang JSON"
+ },
+ "t_saved_docx": {
+  "message": "Na-save bilang Word"
+ },
+ "t_saved_html": {
+  "message": "Na-save bilang web page"
+ },
+ "t_notion_sending": {
+  "message": "Ipinapadala sa Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Hindi na-sync sa Notion"
+ },
+ "t_notion_saved": {
+  "message": "Na-save sa Notion ($1 block)"
+ },
+ "t_print_fail": {
+  "message": "Hindi mabuksan ang print view"
+ },
+ "t_pdf_hint": {
+  "message": "Piliin ang \"Save as PDF\" sa print window"
+ },
+ "t_export_fail": {
+  "message": "Hindi na-export"
+ },
+ "t_connect_first": {
+  "message": "Ikonekta muna ang iyong Fylo.Host account (icon ng ChatSave → Ikonekta)."
+ },
+ "t_connected_as": {
+  "message": "Nakakonekta bilang $1"
+ },
+ "t_publishing_site": {
+  "message": "Pina-publish ang site…"
+ },
+ "t_publishing_page": {
+  "message": "Pina-publish ang page…"
+ },
+ "t_pending": {
+  "message": "Naghihintay ng iyong pag-apruba · Naka-on ang AI Safe Mode, kaya hindi pa live ang pagbabagong ito. Aprubahan ito sa iyong Fylo dashboard at magiging live ito sa URL na ito."
+ },
+ "t_open_preview": {
+  "message": "Buksan ang preview"
+ },
+ "t_approve": {
+  "message": "Aprubahan sa Fylo"
+ },
+ "t_updated": {
+  "message": "Na-update ang site mo · Parehong URL, bagong bersyon · nakopya ang link"
+ },
+ "t_published": {
+  "message": "Na-publish · nakopya ang link"
+ },
+ "t_open": {
+  "message": "Buksan"
+ },
+ "t_plans": {
+  "message": "Tingnan ang mga plan"
+ },
+ "t_loading": {
+  "message": "Nilo-load ang buong chat… $1 mensahe"
+ },
+ "e_not_connected": {
+  "message": "Hindi nakakonekta sa Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Naabot na ang limitasyon ng iyong Fylo plan."
+ },
+ "e_rate": {
+  "message": "Masyadong maraming request. Subukan ulit pagkalipas ng isang minuto."
+ },
+ "e_signin": {
+  "message": "Naputol ang pag-sign in. Subukan ulit."
+ },
+ "e_notion_nc": {
+  "message": "Hindi nakakonekta sa Notion"
+ },
+ "e_notion_token": {
+  "message": "Idagdag muna ang iyong Notion token sa popup ng ChatSave."
+ },
+ "e_notion_parent": {
+  "message": "Pumili ng page para sa mga export sa Notion sa popup ng ChatSave."
+ },
+ "p_tab_export": {
+  "message": "I-export"
+ },
+ "p_tab_connect": {
+  "message": "Ikonekta"
+ },
+ "p_tab_settings": {
+  "message": "Settings"
+ },
+ "p_save_chat": {
+  "message": "I-save ang buong chat"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Web page"
+ },
+ "p_text": {
+  "message": "Text"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Gumagana sa"
+ },
+ "p_diag": {
+  "message": "Kopyahin ang diagnostic ng page"
+ },
+ "p_diag_done": {
+  "message": "Nakopya ang diagnostic"
+ },
+ "p_open_chat": {
+  "message": "Magbukas ng AI chat"
+ },
+ "p_reload": {
+  "message": "I-reload ang tab ng chat"
+ },
+ "p_no_msgs": {
+  "message": "Wala pang mensahe"
+ },
+ "p_msgs": {
+  "message": "$1 mensahe"
+ },
+ "p_fylo_desc": {
+  "message": "I-publish ang chat bilang web page, o ang code ng sagot bilang live na site."
+ },
+ "p_connect": {
+  "message": "Ikonekta"
+ },
+ "p_disconnect": {
+  "message": "Idiskonekta"
+ },
+ "p_connected": {
+  "message": "Nakakonekta"
+ },
+ "p_not_connected": {
+  "message": "Hindi nakakonekta"
+ },
+ "p_notion_desc": {
+  "message": "Gumawa ng internal integration sa notion.so/my-integrations, i-share ang isang page dito, saka i-paste ang token nito."
+ },
+ "p_save_under": {
+  "message": "I-save sa"
+ },
+ "p_choose_page": {
+  "message": "Pumili ng page…"
+ },
+ "p_loading_pages": {
+  "message": "Nilo-load ang mga page…"
+ },
+ "p_no_pages": {
+  "message": "Walang page na naka-share sa integration"
+ },
+ "p_paste_token": {
+  "message": "I-paste ang iyong Notion integration token"
+ },
+ "p_token_rejected": {
+  "message": "Tinanggihan ng Notion ang token"
+ },
+ "p_no_pages_yet": {
+  "message": "Nakakonekta, pero wala pang page na naka-share sa integration"
+ },
+ "p_wrong": {
+  "message": "Nagkaproblema"
+ },
+ "p_show_menu": {
+  "message": "Ipakita sa Export menu"
+ },
+ "p_pub_web": {
+  "message": "I-publish ang web page"
+ },
+ "p_pub_code": {
+  "message": "I-publish ang code"
+ },
+ "p_keep_one": {
+  "message": "Mag-iwan ng kahit isang item sa menu"
+ },
+ "p_filename": {
+  "message": "Pangalan ng file"
+ },
+ "p_filename_hint": {
+  "message": "Gamitin ang {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Tema ng page"
+ },
+ "p_light": {
+  "message": "Light"
+ },
+ "p_dark": {
+  "message": "Dark"
+ },
+ "p_auto": {
+  "message": "Katulad ng system"
+ },
+ "p_author": {
+  "message": "Pangalan mo sa mga page"
+ },
+ "p_optional": {
+  "message": "opsyonal"
+ },
+ "p_privacy": {
+  "message": "Lahat ay ginagawa sa iyong browser. Walang ina-upload maliban kung mag-publish ka."
+ },
+ "pr_nothing": {
+  "message": "Walang ipi-print. Bumalik sa chat at subukan ulit."
+ },
+ "g_title": {
+  "message": "Maligayang pagdating sa ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Naka-install at handa na"
+ },
+ "g_h1": {
+  "message": "Salamat sa pag-install ng ChatSave"
+ },
+ "g_lead": {
+  "message": "I-save ang kahit anong AI chat bilang PDF, Word, Markdown at iba pa, sa isang click. Lahat ay nangyayari sa iyong browser."
+ },
+ "g_open": {
+  "message": "Buksan ang $1"
+ },
+ "g_pin_h": {
+  "message": "Una, i-pin ito sa toolbar"
+ },
+ "g_pin_p": {
+  "message": "I-click ang puzzle icon sa kanang itaas ng Chrome, saka ang pin sa tabi ng ChatSave."
+ },
+ "g_how": {
+  "message": "Paano mag-save ng chat"
+ },
+ "g_s1_h": {
+  "message": "Magbukas ng chat"
+ },
+ "g_s1_p": {
+  "message": "Sa ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot at iba pa."
+ },
+ "g_s2_h": {
+  "message": "Buong chat: ang icon sa toolbar"
+ },
+ "g_s2_p": {
+  "message": "I-click ang ChatSave sa toolbar. Sa tab na I-export, piliin ang PDF, Word, Markdown, Web page, Text o JSON."
+ },
+ "g_s3_h": {
+  "message": "Isang sagot: ang Export icon"
+ },
+ "g_s3_p": {
+  "message": "Sa ilalim ng bawat sagot ng AI, katabi ng Copy, sine-save ng Export icon ang sagot, kinokopya ito o ipinapadala sa Notion."
+ },
+ "g_tip": {
+  "message": "Para sa PDF, piliin ang \"Save as PDF\" sa print window."
+ },
+ "g_more": {
+  "message": "Iba pang magagawa mo"
+ },
+ "g_pub_h": {
+  "message": "I-publish sa web"
+ },
+ "g_pub_p": {
+  "message": "Nagkakaroon ng Publish button ang HTML code sa isang sagot. Ikonekta ang Fylo.Host sa tab na Ikonekta para ilagay online ang chat o code. Kapag nag-publish ulit mula sa parehong chat, naa-update ang parehong link."
+ },
+ "g_notion_h": {
+  "message": "I-sync sa Notion"
+ },
+ "g_notion_p": {
+  "message": "Sa tab na Ikonekta, i-paste ang Notion integration token at pumili ng page kung saan ise-save ang mga chat."
+ },
+ "g_set_h": {
+  "message": "Gawin itong sa iyo"
+ },
+ "g_set_p": {
+  "message": "Sa tab na Settings, piliin kung ano ang ipapakita ng Export menu, ang pangalan ng file, ang tema ng page at ang pangalan mo sa mga page."
+ },
+ "g_private": {
+  "message": "Pribado mula sa simula: walang ina-upload maliban kung piliin mo ang Publish o Notion."
+ },
+ "g_help": {
+  "message": "Kailangan ng tulong?"
+ },
+ "g_privacy": {
+  "message": "Privacy"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: Hamisha Gumzo za AI – Hifadhi ChatGPT, Claude, Gemini kwa PDF"
+ },
+ "extDesc": {
+  "message": "Hamisha ChatGPT, Claude, Gemini, Grok, DeepSeek na zaidi kwenda PDF, Word, Markdown, Notion. Bure, bila akaunti, kwenye kivinjari."
+ },
+ "m_head_chat": {
+  "message": "Hamisha gumzo zima"
+ },
+ "m_head_reply": {
+  "message": "Hamisha jibu hili"
+ },
+ "m_md": {
+  "message": "Hifadhi kama Markdown"
+ },
+ "m_copy": {
+  "message": "Nakili kama Markdown"
+ },
+ "m_docx": {
+  "message": "Hifadhi kama Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Hifadhi kama PDF"
+ },
+ "m_html": {
+  "message": "Hifadhi kama ukurasa wa wavuti (HTML)"
+ },
+ "m_txt": {
+  "message": "Hifadhi kama maandishi"
+ },
+ "m_json": {
+  "message": "Hifadhi kama JSON"
+ },
+ "m_notion": {
+  "message": "Sawazisha na Notion"
+ },
+ "m_pubpage": {
+  "message": "Chapisha kama ukurasa wa wavuti"
+ },
+ "m_pubcode": {
+  "message": "Chapisha msimbo kama tovuti hai"
+ },
+ "m_updpage": {
+  "message": "Sasisha ukurasa wa wavuti"
+ },
+ "m_updcode": {
+  "message": "Sasisha tovuti hai"
+ },
+ "m_prompts": {
+  "message": "Jumuisha maswali yangu"
+ },
+ "m_asnew": {
+  "message": "Chapisha kama tovuti mpya"
+ },
+ "b_publish": {
+  "message": "Chapisha"
+ },
+ "b_publishing": {
+  "message": "Inachapisha…"
+ },
+ "b_pub_title": {
+  "message": "Chapisha msimbo huu kama tovuti hai kwenye Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Msimbo huu si ukurasa wa wavuti wa HTML, kwa hiyo hakuna cha kuchapisha."
+ },
+ "t_pubfail": {
+  "message": "Imeshindwa kuchapisha"
+ },
+ "t_empty": {
+  "message": "Bado hakuna cha kuhamisha. Gumzo linaonekana tupu."
+ },
+ "t_saved_md": {
+  "message": "Imehifadhiwa kama Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown imenakiliwa"
+ },
+ "t_saved_txt": {
+  "message": "Imehifadhiwa kama maandishi"
+ },
+ "t_saved_json": {
+  "message": "Imehifadhiwa kama JSON"
+ },
+ "t_saved_docx": {
+  "message": "Imehifadhiwa kama Word"
+ },
+ "t_saved_html": {
+  "message": "Imehifadhiwa kama ukurasa wa wavuti"
+ },
+ "t_notion_sending": {
+  "message": "Inatuma kwa Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Imeshindwa kusawazisha na Notion"
+ },
+ "t_notion_saved": {
+  "message": "Imehifadhiwa kwenye Notion (vipande $1)"
+ },
+ "t_print_fail": {
+  "message": "Imeshindwa kufungua mwonekano wa kuchapisha"
+ },
+ "t_pdf_hint": {
+  "message": "Chagua \"Hifadhi kama PDF\" kwenye dirisha la kuchapisha"
+ },
+ "t_export_fail": {
+  "message": "Imeshindwa kuhamisha"
+ },
+ "t_connect_first": {
+  "message": "Kwanza unganisha akaunti yako ya Fylo.Host (aikoni ya ChatSave → Unganisha)."
+ },
+ "t_connected_as": {
+  "message": "Imeunganishwa kama $1"
+ },
+ "t_publishing_site": {
+  "message": "Inachapisha tovuti…"
+ },
+ "t_publishing_page": {
+  "message": "Inachapisha ukurasa…"
+ },
+ "t_pending": {
+  "message": "Inasubiri idhini yako · AI Safe Mode imewashwa, kwa hiyo mabadiliko haya bado hayako hewani. Yaidhinishe kwenye dashibodi yako ya Fylo nayo yataonekana kwenye URL hii."
+ },
+ "t_open_preview": {
+  "message": "Fungua onyesho la kuchungulia"
+ },
+ "t_approve": {
+  "message": "Idhinisha kwenye Fylo"
+ },
+ "t_updated": {
+  "message": "Tovuti yako imesasishwa · URL ileile, toleo jipya · kiungo kimenakiliwa"
+ },
+ "t_published": {
+  "message": "Imechapishwa · kiungo kimenakiliwa"
+ },
+ "t_open": {
+  "message": "Fungua"
+ },
+ "t_plans": {
+  "message": "Angalia mipango"
+ },
+ "t_loading": {
+  "message": "Inapakia gumzo zima… ujumbe $1"
+ },
+ "e_not_connected": {
+  "message": "Haijaunganishwa na Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Kikomo cha mpango wako wa Fylo kimefikiwa."
+ },
+ "e_rate": {
+  "message": "Maombi ni mengi mno. Jaribu tena baada ya dakika moja."
+ },
+ "e_signin": {
+  "message": "Kuingia kumekatizwa. Jaribu tena."
+ },
+ "e_notion_nc": {
+  "message": "Haijaunganishwa na Notion"
+ },
+ "e_notion_token": {
+  "message": "Kwanza ongeza tokeni yako ya Notion kwenye dirisha la ChatSave."
+ },
+ "e_notion_parent": {
+  "message": "Chagua ukurasa wa kuhamishia Notion kwenye dirisha la ChatSave."
+ },
+ "p_tab_export": {
+  "message": "Hamisha"
+ },
+ "p_tab_connect": {
+  "message": "Unganisha"
+ },
+ "p_tab_settings": {
+  "message": "Mipangilio"
+ },
+ "p_save_chat": {
+  "message": "Hifadhi gumzo zima"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Ukurasa wa wavuti"
+ },
+ "p_text": {
+  "message": "Maandishi"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Inafanya kazi kwenye"
+ },
+ "p_diag": {
+  "message": "Nakili uchunguzi wa ukurasa"
+ },
+ "p_diag_done": {
+  "message": "Uchunguzi umenakiliwa"
+ },
+ "p_open_chat": {
+  "message": "Fungua gumzo la AI"
+ },
+ "p_reload": {
+  "message": "Pakia upya kichupo cha gumzo"
+ },
+ "p_no_msgs": {
+  "message": "Bado hakuna ujumbe"
+ },
+ "p_msgs": {
+  "message": "Ujumbe $1"
+ },
+ "p_fylo_desc": {
+  "message": "Chapisha gumzo kama ukurasa wa wavuti, au msimbo wa jibu kama tovuti hai."
+ },
+ "p_connect": {
+  "message": "Unganisha"
+ },
+ "p_disconnect": {
+  "message": "Tenganisha"
+ },
+ "p_connected": {
+  "message": "Imeunganishwa"
+ },
+ "p_not_connected": {
+  "message": "Haijaunganishwa"
+ },
+ "p_notion_desc": {
+  "message": "Unda muunganisho wa ndani kwenye notion.so/my-integrations, shiriki ukurasa nao, kisha bandika tokeni yake."
+ },
+ "p_save_under": {
+  "message": "Hifadhi ndani ya"
+ },
+ "p_choose_page": {
+  "message": "Chagua ukurasa…"
+ },
+ "p_loading_pages": {
+  "message": "Inapakia kurasa…"
+ },
+ "p_no_pages": {
+  "message": "Hakuna kurasa zilizoshirikiwa na muunganisho"
+ },
+ "p_paste_token": {
+  "message": "Bandika tokeni ya muunganisho wa Notion"
+ },
+ "p_token_rejected": {
+  "message": "Notion imekataa tokeni"
+ },
+ "p_no_pages_yet": {
+  "message": "Imeunganishwa, lakini bado hakuna kurasa zilizoshirikiwa na muunganisho"
+ },
+ "p_wrong": {
+  "message": "Hitilafu imetokea"
+ },
+ "p_show_menu": {
+  "message": "Onyesha kwenye menyu ya Hamisha"
+ },
+ "p_pub_web": {
+  "message": "Chapisha ukurasa"
+ },
+ "p_pub_code": {
+  "message": "Chapisha msimbo"
+ },
+ "p_keep_one": {
+  "message": "Acha angalau kipengee kimoja kwenye menyu"
+ },
+ "p_filename": {
+  "message": "Jina la faili"
+ },
+ "p_filename_hint": {
+  "message": "Tumia {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Mandhari ya kurasa"
+ },
+ "p_light": {
+  "message": "Angavu"
+ },
+ "p_dark": {
+  "message": "Giza"
+ },
+ "p_auto": {
+  "message": "Kama mfumo"
+ },
+ "p_author": {
+  "message": "Jina lako kwenye kurasa"
+ },
+ "p_optional": {
+  "message": "si lazima"
+ },
+ "p_privacy": {
+  "message": "Kila kitu kinatengenezwa kwenye kivinjari chako. Hakuna kinachopakiwa isipokuwa ukichapisha."
+ },
+ "pr_nothing": {
+  "message": "Hakuna cha kuchapisha. Rudi kwenye gumzo ujaribu tena."
+ },
+ "g_title": {
+  "message": "Karibu ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Imesakinishwa na iko tayari"
+ },
+ "g_h1": {
+  "message": "Asante kwa kusakinisha ChatSave"
+ },
+ "g_lead": {
+  "message": "Hifadhi gumzo lolote la AI kama PDF, Word, Markdown na zaidi, kwa mbofyo mmoja. Kila kitu hufanyika kwenye kivinjari chako."
+ },
+ "g_open": {
+  "message": "Fungua $1"
+ },
+ "g_pin_h": {
+  "message": "Kwanza, ibandike kwenye upau wa zana"
+ },
+ "g_pin_p": {
+  "message": "Bofya aikoni ya fumbo upande wa juu kulia wa Chrome, kisha pini iliyo kando ya ChatSave."
+ },
+ "g_how": {
+  "message": "Jinsi ya kuhifadhi gumzo"
+ },
+ "g_s1_h": {
+  "message": "Fungua gumzo"
+ },
+ "g_s1_p": {
+  "message": "Kwenye ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot na zaidi."
+ },
+ "g_s2_h": {
+  "message": "Gumzo zima: aikoni ya upau wa zana"
+ },
+ "g_s2_p": {
+  "message": "Bofya ChatSave kwenye upau wa zana. Kwenye kichupo cha Hamisha, chagua PDF, Word, Markdown, Ukurasa wa wavuti, Maandishi au JSON."
+ },
+ "g_s3_h": {
+  "message": "Jibu moja: aikoni ya Hamisha"
+ },
+ "g_s3_p": {
+  "message": "Chini ya kila jibu la AI, kando ya Nakili, aikoni ya Hamisha huhifadhi jibu hilo, kulinakili au kulituma kwa Notion."
+ },
+ "g_tip": {
+  "message": "Kwa PDF, chagua \"Hifadhi kama PDF\" kwenye dirisha la kuchapisha."
+ },
+ "g_more": {
+  "message": "Mengine unayoweza kufanya"
+ },
+ "g_pub_h": {
+  "message": "Chapisha kwenye wavuti"
+ },
+ "g_pub_p": {
+  "message": "Msimbo wa HTML kwenye jibu hupata kitufe cha Chapisha. Unganisha Fylo.Host kwenye kichupo cha Unganisha ili kuweka gumzo au msimbo mtandaoni. Kuchapisha tena kutoka gumzo lilelile husasisha kiungo kilekile."
+ },
+ "g_notion_h": {
+  "message": "Sawazisha na Notion"
+ },
+ "g_notion_p": {
+  "message": "Kwenye kichupo cha Unganisha, bandika tokeni ya muunganisho wa Notion na uchague ukurasa wa kuhifadhi magumzo."
+ },
+ "g_set_h": {
+  "message": "Ifanye iwe yako"
+ },
+ "g_set_p": {
+  "message": "Kwenye kichupo cha Mipangilio, chagua kinachoonyeshwa kwenye menyu ya Hamisha, jina la faili, mandhari ya kurasa na jina lako kwenye kurasa."
+ },
+ "g_private": {
+  "message": "Faragha tangu mwanzo: hakuna kinachopakiwa isipokuwa uchague Chapisha au Notion."
+ },
+ "g_help": {
+  "message": "Unahitaji msaada?"
+ },
+ "g_privacy": {
+  "message": "Faragha"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

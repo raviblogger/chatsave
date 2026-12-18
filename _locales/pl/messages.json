@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: eksport czatów AI – ChatGPT, Claude, Gemini do PDF, MD i in."
+ },
+ "extDesc": {
+  "message": "Eksportuj ChatGPT, Claude, Gemini, Grok, DeepSeek i inne do PDF, Word, Markdown, Notion. Za darmo, bez konta, w przeglądarce."
+ },
+ "m_head_chat": {
+  "message": "Eksportuj cały czat"
+ },
+ "m_head_reply": {
+  "message": "Eksportuj tę odpowiedź"
+ },
+ "m_md": {
+  "message": "Zapisz jako Markdown"
+ },
+ "m_copy": {
+  "message": "Kopiuj jako Markdown"
+ },
+ "m_docx": {
+  "message": "Zapisz jako Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Zapisz jako PDF"
+ },
+ "m_html": {
+  "message": "Zapisz jako stronę (HTML)"
+ },
+ "m_txt": {
+  "message": "Zapisz jako tekst"
+ },
+ "m_json": {
+  "message": "Zapisz jako JSON"
+ },
+ "m_notion": {
+  "message": "Synchronizuj z Notion"
+ },
+ "m_pubpage": {
+  "message": "Opublikuj jako stronę"
+ },
+ "m_pubcode": {
+  "message": "Opublikuj kod jako działającą witrynę"
+ },
+ "m_updpage": {
+  "message": "Zaktualizuj stronę"
+ },
+ "m_updcode": {
+  "message": "Zaktualizuj witrynę"
+ },
+ "m_prompts": {
+  "message": "Dołącz moje prompty"
+ },
+ "m_asnew": {
+  "message": "Opublikuj jako nową witrynę"
+ },
+ "b_publish": {
+  "message": "Opublikuj"
+ },
+ "b_publishing": {
+  "message": "Publikowanie…"
+ },
+ "b_pub_title": {
+  "message": "Opublikuj ten kod jako działającą witrynę na Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Ten kod nie jest stroną HTML, więc nie ma czego publikować."
+ },
+ "t_pubfail": {
+  "message": "Nie udało się opublikować"
+ },
+ "t_empty": {
+  "message": "Nie ma jeszcze czego eksportować. Czat wygląda na pusty."
+ },
+ "t_saved_md": {
+  "message": "Zapisano jako Markdown"
+ },
+ "t_copied_md": {
+  "message": "Skopiowano Markdown"
+ },
+ "t_saved_txt": {
+  "message": "Zapisano jako tekst"
+ },
+ "t_saved_json": {
+  "message": "Zapisano jako JSON"
+ },
+ "t_saved_docx": {
+  "message": "Zapisano jako Word"
+ },
+ "t_saved_html": {
+  "message": "Zapisano jako stronę"
+ },
+ "t_notion_sending": {
+  "message": "Wysyłanie do Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Synchronizacja z Notion nie powiodła się"
+ },
+ "t_notion_saved": {
+  "message": "Zapisano w Notion (bloki: $1)"
+ },
+ "t_print_fail": {
+  "message": "Nie można otworzyć podglądu wydruku"
+ },
+ "t_pdf_hint": {
+  "message": "Wybierz „Zapisz jako PDF” w oknie drukowania"
+ },
+ "t_export_fail": {
+  "message": "Eksport nie powiódł się"
+ },
+ "t_connect_first": {
+  "message": "Najpierw połącz konto Fylo.Host (ikona ChatSave → Połącz)."
+ },
+ "t_connected_as": {
+  "message": "Połączono jako $1"
+ },
+ "t_publishing_site": {
+  "message": "Publikowanie witryny…"
+ },
+ "t_publishing_page": {
+  "message": "Publikowanie strony…"
+ },
+ "t_pending": {
+  "message": "Czeka na Twoją akceptację · AI Safe Mode jest włączony, więc ta zmiana nie jest jeszcze widoczna. Zatwierdź ją w panelu Fylo, a pojawi się pod tym adresem."
+ },
+ "t_open_preview": {
+  "message": "Otwórz podgląd"
+ },
+ "t_approve": {
+  "message": "Zatwierdź w Fylo"
+ },
+ "t_updated": {
+  "message": "Witryna zaktualizowana · Ten sam adres, nowa wersja · link skopiowany"
+ },
+ "t_published": {
+  "message": "Opublikowano · link skopiowany"
+ },
+ "t_open": {
+  "message": "Otwórz"
+ },
+ "t_plans": {
+  "message": "Zobacz plany"
+ },
+ "t_loading": {
+  "message": "Wczytywanie całego czatu… wiadomości: $1"
+ },
+ "e_not_connected": {
+  "message": "Brak połączenia z Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Osiągnięto limit Twojego planu Fylo."
+ },
+ "e_rate": {
+  "message": "Zbyt wiele żądań. Spróbuj ponownie za minutę."
+ },
+ "e_signin": {
+  "message": "Logowanie zostało przerwane. Spróbuj ponownie."
+ },
+ "e_notion_nc": {
+  "message": "Brak połączenia z Notion"
+ },
+ "e_notion_token": {
+  "message": "Najpierw dodaj token Notion w okienku ChatSave."
+ },
+ "e_notion_parent": {
+  "message": "Wybierz stronę dla eksportów do Notion w okienku ChatSave."
+ },
+ "p_tab_export": {
+  "message": "Eksport"
+ },
+ "p_tab_connect": {
+  "message": "Połączenia"
+ },
+ "p_tab_settings": {
+  "message": "Ustawienia"
+ },
+ "p_save_chat": {
+  "message": "Zapisz cały czat"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Strona"
+ },
+ "p_text": {
+  "message": "Tekst"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Działa w"
+ },
+ "p_diag": {
+  "message": "Kopiuj diagnostykę strony"
+ },
+ "p_diag_done": {
+  "message": "Skopiowano diagnostykę"
+ },
+ "p_open_chat": {
+  "message": "Otwórz czat AI"
+ },
+ "p_reload": {
+  "message": "Odśwież kartę czatu"
+ },
+ "p_no_msgs": {
+  "message": "Brak wiadomości"
+ },
+ "p_msgs": {
+  "message": "Wiadomości: $1"
+ },
+ "p_fylo_desc": {
+  "message": "Opublikuj czat jako stronę albo kod z odpowiedzi jako działającą witrynę."
+ },
+ "p_connect": {
+  "message": "Połącz"
+ },
+ "p_disconnect": {
+  "message": "Rozłącz"
+ },
+ "p_connected": {
+  "message": "Połączono"
+ },
+ "p_not_connected": {
+  "message": "Nie połączono"
+ },
+ "p_notion_desc": {
+  "message": "Utwórz wewnętrzną integrację na notion.so/my-integrations, udostępnij jej stronę i wklej jej token."
+ },
+ "p_save_under": {
+  "message": "Zapisuj w"
+ },
+ "p_choose_page": {
+  "message": "Wybierz stronę…"
+ },
+ "p_loading_pages": {
+  "message": "Wczytywanie stron…"
+ },
+ "p_no_pages": {
+  "message": "Brak stron udostępnionych integracji"
+ },
+ "p_paste_token": {
+  "message": "Wklej token integracji Notion"
+ },
+ "p_token_rejected": {
+  "message": "Notion odrzucił token"
+ },
+ "p_no_pages_yet": {
+  "message": "Połączono, ale żadna strona nie jest jeszcze udostępniona integracji"
+ },
+ "p_wrong": {
+  "message": "Coś poszło nie tak"
+ },
+ "p_show_menu": {
+  "message": "Pokazuj w menu eksportu"
+ },
+ "p_pub_web": {
+  "message": "Publikuj stronę"
+ },
+ "p_pub_code": {
+  "message": "Publikuj kod"
+ },
+ "p_keep_one": {
+  "message": "Zostaw w menu co najmniej jedną pozycję"
+ },
+ "p_filename": {
+  "message": "Nazwa pliku"
+ },
+ "p_filename_hint": {
+  "message": "Użyj {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Motyw stron"
+ },
+ "p_light": {
+  "message": "Jasny"
+ },
+ "p_dark": {
+  "message": "Ciemny"
+ },
+ "p_auto": {
+  "message": "Jak w systemie"
+ },
+ "p_author": {
+  "message": "Twoje imię na stronach"
+ },
+ "p_optional": {
+  "message": "opcjonalnie"
+ },
+ "p_privacy": {
+  "message": "Wszystko powstaje w Twojej przeglądarce. Nic nie jest wysyłane, chyba że opublikujesz."
+ },
+ "pr_nothing": {
+  "message": "Nie ma nic do wydrukowania. Wróć do czatu i spróbuj ponownie."
+ },
+ "g_title": {
+  "message": "Witaj w ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Zainstalowane i gotowe"
+ },
+ "g_h1": {
+  "message": "Dziękujemy za zainstalowanie ChatSave"
+ },
+ "g_lead": {
+  "message": "Zapisz dowolny czat AI jako PDF, Word, Markdown i nie tylko, jednym kliknięciem. Wszystko dzieje się w Twojej przeglądarce."
+ },
+ "g_open": {
+  "message": "Otwórz $1"
+ },
+ "g_pin_h": {
+  "message": "Najpierw przypnij go do paska narzędzi"
+ },
+ "g_pin_p": {
+  "message": "Kliknij ikonę puzzla w prawym górnym rogu Chrome, a potem pinezkę obok ChatSave."
+ },
+ "g_how": {
+  "message": "Jak zapisać czat"
+ },
+ "g_s1_h": {
+  "message": "Otwórz czat"
+ },
+ "g_s1_p": {
+  "message": "W ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot i innych."
+ },
+ "g_s2_h": {
+  "message": "Cały czat: ikona na pasku"
+ },
+ "g_s2_p": {
+  "message": "Kliknij ChatSave na pasku narzędzi. Na karcie Eksport wybierz PDF, Word, Markdown, Strona, Tekst lub JSON."
+ },
+ "g_s3_h": {
+  "message": "Jedna odpowiedź: ikona eksportu"
+ },
+ "g_s3_p": {
+  "message": "Pod każdą odpowiedzią AI, obok Kopiuj, ikona eksportu zapisuje tę odpowiedź, kopiuje ją lub wysyła do Notion."
+ },
+ "g_tip": {
+  "message": "Aby uzyskać PDF, wybierz „Zapisz jako PDF” w oknie drukowania."
+ },
+ "g_more": {
+  "message": "Co jeszcze możesz zrobić"
+ },
+ "g_pub_h": {
+  "message": "Publikuj w sieci"
+ },
+ "g_pub_p": {
+  "message": "Kod HTML w odpowiedzi dostaje przycisk Opublikuj. Połącz Fylo.Host na karcie Połączenia, by umieścić czat lub kod w sieci. Ponowna publikacja z tego samego czatu aktualizuje ten sam link."
+ },
+ "g_notion_h": {
+  "message": "Synchronizuj z Notion"
+ },
+ "g_notion_p": {
+  "message": "Na karcie Połączenia wklej token integracji Notion i wybierz stronę, w której mają być zapisywane czaty."
+ },
+ "g_set_h": {
+  "message": "Dopasuj do siebie"
+ },
+ "g_set_p": {
+  "message": "Na karcie Ustawienia wybierz, co pokazuje menu eksportu, nazwę pliku, motyw stron i swoje imię na stronach."
+ },
+ "g_private": {
+  "message": "Prywatność od podstaw: nic nie jest wysyłane, chyba że wybierzesz Opublikuj lub Notion."
+ },
+ "g_help": {
+  "message": "Potrzebujesz pomocy?"
+ },
+ "g_privacy": {
+  "message": "Prywatność"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

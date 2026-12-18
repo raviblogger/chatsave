@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: AIチャットをエクスポート – ChatGPT・Claude・GeminiをPDFやMDで保存"
+ },
+ "extDesc": {
+  "message": "ChatGPT、Claude、Gemini、Grok、DeepSeekなどをPDF、Word、Markdown、Notionに書き出し。無料、アカウント不要、すべてブラウザ内で完結。"
+ },
+ "m_head_chat": {
+  "message": "チャット全体をエクスポート"
+ },
+ "m_head_reply": {
+  "message": "この回答をエクスポート"
+ },
+ "m_md": {
+  "message": "Markdownで保存"
+ },
+ "m_copy": {
+  "message": "Markdownでコピー"
+ },
+ "m_docx": {
+  "message": "Wordで保存（.docx）"
+ },
+ "m_pdf": {
+  "message": "PDFで保存"
+ },
+ "m_html": {
+  "message": "ウェブページで保存（HTML）"
+ },
+ "m_txt": {
+  "message": "テキストで保存"
+ },
+ "m_json": {
+  "message": "JSONで保存"
+ },
+ "m_notion": {
+  "message": "Notionに同期"
+ },
+ "m_pubpage": {
+  "message": "ウェブページとして公開"
+ },
+ "m_pubcode": {
+  "message": "コードをライブサイトとして公開"
+ },
+ "m_updpage": {
+  "message": "ウェブページを更新"
+ },
+ "m_updcode": {
+  "message": "ライブサイトを更新"
+ },
+ "m_prompts": {
+  "message": "自分の質問も含める"
+ },
+ "m_asnew": {
+  "message": "新しいサイトとして公開"
+ },
+ "b_publish": {
+  "message": "公開"
+ },
+ "b_publishing": {
+  "message": "公開中…"
+ },
+ "b_pub_title": {
+  "message": "このコードをFylo.Hostでライブサイトとして公開"
+ },
+ "t_notpage": {
+  "message": "このコードはHTMLのウェブページではないため、公開できるものがありません。"
+ },
+ "t_pubfail": {
+  "message": "公開できませんでした"
+ },
+ "t_empty": {
+  "message": "まだエクスポートするものがありません。チャットが空のようです。"
+ },
+ "t_saved_md": {
+  "message": "Markdownで保存しました"
+ },
+ "t_copied_md": {
+  "message": "Markdownをコピーしました"
+ },
+ "t_saved_txt": {
+  "message": "テキストで保存しました"
+ },
+ "t_saved_json": {
+  "message": "JSONで保存しました"
+ },
+ "t_saved_docx": {
+  "message": "Wordで保存しました"
+ },
+ "t_saved_html": {
+  "message": "ウェブページで保存しました"
+ },
+ "t_notion_sending": {
+  "message": "Notionに送信中…"
+ },
+ "t_notion_fail": {
+  "message": "Notionへの同期に失敗しました"
+ },
+ "t_notion_saved": {
+  "message": "Notionに保存しました（$1 ブロック）"
+ },
+ "t_print_fail": {
+  "message": "印刷プレビューを開けませんでした"
+ },
+ "t_pdf_hint": {
+  "message": "印刷画面で「PDFに保存」を選んでください"
+ },
+ "t_export_fail": {
+  "message": "エクスポートに失敗しました"
+ },
+ "t_connect_first": {
+  "message": "まずFylo.Hostアカウントを接続してください（ChatSaveアイコン → 接続）。"
+ },
+ "t_connected_as": {
+  "message": "$1 として接続済み"
+ },
+ "t_publishing_site": {
+  "message": "サイトを公開中…"
+ },
+ "t_publishing_page": {
+  "message": "ページを公開中…"
+ },
+ "t_pending": {
+  "message": "承認待ち · AI Safe Modeがオンのため、この変更はまだ公開されていません。Fyloのダッシュボードで承認すると、このURLで公開されます。"
+ },
+ "t_open_preview": {
+  "message": "プレビューを開く"
+ },
+ "t_approve": {
+  "message": "Fyloで承認"
+ },
+ "t_updated": {
+  "message": "サイトを更新しました · 同じURL、新しいバージョン · リンクをコピーしました"
+ },
+ "t_published": {
+  "message": "公開しました · リンクをコピーしました"
+ },
+ "t_open": {
+  "message": "開く"
+ },
+ "t_plans": {
+  "message": "プランを見る"
+ },
+ "t_loading": {
+  "message": "チャット全体を読み込み中… $1 件のメッセージ"
+ },
+ "e_not_connected": {
+  "message": "Fylo.Hostに接続されていません"
+ },
+ "e_plan": {
+  "message": "Fyloプランの上限に達しました。"
+ },
+ "e_rate": {
+  "message": "リクエストが多すぎます。1分後にもう一度お試しください。"
+ },
+ "e_signin": {
+  "message": "ログインが中断されました。もう一度お試しください。"
+ },
+ "e_notion_nc": {
+  "message": "Notionに接続されていません"
+ },
+ "e_notion_token": {
+  "message": "まずChatSaveのポップアップでNotionトークンを追加してください。"
+ },
+ "e_notion_parent": {
+  "message": "ChatSaveのポップアップでNotionの保存先ページを選んでください。"
+ },
+ "p_tab_export": {
+  "message": "エクスポート"
+ },
+ "p_tab_connect": {
+  "message": "接続"
+ },
+ "p_tab_settings": {
+  "message": "設定"
+ },
+ "p_save_chat": {
+  "message": "チャット全体を保存"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "ウェブページ"
+ },
+ "p_text": {
+  "message": "テキスト"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "対応サービス"
+ },
+ "p_diag": {
+  "message": "ページ診断をコピー"
+ },
+ "p_diag_done": {
+  "message": "診断をコピーしました"
+ },
+ "p_open_chat": {
+  "message": "AIチャットを開いてください"
+ },
+ "p_reload": {
+  "message": "チャットのタブを再読み込みしてください"
+ },
+ "p_no_msgs": {
+  "message": "まだメッセージがありません"
+ },
+ "p_msgs": {
+  "message": "$1 件のメッセージ"
+ },
+ "p_fylo_desc": {
+  "message": "チャットをウェブページとして、回答のコードをライブサイトとして公開できます。"
+ },
+ "p_connect": {
+  "message": "接続"
+ },
+ "p_disconnect": {
+  "message": "接続解除"
+ },
+ "p_connected": {
+  "message": "接続済み"
+ },
+ "p_not_connected": {
+  "message": "未接続"
+ },
+ "p_notion_desc": {
+  "message": "notion.so/my-integrations で内部インテグレーションを作成し、ページを共有してから、そのトークンを貼り付けてください。"
+ },
+ "p_save_under": {
+  "message": "保存先"
+ },
+ "p_choose_page": {
+  "message": "ページを選択…"
+ },
+ "p_loading_pages": {
+  "message": "ページを読み込み中…"
+ },
+ "p_no_pages": {
+  "message": "インテグレーションと共有されたページがありません"
+ },
+ "p_paste_token": {
+  "message": "Notionインテグレーションのトークンを貼り付けてください"
+ },
+ "p_token_rejected": {
+  "message": "Notionがトークンを拒否しました"
+ },
+ "p_no_pages_yet": {
+  "message": "接続しましたが、インテグレーションと共有されたページがまだありません"
+ },
+ "p_wrong": {
+  "message": "問題が発生しました"
+ },
+ "p_show_menu": {
+  "message": "エクスポートメニューに表示"
+ },
+ "p_pub_web": {
+  "message": "ウェブページを公開"
+ },
+ "p_pub_code": {
+  "message": "コードを公開"
+ },
+ "p_keep_one": {
+  "message": "メニューには少なくとも1つ残してください"
+ },
+ "p_filename": {
+  "message": "ファイル名"
+ },
+ "p_filename_hint": {
+  "message": "{title} {date} {time} {source} が使えます"
+ },
+ "p_theme": {
+  "message": "ページのテーマ"
+ },
+ "p_light": {
+  "message": "ライト"
+ },
+ "p_dark": {
+  "message": "ダーク"
+ },
+ "p_auto": {
+  "message": "システムに合わせる"
+ },
+ "p_author": {
+  "message": "ページに表示する名前"
+ },
+ "p_optional": {
+  "message": "任意"
+ },
+ "p_privacy": {
+  "message": "すべてブラウザ内で作成されます。公開しない限り、何もアップロードされません。"
+ },
+ "pr_nothing": {
+  "message": "印刷するものがありません。チャットに戻ってもう一度お試しください。"
+ },
+ "g_title": {
+  "message": "ChatSaveへようこそ"
+ },
+ "g_eyebrow": {
+  "message": "インストール完了"
+ },
+ "g_h1": {
+  "message": "ChatSaveをインストールしていただきありがとうございます"
+ },
+ "g_lead": {
+  "message": "どんなAIチャットも、ワンクリックでPDF、Word、Markdownなどに保存できます。すべてブラウザ内で行われます。"
+ },
+ "g_open": {
+  "message": "$1 を開く"
+ },
+ "g_pin_h": {
+  "message": "まずツールバーに固定しましょう"
+ },
+ "g_pin_p": {
+  "message": "Chromeの右上にあるパズルのアイコンをクリックし、ChatSaveの横にあるピンをクリックします。"
+ },
+ "g_how": {
+  "message": "チャットの保存方法"
+ },
+ "g_s1_h": {
+  "message": "チャットを開く"
+ },
+ "g_s1_p": {
+  "message": "ChatGPT、Claude、Gemini、Grok、DeepSeek、Perplexity、Copilotなどに対応。"
+ },
+ "g_s2_h": {
+  "message": "チャット全体：ツールバーのアイコン"
+ },
+ "g_s2_p": {
+  "message": "ツールバーのChatSaveをクリックし、「エクスポート」タブでPDF、Word、Markdown、ウェブページ、テキスト、JSONから選びます。"
+ },
+ "g_s3_h": {
+  "message": "1つの回答：エクスポートアイコン"
+ },
+ "g_s3_p": {
+  "message": "各AI回答の下、「コピー」の横にあるエクスポートアイコンで、その回答を保存、コピー、またはNotionに送信できます。"
+ },
+ "g_tip": {
+  "message": "PDFにするには、印刷画面で「PDFに保存」を選びます。"
+ },
+ "g_more": {
+  "message": "ほかにできること"
+ },
+ "g_pub_h": {
+  "message": "ウェブに公開"
+ },
+ "g_pub_p": {
+  "message": "回答内のHTMLコードには「公開」ボタンが付きます。「接続」タブでFylo.Hostを接続すると、チャットやコードをオンラインに公開できます。同じチャットから再度公開すると、同じリンクが更新されます。"
+ },
+ "g_notion_h": {
+  "message": "Notionに同期"
+ },
+ "g_notion_p": {
+  "message": "「接続」タブでNotionインテグレーションのトークンを貼り付け、チャットの保存先ページを選びます。"
+ },
+ "g_set_h": {
+  "message": "自分好みに"
+ },
+ "g_set_p": {
+  "message": "「設定」タブで、エクスポートメニューに表示する項目、ファイル名、ページのテーマ、ページに表示する名前を選べます。"
+ },
+ "g_private": {
+  "message": "プライバシー重視：「公開」かNotionを選ばない限り、何もアップロードされません。"
+ },
+ "g_help": {
+  "message": "お困りですか？"
+ },
+ "g_privacy": {
+  "message": "プライバシー"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

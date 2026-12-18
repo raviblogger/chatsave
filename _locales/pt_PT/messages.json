@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: exportador de chats de IA – ChatGPT, Claude, Gemini em PDF"
+ },
+ "extDesc": {
+  "message": "Exporte ChatGPT, Claude, Gemini, Grok, DeepSeek e mais para PDF, Word, Markdown, Notion. Grátis, sem conta, nada sai do navegador."
+ },
+ "m_head_chat": {
+  "message": "Exportar o chat inteiro"
+ },
+ "m_head_reply": {
+  "message": "Exportar esta resposta"
+ },
+ "m_md": {
+  "message": "Guardar como Markdown"
+ },
+ "m_copy": {
+  "message": "Copiar como Markdown"
+ },
+ "m_docx": {
+  "message": "Guardar como Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Guardar como PDF"
+ },
+ "m_html": {
+  "message": "Guardar como página web (HTML)"
+ },
+ "m_txt": {
+  "message": "Guardar como texto"
+ },
+ "m_json": {
+  "message": "Guardar como JSON"
+ },
+ "m_notion": {
+  "message": "Sincronizar com o Notion"
+ },
+ "m_pubpage": {
+  "message": "Publicar como página web"
+ },
+ "m_pubcode": {
+  "message": "Publicar código como site online"
+ },
+ "m_updpage": {
+  "message": "Atualizar página web"
+ },
+ "m_updcode": {
+  "message": "Atualizar site online"
+ },
+ "m_prompts": {
+  "message": "Incluir os meus prompts"
+ },
+ "m_asnew": {
+  "message": "Publicar como novo site"
+ },
+ "b_publish": {
+  "message": "Publicar"
+ },
+ "b_publishing": {
+  "message": "A publicar…"
+ },
+ "b_pub_title": {
+  "message": "Publicar este código como site online no Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Este código não é uma página web HTML, então não há nada para publicar."
+ },
+ "t_pubfail": {
+  "message": "Falha ao publicar"
+ },
+ "t_empty": {
+  "message": "Nada para exportar ainda. O chat parece vazio."
+ },
+ "t_saved_md": {
+  "message": "Guardado como Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown copiado"
+ },
+ "t_saved_txt": {
+  "message": "Guardado como texto"
+ },
+ "t_saved_json": {
+  "message": "Guardado como JSON"
+ },
+ "t_saved_docx": {
+  "message": "Guardado como Word"
+ },
+ "t_saved_html": {
+  "message": "Guardado como página web"
+ },
+ "t_notion_sending": {
+  "message": "A enviar para o Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Falha na sincronização com o Notion"
+ },
+ "t_notion_saved": {
+  "message": "Guardado no Notion ($1 blocos)"
+ },
+ "t_print_fail": {
+  "message": "Não foi possível abrir a visualização de impressão"
+ },
+ "t_pdf_hint": {
+  "message": "Escolha \"Guardar como PDF\" na janela de impressão"
+ },
+ "t_export_fail": {
+  "message": "Falha ao exportar"
+ },
+ "t_connect_first": {
+  "message": "Primeiro ligue a sua conta Fylo.Host (ícone do ChatSave → Ligar)."
+ },
+ "t_connected_as": {
+  "message": "Ligado como $1"
+ },
+ "t_publishing_site": {
+  "message": "A publicar site…"
+ },
+ "t_publishing_page": {
+  "message": "A publicar página…"
+ },
+ "t_pending": {
+  "message": "Aguardando a sua aprovação · O AI Safe Mode está ativado, então esta alteração ainda não está online. Aprove no painel do Fylo e ela entra online neste URL."
+ },
+ "t_open_preview": {
+  "message": "Abrir pré-visualização"
+ },
+ "t_approve": {
+  "message": "Aprovar no Fylo"
+ },
+ "t_updated": {
+  "message": "O seu site foi atualizado · Mesmo URL, nova versão · link copiado"
+ },
+ "t_published": {
+  "message": "Publicado · link copiado"
+ },
+ "t_open": {
+  "message": "Abrir"
+ },
+ "t_plans": {
+  "message": "Ver planos"
+ },
+ "t_loading": {
+  "message": "A carregar o chat inteiro… $1 mensagens"
+ },
+ "e_not_connected": {
+  "message": "Não ligado ao Fylo.Host"
+ },
+ "e_plan": {
+  "message": "O limite do o seu plano Fylo foi atingido."
+ },
+ "e_rate": {
+  "message": "Muitas solicitações. Tente novamente em um minuto."
+ },
+ "e_signin": {
+  "message": "O início de sessão foi interrompido. Tente novamente."
+ },
+ "e_notion_nc": {
+  "message": "Não ligado ao Notion"
+ },
+ "e_notion_token": {
+  "message": "Primeiro adicione o seu token do Notion no popup do ChatSave."
+ },
+ "e_notion_parent": {
+  "message": "Escolha uma página para as exportações do Notion no popup do ChatSave."
+ },
+ "p_tab_export": {
+  "message": "Exportar"
+ },
+ "p_tab_connect": {
+  "message": "Ligar"
+ },
+ "p_tab_settings": {
+  "message": "Definições"
+ },
+ "p_save_chat": {
+  "message": "Guardar o chat inteiro"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Página web"
+ },
+ "p_text": {
+  "message": "Texto"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Funciona em"
+ },
+ "p_diag": {
+  "message": "Copiar diagnóstico da página"
+ },
+ "p_diag_done": {
+  "message": "Diagnóstico copiado"
+ },
+ "p_open_chat": {
+  "message": "Abra um chat de IA"
+ },
+ "p_reload": {
+  "message": "Atualize o separador do chat"
+ },
+ "p_no_msgs": {
+  "message": "Nenhuma mensagem ainda"
+ },
+ "p_msgs": {
+  "message": "$1 mensagens"
+ },
+ "p_fylo_desc": {
+  "message": "Publique um chat como página web, ou o código de uma resposta como site online."
+ },
+ "p_connect": {
+  "message": "Ligar"
+ },
+ "p_disconnect": {
+  "message": "Desligar"
+ },
+ "p_connected": {
+  "message": "Ligado"
+ },
+ "p_not_connected": {
+  "message": "Não ligado"
+ },
+ "p_notion_desc": {
+  "message": "Crie uma integração interna em notion.so/my-integrations, partilhe uma página com ela e cole o token."
+ },
+ "p_save_under": {
+  "message": "Guardar em"
+ },
+ "p_choose_page": {
+  "message": "Escolha uma página…"
+ },
+ "p_loading_pages": {
+  "message": "A carregar páginas…"
+ },
+ "p_no_pages": {
+  "message": "Nenhuma página partilhada com a integração"
+ },
+ "p_paste_token": {
+  "message": "Cole o seu token de integração do Notion"
+ },
+ "p_token_rejected": {
+  "message": "O Notion recusou o token"
+ },
+ "p_no_pages_yet": {
+  "message": "Ligado, mas nenhuma página foi partilhada com a integração ainda"
+ },
+ "p_wrong": {
+  "message": "Algo deu errado"
+ },
+ "p_show_menu": {
+  "message": "Mostrar no menu Exportar"
+ },
+ "p_pub_web": {
+  "message": "Publicar página web"
+ },
+ "p_pub_code": {
+  "message": "Publicar código"
+ },
+ "p_keep_one": {
+  "message": "Mantenha pelo menos um item no menu"
+ },
+ "p_filename": {
+  "message": "Nome do ficheiro"
+ },
+ "p_filename_hint": {
+  "message": "Use {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Tema das páginas"
+ },
+ "p_light": {
+  "message": "Claro"
+ },
+ "p_dark": {
+  "message": "Escuro"
+ },
+ "p_auto": {
+  "message": "Igual ao sistema"
+ },
+ "p_author": {
+  "message": "O o seu nome nas páginas"
+ },
+ "p_optional": {
+  "message": "opcional"
+ },
+ "p_privacy": {
+  "message": "Tudo é feito no o seu navegador. Nada é enviado, a menos que você publique."
+ },
+ "pr_nothing": {
+  "message": "Nada para imprimir. Volte ao chat e tente novamente."
+ },
+ "g_title": {
+  "message": "Bem-vindo ao ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Instalado e pronto"
+ },
+ "g_h1": {
+  "message": "Obrigado por instalar o ChatSave"
+ },
+ "g_lead": {
+  "message": "Salve qualquer chat de IA como PDF, Word, Markdown e mais, com um clique. Tudo acontece no o seu navegador."
+ },
+ "g_open": {
+  "message": "Abrir $1"
+ },
+ "g_pin_h": {
+  "message": "Primeiro, fixe na barra de ferramentas"
+ },
+ "g_pin_p": {
+  "message": "Clique no ícone de quebra-cabeça no canto superior direito do Chrome e depois no alfinete ao lado de ChatSave."
+ },
+ "g_how": {
+  "message": "Como guardar um chat"
+ },
+ "g_s1_h": {
+  "message": "Abra um chat"
+ },
+ "g_s1_p": {
+  "message": "No ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot e mais."
+ },
+ "g_s2_h": {
+  "message": "Chat inteiro: o ícone da barra"
+ },
+ "g_s2_p": {
+  "message": "Clique em ChatSave na barra de ferramentas. No separador Exportar, escolha PDF, Word, Markdown, Página web, Texto ou JSON."
+ },
+ "g_s3_h": {
+  "message": "Uma resposta: o ícone Exportar"
+ },
+ "g_s3_p": {
+  "message": "Separadorixo de cada resposta da IA, ao lado de Copiar, o ícone Exportar guarda a resposta, copia ou envia para o Notion."
+ },
+ "g_tip": {
+  "message": "Para PDF, escolha \"Guardar como PDF\" na janela de impressão."
+ },
+ "g_more": {
+  "message": "Mais coisas que você pode fazer"
+ },
+ "g_pub_h": {
+  "message": "Publicar na web"
+ },
+ "g_pub_p": {
+  "message": "Código HTML numa resposta ganha um botão Publicar. Ligue o Fylo.Host no separador Ligar para colocar um chat ou código online. Publicar de novo a partir do mesmo chat atualiza o mesmo link."
+ },
+ "g_notion_h": {
+  "message": "Sincronizar com o Notion"
+ },
+ "g_notion_p": {
+  "message": "No separador Ligar, cole um token de integração do Notion e escolha a página onde guardar os chats."
+ },
+ "g_set_h": {
+  "message": "Personalize"
+ },
+ "g_set_p": {
+  "message": "No separador Definições, escolha o que o menu Exportar mostra, o nome do ficheiro, o tema das páginas e o seu nome nas páginas."
+ },
+ "g_private": {
+  "message": "Privado por padrão: nada é enviado, a menos que você escolha Publicar ou Notion."
+ },
+ "g_help": {
+  "message": "Precisa de ajuda?"
+ },
+ "g_privacy": {
+  "message": "Privacidade"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

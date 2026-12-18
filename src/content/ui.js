@@ -1,6 +1,7 @@
 /* ChatSave — injected UI. */
 (function (g) {
   const CX = (g.CX = g.CX || {});
+  const t = CX.t;
 
   const ICON = {
     export: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
@@ -20,20 +21,20 @@
   const FYLO_MARK = '<svg width="18" height="18" viewBox="8 8 48 48" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="11" fill="#4F46E5"/><path transform="translate(19.1 42.95) scale(0.3)" d="M7.4 0.0V-73.0H26.0V0.0ZM24.0 -28.3V-43.5H51.1V-28.3ZM24.0 -57.8V-73.0H52.2V-57.8Z" fill="#FFFFFF" opacity="0.2"/><path transform="translate(23.6 42.95) scale(0.3)" d="M7.4 0.0V-73.0H26.0V0.0ZM24.0 -28.3V-43.5H51.1V-28.3ZM24.0 -57.8V-73.0H52.2V-57.8Z" fill="#FFFFFF" opacity="0.42"/><path transform="translate(28.1 42.95) scale(0.3)" d="M7.4 0.0V-73.0H26.0V0.0ZM24.0 -28.3V-43.5H51.1V-28.3ZM24.0 -57.8V-73.0H52.2V-57.8Z" fill="#FFFFFF"/></svg>';
 
   const ITEMS = [
-    { id: 'md', label: 'Save as Markdown', icon: ICON.md },
-    { id: 'copy-md', label: 'Copy as Markdown', icon: ICON.copy },
-    { id: 'docx', label: 'Save as Word (.docx)', icon: ICON.doc },
-    { id: 'pdf', label: 'Save as PDF', icon: ICON.pdf },
-    { id: 'html', label: 'Save as web page (HTML)', icon: ICON.html },
-    { id: 'txt', label: 'Save as text', icon: ICON.txt },
-    { id: 'json', label: 'Save as JSON', icon: ICON.json },
+    { id: 'md', label: t('m_md'), icon: ICON.md },
+    { id: 'copy-md', label: t('m_copy'), icon: ICON.copy },
+    { id: 'docx', label: t('m_docx'), icon: ICON.doc },
+    { id: 'pdf', label: t('m_pdf'), icon: ICON.pdf },
+    { id: 'html', label: t('m_html'), icon: ICON.html },
+    { id: 'txt', label: t('m_txt'), icon: ICON.txt },
+    { id: 'json', label: t('m_json'), icon: ICON.json },
     { sep: true },
-    { id: 'notion', label: 'Sync to Notion', icon: ICON.notion },
-    { id: 'publish-page', label: 'Publish as web page', icon: ICON.globe, fylo: true },
-    { id: 'publish-code', label: 'Publish code as a live site', icon: ICON.publish, fylo: true, when: 'hasCode' }
+    { id: 'notion', label: t('m_notion'), icon: ICON.notion },
+    { id: 'publish-page', label: t('m_pubpage'), icon: ICON.globe, fylo: true },
+    { id: 'publish-code', label: t('m_pubcode'), icon: ICON.publish, fylo: true, when: 'hasCode' }
   ];
 
-  const UPDATE_LABEL = { 'publish-page': 'Update web page', 'publish-code': 'Update live site' };
+  const UPDATE_LABEL = { 'publish-page': t('m_updpage'), 'publish-code': t('m_updcode') };
 
   let openMenu = null;
   function closeMenu() { if (openMenu) { openMenu.remove(); openMenu = null; } }
@@ -52,16 +53,16 @@
     menu(anchor, ctx, onPick) {
       closeMenu();
       const m = document.createElement('div');
-      m.className = 'cx-menu'; m.setAttribute('role', 'menu');
+      m.className = 'cx-menu'; m.setAttribute('role', 'menu'); m.dir = t('dir');
       /* Items the user chose in the popup (Show in the Export menu), minus a separator with nothing on one side. */
       const items = ITEMS.filter((it) => (!it.when || ctx[it.when]) && !(ctx.hidden || []).includes(it.id))
         .filter((it, i, a) => !it.sep || (i > 0 && i < a.length - 1));
-      m.innerHTML = `<div class="cx-menu-head">${ctx.scope === 'chat' ? 'Export whole chat' : 'Export this reply'}${ctx.site ? ` · ${ctx.site}` : ''}</div>` +
+      m.innerHTML = `<div class="cx-menu-head">${ctx.scope === 'chat' ? t('m_head_chat') : t('m_head_reply')}${ctx.site ? ` · ${ctx.site}` : ''}</div>` +
         items.map((it) => it.sep
           ? '<div class="cx-sep"></div>'
           : `<button type="button" role="menuitem" class="cx-item" data-id="${it.id}">${it.icon}${ctx.update?.[it.id] ? `<span data-pub="${it.label}">${UPDATE_LABEL[it.id]}</span>` : `<span>${it.label}</span>`}${it.fylo ? `<i class="cx-fylo" title="Fylo.Host">${FYLO_MARK}</i>` : ''}</button>`).join('') +
-        `<div class="cx-menu-foot"><label><input type="checkbox" data-opt="includePrompts" ${ctx.includePrompts ? 'checked' : ''}> Include my prompts</label>` +
-        (items.some((it) => ctx.update?.[it.id]) ? '<label><input type="checkbox" data-opt="asNew"> Publish as a new site</label>' : '') + '</div>';
+        `<div class="cx-menu-foot"><label><input type="checkbox" data-opt="includePrompts" ${ctx.includePrompts ? 'checked' : ''}> ${t('m_prompts')}</label>` +
+        (items.some((it) => ctx.update?.[it.id]) ? `<label><input type="checkbox" data-opt="asNew"> ${t('m_asnew')}</label>` : '') + '</div>';
       m.addEventListener('change', (e) => { // "Publish as a new site" turns the Update items back into Publish
         if (e.target.dataset.opt === 'asNew') for (const s of m.querySelectorAll('[data-pub]')) s.textContent = e.target.checked ? s.dataset.pub : UPDATE_LABEL[s.closest('.cx-item').dataset.id];
       });
@@ -85,14 +86,16 @@
       m.querySelector('.cx-item')?.focus();
     },
     toast(text, kind = 'info', action) {
-      if (typeof text !== 'string') text = (text && (text.message || text.error)) || 'Something went wrong';
+      if (typeof text !== 'string') text = (text && (text.message || text.error)) || t('p_wrong');
       let host = document.querySelector('.cx-toasts');
-      if (!host) { host = document.createElement('div'); host.className = 'cx-toasts'; document.body.appendChild(host); }
-      const t = document.createElement('div');
-      t.className = `cx-toast cx-${kind}`;
-      t.innerHTML = `<span>${text}</span>${[].concat(action || []).map((a) => `<a href="${a.href}" target="_blank" rel="noopener">${a.label}</a>`).join('')}`;
-      host.appendChild(t);
-      setTimeout(() => { t.classList.add('cx-out'); setTimeout(() => t.remove(), 300); }, action ? 9000 : 3500);
+      if (!host) { host = document.createElement('div'); host.className = 'cx-toasts'; host.dir = t('dir'); document.body.appendChild(host); }
+      const el = document.createElement('div');
+      el.className = `cx-toast cx-${kind}`;
+      el.innerHTML = `<span></span>${[].concat(action || []).map((a) => `<a href="${a.href}" target="_blank" rel="noopener"></a>`).join('')}`;
+      el.firstChild.textContent = text; // server and translated text: never parsed as HTML
+      [].concat(action || []).forEach((a, i) => { el.querySelectorAll('a')[i].textContent = a.label; });
+      host.appendChild(el);
+      setTimeout(() => { el.classList.add('cx-out'); setTimeout(() => el.remove(), 300); }, action ? 9000 : 3500);
     }
   };
 })(globalThis);

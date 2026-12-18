@@ -34,11 +34,17 @@ src/bg/service-worker.js    Fylo OAuth 2.1 (PKCE + dynamic registration), publis
 src/print/print.{html,js}   Renders the HTML export and opens Print → Save as PDF
 src/popup/popup.{html,css,js}
 src/welcome/welcome.{html,css}  Guide page, opened once on install
+src/shared/i18n.js          Fills extension pages from _locales
+_locales/<code>/messages.json  UI text, 52 languages
 tests/e2e.js, tests/mock-fylo.js   End-to-end test: real Chrome + the extension against a mock Fylo
 icons/
 ```
 
 Exporters consume the model, never the DOM, so adding ChatGPT or Gemini later means one new `parser-<platform>.js` plus a `selectors` entry and a `content_scripts` match. Nothing else changes.
+
+## Languages
+
+All text the extension shows (menu, messages, popup, guide page, store name and description) comes from `_locales/<code>/messages.json`, in the 52 languages the Chrome Web Store supports. Chrome picks the one matching the browser's language; Arabic, Hebrew and Persian lay out right to left. Exported files (Markdown, Word, HTML, PDF) keep their labels in English.
 
 ## Tests
 

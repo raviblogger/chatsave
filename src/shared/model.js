@@ -27,6 +27,9 @@
 (function (g) {
   const CX = (g.CX = g.CX || {});
 
+  /* UI text in the browser's language (_locales); falls back to the key so a gap is visible, not blank. */
+  CX.t = (k, subs) => chrome.i18n.getMessage(k, subs) || k;
+
   CX.model = {
     create(source, sourceName, title, url) {
       return { source, sourceName, title: title || 'Untitled chat', url, exportedAt: new Date().toISOString(), messages: [] };

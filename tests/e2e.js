@@ -39,7 +39,7 @@ document.querySelector('[aria-label="Preview"]').onclick = () => { body.innerHTM
 
 function buildTestCopy(base) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cs-ext-'));
-  for (const f of ['manifest.json', 'icons', 'src']) fs.cpSync(path.join(SRC, f), path.join(dir, f), { recursive: true });
+  for (const f of ['manifest.json', '_locales', 'icons', 'src']) fs.cpSync(path.join(SRC, f), path.join(dir, f), { recursive: true });
   const sw = path.join(dir, 'src/bg/service-worker.js');
   const code = fs.readFileSync(sw, 'utf8');
   assert(code.includes("const FYLO = 'https://fylo.host';"));
@@ -62,7 +62,8 @@ async function openMenu(page) {
 }
 /* Wait for a toast containing `text`; returns its text and links. */
 async function toast(page, text) {
-  const h = await page.waitForFunction((t) => [...document.querySelectorAll('.cx-toast')].find((e) => e.textContent.includes(t)), text, { timeout: 15000 });
+  const h = await page.waitForFunction((t) => [...document.querySelectorAll('.cx-toast')].find((e) => e.textContent.includes(t)), text, { timeout: 15000 })
+    .catch(async (e) => { throw new Error(`no toast "${text}"; showing: ${JSON.stringify(await page.$$eval('.cx-toast', (x) => x.map((y) => y.textContent)))}`); });
   const r = await h.evaluate((e) => ({ text: e.querySelector('span').textContent, links: [...e.querySelectorAll('a')].map((a) => ({ label: a.textContent, href: a.getAttribute('href') })) }));
   await page.evaluate(() => document.querySelectorAll('.cx-toast').forEach((e) => e.remove()));
   return r;
@@ -99,7 +100,7 @@ async function toast(page, text) {
     await sw.evaluate(() => chrome.storage.local.set({ 'fylo.sites': { 'https://claude.ai/chat/abc?model=x#page': { id: 'site0', url: 'https://old-chat.fylo.dev', title: 'Coffee page', at: 1 } } }));
 
     const page = await ctx.newPage();
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push('console: ' + m.text()));
     await page.goto('https://claude.ai/chat/abc');
     await page.waitForSelector('.cx-btn[data-cx-scope="message"]', { timeout: 10000 });
 
@@ -121,6 +122,9 @@ async function toast(page, text) {
     const extId = new URL(sw.url()).host;
     const pop = await ctx.newPage();
     await pop.goto(`chrome-extension://${extId}/src/popup/popup.html`);
+    await pop.waitForSelector('.tabs button[aria-selected="true"][data-tab="export"]');
+    assert.equal(await pop.textContent('#state'), 'Open an AI chat');
+    await pop.click('.tabs [data-tab="settings"]');
     await pop.waitForSelector('#menuItems input');
     assert.equal(await pop.$$eval('#menuItems input:checked', (x) => x.length), 10);
     for (const id of ['md', 'copy-md', 'docx', 'pdf', 'html', 'txt', 'json']) await pop.uncheck(`#menuItems input[value="${id}"]`);
@@ -230,9 +234,31 @@ async function toast(page, text) {
 
     assert.deepEqual(errors, []);
     ok('no page errors');
+
+    /* ---------- other languages: Chrome picks _locales/<lang> from the browser language ---------- */
+    for (const [lang, tab, h1, dir] of [['ja', 'エクスポート', 'ChatSaveをインストールしていただきありがとうございます', 'ltr'], ['ar', 'تصدير', 'شكرًا لتثبيت ChatSave', 'rtl'], ['de', 'Exportieren', 'Danke, dass du ChatSave installiert hast', 'ltr']]) {
+      const lctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), 'cs-lang-')), {
+        executablePath: process.env.CHROME_PATH, headless: true, locale: lang,
+        args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`, '--no-sandbox', `--lang=${lang}`]
+      });
+      try {
+      let [lsw] = lctx.serviceWorkers(); if (!lsw) lsw = await lctx.waitForEvent('serviceworker', { timeout: 15000 });
+      const id = new URL(lsw.url()).host;
+      const lp = await lctx.newPage();
+      await lp.goto(`chrome-extension://${id}/src/popup/popup.html`);
+      await lp.waitForSelector('.tabs button');
+      assert.equal(await lp.textContent('.tabs [data-tab="export"]'), tab, lang);
+      assert.equal(await lp.evaluate(() => document.documentElement.dir), dir);
+      if (lang === 'ar') await lp.screenshot({ path: `${SHOTS}/4-popup-ar.png` });
+      await lp.goto(`chrome-extension://${id}/src/welcome/welcome.html`);
+      assert.equal(await lp.textContent('h1'), h1, lang);
+      assert(!(await lp.content()).includes('>g_'), 'no untranslated keys');
+      } finally { await lctx.close(); }
+    }
+    ok('Popup and guide page come up in Japanese, Arabic (right-to-left) and German');
     console.log('\nAll passed.');
   } catch (e) {
-    console.error(e); process.exitCode = 1;
+    console.error(e, errors); process.exitCode = 1;
   } finally {
     await ctx.close(); mock.stop();
   }

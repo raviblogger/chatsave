@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: YZ sohbet dışa aktarıcı – ChatGPT, Claude, Gemini PDF, MD"
+ },
+ "extDesc": {
+  "message": "ChatGPT, Claude, Gemini, Grok, DeepSeek ve diğerlerini PDF, Word, Markdown, Notion'a aktarın. Ücretsiz, hesapsız, tarayıcıda."
+ },
+ "m_head_chat": {
+  "message": "Tüm sohbeti dışa aktar"
+ },
+ "m_head_reply": {
+  "message": "Bu yanıtı dışa aktar"
+ },
+ "m_md": {
+  "message": "Markdown olarak kaydet"
+ },
+ "m_copy": {
+  "message": "Markdown olarak kopyala"
+ },
+ "m_docx": {
+  "message": "Word olarak kaydet (.docx)"
+ },
+ "m_pdf": {
+  "message": "PDF olarak kaydet"
+ },
+ "m_html": {
+  "message": "Web sayfası olarak kaydet (HTML)"
+ },
+ "m_txt": {
+  "message": "Metin olarak kaydet"
+ },
+ "m_json": {
+  "message": "JSON olarak kaydet"
+ },
+ "m_notion": {
+  "message": "Notion ile eşitle"
+ },
+ "m_pubpage": {
+  "message": "Web sayfası olarak yayınla"
+ },
+ "m_pubcode": {
+  "message": "Kodu canlı site olarak yayınla"
+ },
+ "m_updpage": {
+  "message": "Web sayfasını güncelle"
+ },
+ "m_updcode": {
+  "message": "Canlı siteyi güncelle"
+ },
+ "m_prompts": {
+  "message": "İsteklerimi dahil et"
+ },
+ "m_asnew": {
+  "message": "Yeni site olarak yayınla"
+ },
+ "b_publish": {
+  "message": "Yayınla"
+ },
+ "b_publishing": {
+  "message": "Yayınlanıyor…"
+ },
+ "b_pub_title": {
+  "message": "Bu kodu Fylo.Host'ta canlı site olarak yayınla"
+ },
+ "t_notpage": {
+  "message": "Bu kod bir HTML web sayfası değil, bu yüzden yayınlanacak bir şey yok."
+ },
+ "t_pubfail": {
+  "message": "Yayınlanamadı"
+ },
+ "t_empty": {
+  "message": "Henüz dışa aktarılacak bir şey yok. Sohbet boş görünüyor."
+ },
+ "t_saved_md": {
+  "message": "Markdown olarak kaydedildi"
+ },
+ "t_copied_md": {
+  "message": "Markdown kopyalandı"
+ },
+ "t_saved_txt": {
+  "message": "Metin olarak kaydedildi"
+ },
+ "t_saved_json": {
+  "message": "JSON olarak kaydedildi"
+ },
+ "t_saved_docx": {
+  "message": "Word olarak kaydedildi"
+ },
+ "t_saved_html": {
+  "message": "Web sayfası olarak kaydedildi"
+ },
+ "t_notion_sending": {
+  "message": "Notion'a gönderiliyor…"
+ },
+ "t_notion_fail": {
+  "message": "Notion eşitlemesi başarısız oldu"
+ },
+ "t_notion_saved": {
+  "message": "Notion'a kaydedildi ($1 blok)"
+ },
+ "t_print_fail": {
+  "message": "Yazdırma görünümü açılamadı"
+ },
+ "t_pdf_hint": {
+  "message": "Yazdırma penceresinde \"PDF olarak kaydet\"i seçin"
+ },
+ "t_export_fail": {
+  "message": "Dışa aktarma başarısız oldu"
+ },
+ "t_connect_first": {
+  "message": "Önce Fylo.Host hesabınızı bağlayın (ChatSave simgesi → Bağla)."
+ },
+ "t_connected_as": {
+  "message": "$1 olarak bağlandı"
+ },
+ "t_publishing_site": {
+  "message": "Site yayınlanıyor…"
+ },
+ "t_publishing_page": {
+  "message": "Sayfa yayınlanıyor…"
+ },
+ "t_pending": {
+  "message": "Onayınız bekleniyor · AI Safe Mode açık, bu yüzden bu değişiklik henüz yayında değil. Fylo panelinizde onaylayın, bu adreste yayına girsin."
+ },
+ "t_open_preview": {
+  "message": "Önizlemeyi aç"
+ },
+ "t_approve": {
+  "message": "Fylo'da onayla"
+ },
+ "t_updated": {
+  "message": "Siteniz güncellendi · Aynı adres, yeni sürüm · bağlantı kopyalandı"
+ },
+ "t_published": {
+  "message": "Yayınlandı · bağlantı kopyalandı"
+ },
+ "t_open": {
+  "message": "Aç"
+ },
+ "t_plans": {
+  "message": "Planları gör"
+ },
+ "t_loading": {
+  "message": "Tüm sohbet yükleniyor… $1 mesaj"
+ },
+ "e_not_connected": {
+  "message": "Fylo.Host'a bağlı değil"
+ },
+ "e_plan": {
+  "message": "Fylo planınızın sınırına ulaşıldı."
+ },
+ "e_rate": {
+  "message": "Çok fazla istek. Bir dakika sonra tekrar deneyin."
+ },
+ "e_signin": {
+  "message": "Oturum açma yarıda kaldı. Tekrar deneyin."
+ },
+ "e_notion_nc": {
+  "message": "Notion'a bağlı değil"
+ },
+ "e_notion_token": {
+  "message": "Önce ChatSave penceresinde Notion token'ınızı ekleyin."
+ },
+ "e_notion_parent": {
+  "message": "ChatSave penceresinde Notion aktarımları için bir sayfa seçin."
+ },
+ "p_tab_export": {
+  "message": "Dışa aktar"
+ },
+ "p_tab_connect": {
+  "message": "Bağlantılar"
+ },
+ "p_tab_settings": {
+  "message": "Ayarlar"
+ },
+ "p_save_chat": {
+  "message": "Tüm sohbeti kaydet"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Web sayfası"
+ },
+ "p_text": {
+  "message": "Metin"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Şunlarda çalışır"
+ },
+ "p_diag": {
+  "message": "Sayfa tanılamasını kopyala"
+ },
+ "p_diag_done": {
+  "message": "Tanılama kopyalandı"
+ },
+ "p_open_chat": {
+  "message": "Bir YZ sohbeti açın"
+ },
+ "p_reload": {
+  "message": "Sohbet sekmesini yeniden yükleyin"
+ },
+ "p_no_msgs": {
+  "message": "Henüz mesaj yok"
+ },
+ "p_msgs": {
+  "message": "$1 mesaj"
+ },
+ "p_fylo_desc": {
+  "message": "Bir sohbeti web sayfası, bir yanıttaki kodu canlı site olarak yayınlayın."
+ },
+ "p_connect": {
+  "message": "Bağla"
+ },
+ "p_disconnect": {
+  "message": "Bağlantıyı kes"
+ },
+ "p_connected": {
+  "message": "Bağlı"
+ },
+ "p_not_connected": {
+  "message": "Bağlı değil"
+ },
+ "p_notion_desc": {
+  "message": "notion.so/my-integrations adresinde dahili bir entegrasyon oluşturun, bir sayfayı onunla paylaşın ve token'ını yapıştırın."
+ },
+ "p_save_under": {
+  "message": "Şuraya kaydet"
+ },
+ "p_choose_page": {
+  "message": "Bir sayfa seçin…"
+ },
+ "p_loading_pages": {
+  "message": "Sayfalar yükleniyor…"
+ },
+ "p_no_pages": {
+  "message": "Entegrasyonla paylaşılan sayfa yok"
+ },
+ "p_paste_token": {
+  "message": "Notion entegrasyon token'ınızı yapıştırın"
+ },
+ "p_token_rejected": {
+  "message": "Notion token'ı reddetti"
+ },
+ "p_no_pages_yet": {
+  "message": "Bağlandı, ancak entegrasyonla henüz paylaşılan sayfa yok"
+ },
+ "p_wrong": {
+  "message": "Bir şeyler ters gitti"
+ },
+ "p_show_menu": {
+  "message": "Dışa aktar menüsünde göster"
+ },
+ "p_pub_web": {
+  "message": "Web sayfası yayınla"
+ },
+ "p_pub_code": {
+  "message": "Kod yayınla"
+ },
+ "p_keep_one": {
+  "message": "Menüde en az bir öğe bırakın"
+ },
+ "p_filename": {
+  "message": "Dosya adı"
+ },
+ "p_filename_hint": {
+  "message": "{title} {date} {time} {source} kullanın"
+ },
+ "p_theme": {
+  "message": "Sayfa teması"
+ },
+ "p_light": {
+  "message": "Açık"
+ },
+ "p_dark": {
+  "message": "Koyu"
+ },
+ "p_auto": {
+  "message": "Sisteme göre"
+ },
+ "p_author": {
+  "message": "Sayfalarda adınız"
+ },
+ "p_optional": {
+  "message": "isteğe bağlı"
+ },
+ "p_privacy": {
+  "message": "Her şey tarayıcınızda oluşturulur. Yayınlamadıkça hiçbir şey yüklenmez."
+ },
+ "pr_nothing": {
+  "message": "Yazdırılacak bir şey yok. Sohbete dönüp tekrar deneyin."
+ },
+ "g_title": {
+  "message": "ChatSave'e hoş geldiniz"
+ },
+ "g_eyebrow": {
+  "message": "Kuruldu ve hazır"
+ },
+ "g_h1": {
+  "message": "ChatSave'i kurduğunuz için teşekkürler"
+ },
+ "g_lead": {
+  "message": "Herhangi bir YZ sohbetini tek tıkla PDF, Word, Markdown ve daha fazlası olarak kaydedin. Her şey tarayıcınızda olur."
+ },
+ "g_open": {
+  "message": "$1 uygulamasını aç"
+ },
+ "g_pin_h": {
+  "message": "Önce araç çubuğuna sabitleyin"
+ },
+ "g_pin_p": {
+  "message": "Chrome'un sağ üstündeki yapboz simgesine, ardından ChatSave'in yanındaki raptiyeye tıklayın."
+ },
+ "g_how": {
+  "message": "Bir sohbet nasıl kaydedilir"
+ },
+ "g_s1_h": {
+  "message": "Bir sohbet açın"
+ },
+ "g_s1_p": {
+  "message": "ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot ve daha fazlasında."
+ },
+ "g_s2_h": {
+  "message": "Tüm sohbet: araç çubuğu simgesi"
+ },
+ "g_s2_p": {
+  "message": "Araç çubuğunda ChatSave'e tıklayın. Dışa aktar sekmesinde PDF, Word, Markdown, Web sayfası, Metin veya JSON seçin."
+ },
+ "g_s3_h": {
+  "message": "Tek yanıt: Dışa aktar simgesi"
+ },
+ "g_s3_p": {
+  "message": "Her YZ yanıtının altında, Kopyala'nın yanında, Dışa aktar simgesi yanıtı kaydeder, kopyalar veya Notion'a gönderir."
+ },
+ "g_tip": {
+  "message": "PDF için yazdırma penceresinde \"PDF olarak kaydet\"i seçin."
+ },
+ "g_more": {
+  "message": "Yapabileceğiniz diğer şeyler"
+ },
+ "g_pub_h": {
+  "message": "Web'de yayınla"
+ },
+ "g_pub_p": {
+  "message": "Bir yanıttaki HTML kodu bir Yayınla düğmesi alır. Bir sohbeti veya kodu çevrimiçi koymak için Bağlantılar sekmesinde Fylo.Host'u bağlayın. Aynı sohbetten tekrar yayınlamak aynı bağlantıyı günceller."
+ },
+ "g_notion_h": {
+  "message": "Notion ile eşitle"
+ },
+ "g_notion_p": {
+  "message": "Bağlantılar sekmesinde bir Notion entegrasyon token'ı yapıştırın ve sohbetlerin kaydedileceği sayfayı seçin."
+ },
+ "g_set_h": {
+  "message": "Size göre ayarlayın"
+ },
+ "g_set_p": {
+  "message": "Ayarlar sekmesinde Dışa aktar menüsünün neleri göstereceğini, dosya adını, sayfa temasını ve sayfalardaki adınızı seçin."
+ },
+ "g_private": {
+  "message": "Tasarımı gereği gizli: Yayınla veya Notion'u seçmedikçe hiçbir şey yüklenmez."
+ },
+ "g_help": {
+  "message": "Yardım mı lazım?"
+ },
+ "g_privacy": {
+  "message": "Gizlilik"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

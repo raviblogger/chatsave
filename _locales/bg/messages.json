@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: експорт на AI чатове – ChatGPT, Claude, Gemini в PDF, MD"
+ },
+ "extDesc": {
+  "message": "Експортирайте ChatGPT, Claude, Gemini, Grok, DeepSeek и др. в PDF, Word, Markdown, Notion. Безплатно, без акаунт, всичко в браузъра."
+ },
+ "m_head_chat": {
+  "message": "Експортиране на целия чат"
+ },
+ "m_head_reply": {
+  "message": "Експортиране на този отговор"
+ },
+ "m_md": {
+  "message": "Запазване като Markdown"
+ },
+ "m_copy": {
+  "message": "Копиране като Markdown"
+ },
+ "m_docx": {
+  "message": "Запазване като Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Запазване като PDF"
+ },
+ "m_html": {
+  "message": "Запазване като уеб страница (HTML)"
+ },
+ "m_txt": {
+  "message": "Запазване като текст"
+ },
+ "m_json": {
+  "message": "Запазване като JSON"
+ },
+ "m_notion": {
+  "message": "Синхронизиране с Notion"
+ },
+ "m_pubpage": {
+  "message": "Публикуване като уеб страница"
+ },
+ "m_pubcode": {
+  "message": "Публикуване на кода като сайт"
+ },
+ "m_updpage": {
+  "message": "Обновяване на уеб страницата"
+ },
+ "m_updcode": {
+  "message": "Обновяване на сайта"
+ },
+ "m_prompts": {
+  "message": "Включване на моите заявки"
+ },
+ "m_asnew": {
+  "message": "Публикуване като нов сайт"
+ },
+ "b_publish": {
+  "message": "Публикуване"
+ },
+ "b_publishing": {
+  "message": "Публикува се…"
+ },
+ "b_pub_title": {
+  "message": "Публикуване на този код като сайт във Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Този код не е HTML страница, така че няма какво да се публикува."
+ },
+ "t_pubfail": {
+  "message": "Публикуването не бе успешно"
+ },
+ "t_empty": {
+  "message": "Все още няма какво да се експортира. Чатът изглежда празен."
+ },
+ "t_saved_md": {
+  "message": "Запазено като Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown е копиран"
+ },
+ "t_saved_txt": {
+  "message": "Запазено като текст"
+ },
+ "t_saved_json": {
+  "message": "Запазено като JSON"
+ },
+ "t_saved_docx": {
+  "message": "Запазено като Word"
+ },
+ "t_saved_html": {
+  "message": "Запазено като уеб страница"
+ },
+ "t_notion_sending": {
+  "message": "Изпращане към Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Синхронизирането с Notion не бе успешно"
+ },
+ "t_notion_saved": {
+  "message": "Запазено в Notion (блокове: $1)"
+ },
+ "t_print_fail": {
+  "message": "Прозорецът за печат не можа да се отвори"
+ },
+ "t_pdf_hint": {
+  "message": "Изберете „Запазване като PDF“ в прозореца за печат"
+ },
+ "t_export_fail": {
+  "message": "Експортирането не бе успешно"
+ },
+ "t_connect_first": {
+  "message": "Първо свържете профила си във Fylo.Host (иконата на ChatSave → Свързване)."
+ },
+ "t_connected_as": {
+  "message": "Свързан като $1"
+ },
+ "t_publishing_site": {
+  "message": "Публикуване на сайта…"
+ },
+ "t_publishing_page": {
+  "message": "Публикуване на страницата…"
+ },
+ "t_pending": {
+  "message": "Очаква вашето одобрение · AI Safe Mode е включен, затова промяната още не е публикувана. Одобрете я в таблото на Fylo и тя ще се появи на този адрес."
+ },
+ "t_open_preview": {
+  "message": "Отваряне на прегледа"
+ },
+ "t_approve": {
+  "message": "Одобряване във Fylo"
+ },
+ "t_updated": {
+  "message": "Сайтът е обновен · Същият адрес, нова версия · връзката е копирана"
+ },
+ "t_published": {
+  "message": "Публикувано · връзката е копирана"
+ },
+ "t_open": {
+  "message": "Отваряне"
+ },
+ "t_plans": {
+  "message": "Вижте плановете"
+ },
+ "t_loading": {
+  "message": "Зареждане на целия чат… съобщения: $1"
+ },
+ "e_not_connected": {
+  "message": "Няма връзка с Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Достигнахте лимита на плана си във Fylo."
+ },
+ "e_rate": {
+  "message": "Твърде много заявки. Опитайте след минута."
+ },
+ "e_signin": {
+  "message": "Влизането бе прекъснато. Опитайте отново."
+ },
+ "e_notion_nc": {
+  "message": "Няма връзка с Notion"
+ },
+ "e_notion_token": {
+  "message": "Първо добавете токена си за Notion в прозореца на ChatSave."
+ },
+ "e_notion_parent": {
+  "message": "Изберете страница за експортиране в Notion в прозореца на ChatSave."
+ },
+ "p_tab_export": {
+  "message": "Експорт"
+ },
+ "p_tab_connect": {
+  "message": "Връзки"
+ },
+ "p_tab_settings": {
+  "message": "Настройки"
+ },
+ "p_save_chat": {
+  "message": "Запазване на целия чат"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Уеб страница"
+ },
+ "p_text": {
+  "message": "Текст"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Работи в"
+ },
+ "p_diag": {
+  "message": "Копиране на диагностика на страницата"
+ },
+ "p_diag_done": {
+  "message": "Диагностиката е копирана"
+ },
+ "p_open_chat": {
+  "message": "Отворете чат с AI"
+ },
+ "p_reload": {
+  "message": "Презаредете раздела на чата"
+ },
+ "p_no_msgs": {
+  "message": "Все още няма съобщения"
+ },
+ "p_msgs": {
+  "message": "Съобщения: $1"
+ },
+ "p_fylo_desc": {
+  "message": "Публикувайте чат като уеб страница или кода от отговор като работещ сайт."
+ },
+ "p_connect": {
+  "message": "Свързване"
+ },
+ "p_disconnect": {
+  "message": "Прекъсване"
+ },
+ "p_connected": {
+  "message": "Свързано"
+ },
+ "p_not_connected": {
+  "message": "Няма връзка"
+ },
+ "p_notion_desc": {
+  "message": "Създайте вътрешна интеграция на notion.so/my-integrations, споделете страница с нея и поставете нейния токен."
+ },
+ "p_save_under": {
+  "message": "Запазване в"
+ },
+ "p_choose_page": {
+  "message": "Изберете страница…"
+ },
+ "p_loading_pages": {
+  "message": "Зареждане на страници…"
+ },
+ "p_no_pages": {
+  "message": "Няма страници, споделени с интеграцията"
+ },
+ "p_paste_token": {
+  "message": "Поставете токена на интеграцията в Notion"
+ },
+ "p_token_rejected": {
+  "message": "Notion отхвърли токена"
+ },
+ "p_no_pages_yet": {
+  "message": "Свързано, но все още няма страници, споделени с интеграцията"
+ },
+ "p_wrong": {
+  "message": "Нещо се обърка"
+ },
+ "p_show_menu": {
+  "message": "Показване в менюто за експорт"
+ },
+ "p_pub_web": {
+  "message": "Публикуване на страница"
+ },
+ "p_pub_code": {
+  "message": "Публикуване на код"
+ },
+ "p_keep_one": {
+  "message": "Оставете поне един елемент в менюто"
+ },
+ "p_filename": {
+  "message": "Име на файла"
+ },
+ "p_filename_hint": {
+  "message": "Използвайте {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Тема на страниците"
+ },
+ "p_light": {
+  "message": "Светла"
+ },
+ "p_dark": {
+  "message": "Тъмна"
+ },
+ "p_auto": {
+  "message": "Като системата"
+ },
+ "p_author": {
+  "message": "Вашето име на страниците"
+ },
+ "p_optional": {
+  "message": "по избор"
+ },
+ "p_privacy": {
+  "message": "Всичко се създава в браузъра ви. Нищо не се качва, освен ако не публикувате."
+ },
+ "pr_nothing": {
+  "message": "Няма какво да се отпечата. Върнете се в чата и опитайте отново."
+ },
+ "g_title": {
+  "message": "Добре дошли в ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Инсталирано и готово"
+ },
+ "g_h1": {
+  "message": "Благодарим, че инсталирахте ChatSave"
+ },
+ "g_lead": {
+  "message": "Запазвайте всеки AI чат като PDF, Word, Markdown и др. с едно щракване. Всичко става в браузъра ви."
+ },
+ "g_open": {
+  "message": "Отваряне на $1"
+ },
+ "g_pin_h": {
+  "message": "Първо го закачете в лентата с инструменти"
+ },
+ "g_pin_p": {
+  "message": "Щракнете иконата с пъзел горе вдясно в Chrome, после кабърчето до ChatSave."
+ },
+ "g_how": {
+  "message": "Как да запазите чат"
+ },
+ "g_s1_h": {
+  "message": "Отворете чат"
+ },
+ "g_s1_p": {
+  "message": "В ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot и др."
+ },
+ "g_s2_h": {
+  "message": "Целият чат: иконата в лентата"
+ },
+ "g_s2_p": {
+  "message": "Щракнете ChatSave в лентата с инструменти. В раздела „Експорт“ изберете PDF, Word, Markdown, Уеб страница, Текст или JSON."
+ },
+ "g_s3_h": {
+  "message": "Един отговор: иконата за експорт"
+ },
+ "g_s3_p": {
+  "message": "Под всеки отговор на AI, до „Копиране“, иконата за експорт запазва отговора, копира го или го изпраща в Notion."
+ },
+ "g_tip": {
+  "message": "За PDF изберете „Запазване като PDF“ в прозореца за печат."
+ },
+ "g_more": {
+  "message": "Какво още можете да правите"
+ },
+ "g_pub_h": {
+  "message": "Публикуване в мрежата"
+ },
+ "g_pub_p": {
+  "message": "HTML кодът в отговор получава бутон „Публикуване“. Свържете Fylo.Host в раздела „Връзки“, за да публикувате чат или код. Повторното публикуване от същия чат обновява същата връзка."
+ },
+ "g_notion_h": {
+  "message": "Синхронизиране с Notion"
+ },
+ "g_notion_p": {
+  "message": "В раздела „Връзки“ поставете токен на интеграция в Notion и изберете страница, в която да се запазват чатовете."
+ },
+ "g_set_h": {
+  "message": "Направете го свое"
+ },
+ "g_set_p": {
+  "message": "В раздела „Настройки“ изберете какво показва менюто за експорт, името на файла, темата на страниците и името си на страниците."
+ },
+ "g_private": {
+  "message": "Поверително по замисъл: нищо не се качва, освен ако не изберете „Публикуване“ или Notion."
+ },
+ "g_help": {
+  "message": "Нужда от помощ?"
+ },
+ "g_privacy": {
+  "message": "Поверителност"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}

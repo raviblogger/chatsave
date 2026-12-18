@@ -19,7 +19,7 @@
       while (sib.parentElement && sib.parentElement.childElementCount === 1 && sib.parentElement !== document.body) sib = sib.parentElement;
       const row = sib.parentElement;
       if (!row || row.querySelector(':scope > .cx-btn')) continue;
-      const btn = CX.ui.iconButton('Export this reply', 'message');
+      const btn = CX.ui.iconButton(CX.t('m_head_reply'), 'message');
       btn.addEventListener('click', (e) => { e.stopPropagation(); openFor(btn, 'message'); });
       row.insertBefore(btn, sib);
     }
@@ -28,19 +28,19 @@
   const isPage = (t) => /<!doctype html|<html[\s>]|<body[\s>]|<head[\s>]/i.test(t || '');
   function pubPill(getCode) {
     const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'cx-btn cx-pub'; btn.title = 'Publish this code as a live site on Fylo.Host';
-    btn.innerHTML = `${CX.ui.ICON.publish}<span>Publish</span>`;
+    btn.type = 'button'; btn.className = 'cx-btn cx-pub'; btn.title = CX.t('b_pub_title');
+    btn.innerHTML = `${CX.ui.ICON.publish}<span>${CX.t('b_publish')}</span>`;
     btn.addEventListener('click', async (e) => {
       e.preventDefault(); e.stopPropagation();
       if (btn.disabled) return;
-      btn.disabled = true; btn.lastChild.textContent = 'Publishing…';
+      btn.disabled = true; btn.lastChild.textContent = CX.t('b_publishing');
       try {
         const code = await getCode();
-        if (!isPage(code)) return CX.ui.toast('This code isn\'t an HTML web page, so there\'s nothing to publish.', 'error');
+        if (!isPage(code)) return CX.ui.toast(CX.t('t_notpage'), 'error');
         const title = (code.match(/<title[^>]*>([^<]*)/i) || [])[1]?.trim() || document.title;
         await publish({ url: location.href, title }, { kind: 'code', files: [{ path: 'index.html', content: code }] });
-      } catch (err) { CX.ui.toast(err.message || 'Publish failed', 'error'); }
-      finally { btn.disabled = false; btn.lastChild.textContent = 'Publish'; }
+      } catch (err) { CX.ui.toast(err.message || CX.t('t_pubfail'), 'error'); }
+      finally { btn.disabled = false; btn.lastChild.textContent = CX.t('b_publish'); }
     });
     return btn;
   }
@@ -145,27 +145,27 @@
   }
 
   async function run(id, conv, o) {
-    if (!conv.messages.length) return CX.ui.toast('Nothing to export yet — the chat looks empty.', 'error');
+    if (!conv.messages.length) return CX.ui.toast(CX.t('t_empty'), 'error');
     const name = (ext) => CX.filename(conv, ext, o.filenamePattern);
     try {
       switch (id) {
-        case 'md': await CX.download(name('md'), CX.exportMarkdown(conv, o)); return CX.ui.toast('Saved as Markdown', 'success');
-        case 'copy-md': await navigator.clipboard.writeText(CX.exportMarkdown(conv, o)); return CX.ui.toast('Markdown copied', 'success');
-        case 'txt': await CX.download(name('txt'), CX.exportText(conv, o)); return CX.ui.toast('Saved as text', 'success');
-        case 'json': await CX.download(name('json'), CX.exportJson(conv, o)); return CX.ui.toast('Saved as JSON', 'success');
-        case 'docx': await CX.download(name('docx'), CX.exportDocx(conv, o)); return CX.ui.toast('Saved as Word', 'success');
+        case 'md': await CX.download(name('md'), CX.exportMarkdown(conv, o)); return CX.ui.toast(CX.t('t_saved_md'), 'success');
+        case 'copy-md': await navigator.clipboard.writeText(CX.exportMarkdown(conv, o)); return CX.ui.toast(CX.t('t_copied_md'), 'success');
+        case 'txt': await CX.download(name('txt'), CX.exportText(conv, o)); return CX.ui.toast(CX.t('t_saved_txt'), 'success');
+        case 'json': await CX.download(name('json'), CX.exportJson(conv, o)); return CX.ui.toast(CX.t('t_saved_json'), 'success');
+        case 'docx': await CX.download(name('docx'), CX.exportDocx(conv, o)); return CX.ui.toast(CX.t('t_saved_docx'), 'success');
         case 'notion': {
-          CX.ui.toast('Sending to Notion…');
+          CX.ui.toast(CX.t('t_notion_sending'));
           const r = await chrome.runtime.sendMessage({ type: 'notion.export', conv, opts: { includePrompts: o.includePrompts } });
-          if (!r?.ok) return CX.ui.toast(r?.error || 'Notion sync failed', 'error');
-          return CX.ui.toast(`Saved to Notion (${r.blocks} blocks)`, 'success', { href: r.url, label: 'Open' });
+          if (!r?.ok) return CX.ui.toast(r?.error || CX.t('t_notion_fail'), 'error');
+          return CX.ui.toast(CX.t('t_notion_saved', [String(r.blocks)]), 'success', { href: r.url, label: CX.t('t_open') });
         }
-        case 'html': await CX.download(name('html'), CX.exportHtml(conv, { ...o, noindex: false })); return CX.ui.toast('Saved as web page', 'success');
+        case 'html': await CX.download(name('html'), CX.exportHtml(conv, { ...o, noindex: false })); return CX.ui.toast(CX.t('t_saved_html'), 'success');
         case 'pdf': {
           const html = CX.exportHtml(conv, { ...o, theme: 'light', chrome: false });
           const r = await chrome.runtime.sendMessage({ type: 'print', html, title: conv.title });
-          if (!r?.ok) throw new Error(r?.error || 'Could not open print view');
-          return CX.ui.toast('Choose "Save as PDF" in the print dialog');
+          if (!r?.ok) throw new Error(r?.error || CX.t('t_print_fail'));
+          return CX.ui.toast(CX.t('t_pdf_hint'));
         }
         case 'publish-page': return publish(conv, { kind: 'page', asNew: o.asNew, files: [{ path: 'index.html', content: CX.exportHtml(conv, { ...o, author: o.author, badge: null }) }] });
         case 'publish-code': {
@@ -175,28 +175,28 @@
         }
       }
     } catch (e) {
-      CX.ui.toast(e.message || 'Export failed', 'error');
+      CX.ui.toast(e.message || CX.t('t_export_fail'), 'error');
     }
   }
 
   async function publish(conv, { kind, files, asNew }) {
     const status = await chrome.runtime.sendMessage({ type: 'fylo.status' });
     if (!status?.connected) {
-      CX.ui.toast('Connect your Fylo account first (extension icon → Connect Fylo).', 'error');
+      CX.ui.toast(CX.t('t_connect_first'), 'error');
       const r = await chrome.runtime.sendMessage({ type: 'fylo.connect' });
       if (!r?.ok) return;
-      CX.ui.toast(`Connected as ${r.email || 'Fylo user'}`, 'success');
+      CX.ui.toast(CX.t('t_connected_as', [r.email || 'Fylo.Host']), 'success');
     }
-    CX.ui.toast(kind === 'code' ? 'Publishing site…' : 'Publishing page…');
+    CX.ui.toast(CX.t(kind === 'code' ? 't_publishing_site' : 't_publishing_page'));
     const r = await chrome.runtime.sendMessage({ type: 'fylo.publish', chat: conv.url, kind, title: conv.title, files, asNew: !!asNew });
     if (!r?.ok) {
-      if (r?.code === 'plan_limit') return CX.ui.toast(r.error || 'Your Fylo plan limit was reached.', 'error', { href: 'https://fylo.host/#pricing', label: 'See plans' });
-      return CX.ui.toast(r?.error || 'Publish failed', 'error');
+      if (r?.code === 'plan_limit') return CX.ui.toast(r.error || CX.t('e_plan'), 'error', { href: 'https://fylo.host/#pricing', label: CX.t('t_plans') });
+      return CX.ui.toast(r?.error || CX.t('t_pubfail'), 'error');
     }
-    if (r.pending) return CX.ui.toast('Waiting for your approval · AI Safe Mode is on, so this change is not live yet. Approve it in your Fylo dashboard and it goes live at this URL.', 'info',
-      [r.previewUrl && { href: r.previewUrl, label: 'Open preview' }, { href: 'https://fylo.host/dashboard/ai-safe-mode', label: 'Approve in Fylo' }].filter(Boolean));
+    if (r.pending) return CX.ui.toast(CX.t('t_pending'), 'info',
+      [r.previewUrl && { href: r.previewUrl, label: CX.t('t_open_preview') }, { href: 'https://fylo.host/dashboard/ai-safe-mode', label: CX.t('t_approve') }].filter(Boolean));
     try { await navigator.clipboard.writeText(r.url); } catch (_) {}
-    CX.ui.toast(`${r.updated ? 'Your site is updated · Same URL, new version' : 'Published'} · link copied`, 'success', { href: r.url, label: 'Open' });
+    CX.ui.toast(CX.t(r.updated ? 't_updated' : 't_published'), 'success', { href: r.url, label: CX.t('t_open') });
   }
 
   /* Selector report for tuning a platform entry: match counts, and the ancestor

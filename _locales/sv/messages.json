@@ -1,0 +1,380 @@
+{
+ "extName": {
+  "message": "ChatSave: exportera AI-chattar – ChatGPT, Claude, Gemini till PDF, MD"
+ },
+ "extDesc": {
+  "message": "Exportera ChatGPT, Claude, Gemini, Grok, DeepSeek med flera till PDF, Word, Markdown, Notion. Gratis, inget konto, allt lokalt."
+ },
+ "m_head_chat": {
+  "message": "Exportera hela chatten"
+ },
+ "m_head_reply": {
+  "message": "Exportera det här svaret"
+ },
+ "m_md": {
+  "message": "Spara som Markdown"
+ },
+ "m_copy": {
+  "message": "Kopiera som Markdown"
+ },
+ "m_docx": {
+  "message": "Spara som Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Spara som PDF"
+ },
+ "m_html": {
+  "message": "Spara som webbsida (HTML)"
+ },
+ "m_txt": {
+  "message": "Spara som text"
+ },
+ "m_json": {
+  "message": "Spara som JSON"
+ },
+ "m_notion": {
+  "message": "Synka till Notion"
+ },
+ "m_pubpage": {
+  "message": "Publicera som webbsida"
+ },
+ "m_pubcode": {
+  "message": "Publicera koden som en live-sajt"
+ },
+ "m_updpage": {
+  "message": "Uppdatera webbsidan"
+ },
+ "m_updcode": {
+  "message": "Uppdatera live-sajten"
+ },
+ "m_prompts": {
+  "message": "Ta med mina frågor"
+ },
+ "m_asnew": {
+  "message": "Publicera som ny sajt"
+ },
+ "b_publish": {
+  "message": "Publicera"
+ },
+ "b_publishing": {
+  "message": "Publicerar…"
+ },
+ "b_pub_title": {
+  "message": "Publicera den här koden som en live-sajt på Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Den här koden är ingen HTML-webbsida, så det finns inget att publicera."
+ },
+ "t_pubfail": {
+  "message": "Publiceringen misslyckades"
+ },
+ "t_empty": {
+  "message": "Inget att exportera än. Chatten verkar tom."
+ },
+ "t_saved_md": {
+  "message": "Sparad som Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown kopierad"
+ },
+ "t_saved_txt": {
+  "message": "Sparad som text"
+ },
+ "t_saved_json": {
+  "message": "Sparad som JSON"
+ },
+ "t_saved_docx": {
+  "message": "Sparad som Word"
+ },
+ "t_saved_html": {
+  "message": "Sparad som webbsida"
+ },
+ "t_notion_sending": {
+  "message": "Skickar till Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Synkningen till Notion misslyckades"
+ },
+ "t_notion_saved": {
+  "message": "Sparad i Notion ($1 block)"
+ },
+ "t_print_fail": {
+  "message": "Det gick inte att öppna utskriftsvyn"
+ },
+ "t_pdf_hint": {
+  "message": "Välj ”Spara som PDF” i utskriftsfönstret"
+ },
+ "t_export_fail": {
+  "message": "Exporten misslyckades"
+ },
+ "t_connect_first": {
+  "message": "Anslut först ditt Fylo.Host-konto (ChatSave-ikonen → Anslut)."
+ },
+ "t_connected_as": {
+  "message": "Ansluten som $1"
+ },
+ "t_publishing_site": {
+  "message": "Publicerar sajten…"
+ },
+ "t_publishing_page": {
+  "message": "Publicerar sidan…"
+ },
+ "t_pending": {
+  "message": "Väntar på ditt godkännande · AI Safe Mode är på, så ändringen är inte live än. Godkänn den i Fylo-panelen så går den live på den här adressen."
+ },
+ "t_open_preview": {
+  "message": "Öppna förhandsvisning"
+ },
+ "t_approve": {
+  "message": "Godkänn i Fylo"
+ },
+ "t_updated": {
+  "message": "Din sajt är uppdaterad · Samma adress, ny version · länken kopierad"
+ },
+ "t_published": {
+  "message": "Publicerad · länken kopierad"
+ },
+ "t_open": {
+  "message": "Öppna"
+ },
+ "t_plans": {
+  "message": "Se abonnemang"
+ },
+ "t_loading": {
+  "message": "Läser in hela chatten… $1 meddelanden"
+ },
+ "e_not_connected": {
+  "message": "Inte ansluten till Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Gränsen för ditt Fylo-abonnemang är nådd."
+ },
+ "e_rate": {
+  "message": "För många förfrågningar. Försök igen om en minut."
+ },
+ "e_signin": {
+  "message": "Inloggningen avbröts. Försök igen."
+ },
+ "e_notion_nc": {
+  "message": "Inte ansluten till Notion"
+ },
+ "e_notion_token": {
+  "message": "Lägg först till din Notion-token i ChatSave-fönstret."
+ },
+ "e_notion_parent": {
+  "message": "Välj en sida för Notion-exporter i ChatSave-fönstret."
+ },
+ "p_tab_export": {
+  "message": "Exportera"
+ },
+ "p_tab_connect": {
+  "message": "Anslut"
+ },
+ "p_tab_settings": {
+  "message": "Inställningar"
+ },
+ "p_save_chat": {
+  "message": "Spara hela chatten"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Webbsida"
+ },
+ "p_text": {
+  "message": "Text"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Fungerar på"
+ },
+ "p_diag": {
+  "message": "Kopiera siddiagnostik"
+ },
+ "p_diag_done": {
+  "message": "Diagnostiken kopierad"
+ },
+ "p_open_chat": {
+  "message": "Öppna en AI-chatt"
+ },
+ "p_reload": {
+  "message": "Läs in chattfliken igen"
+ },
+ "p_no_msgs": {
+  "message": "Inga meddelanden än"
+ },
+ "p_msgs": {
+  "message": "$1 meddelanden"
+ },
+ "p_fylo_desc": {
+  "message": "Publicera en chatt som webbsida, eller koden i ett svar som en live-sajt."
+ },
+ "p_connect": {
+  "message": "Anslut"
+ },
+ "p_disconnect": {
+  "message": "Koppla från"
+ },
+ "p_connected": {
+  "message": "Ansluten"
+ },
+ "p_not_connected": {
+  "message": "Inte ansluten"
+ },
+ "p_notion_desc": {
+  "message": "Skapa en intern integration på notion.so/my-integrations, dela en sida med den och klistra in dess token."
+ },
+ "p_save_under": {
+  "message": "Spara under"
+ },
+ "p_choose_page": {
+  "message": "Välj en sida…"
+ },
+ "p_loading_pages": {
+  "message": "Läser in sidor…"
+ },
+ "p_no_pages": {
+  "message": "Inga sidor delade med integrationen"
+ },
+ "p_paste_token": {
+  "message": "Klistra in din Notion-integrationstoken"
+ },
+ "p_token_rejected": {
+  "message": "Notion avvisade token"
+ },
+ "p_no_pages_yet": {
+  "message": "Ansluten, men inga sidor är delade med integrationen än"
+ },
+ "p_wrong": {
+  "message": "Något gick fel"
+ },
+ "p_show_menu": {
+  "message": "Visa i exportmenyn"
+ },
+ "p_pub_web": {
+  "message": "Publicera webbsida"
+ },
+ "p_pub_code": {
+  "message": "Publicera kod"
+ },
+ "p_keep_one": {
+  "message": "Behåll minst ett alternativ i menyn"
+ },
+ "p_filename": {
+  "message": "Filnamn"
+ },
+ "p_filename_hint": {
+  "message": "Använd {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Sidtema"
+ },
+ "p_light": {
+  "message": "Ljust"
+ },
+ "p_dark": {
+  "message": "Mörkt"
+ },
+ "p_auto": {
+  "message": "Som systemet"
+ },
+ "p_author": {
+  "message": "Ditt namn på sidor"
+ },
+ "p_optional": {
+  "message": "valfritt"
+ },
+ "p_privacy": {
+  "message": "Allt skapas i din webbläsare. Inget laddas upp om du inte publicerar."
+ },
+ "pr_nothing": {
+  "message": "Inget att skriva ut. Gå tillbaka till chatten och försök igen."
+ },
+ "g_title": {
+  "message": "Välkommen till ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Installerat och klart"
+ },
+ "g_h1": {
+  "message": "Tack för att du installerade ChatSave"
+ },
+ "g_lead": {
+  "message": "Spara vilken AI-chatt som helst som PDF, Word, Markdown med mera, med ett klick. Allt sker i din webbläsare."
+ },
+ "g_open": {
+  "message": "Öppna $1"
+ },
+ "g_pin_h": {
+  "message": "Fäst den först i verktygsfältet"
+ },
+ "g_pin_p": {
+  "message": "Klicka på pusselikonen uppe till höger i Chrome och sedan på nålen bredvid ChatSave."
+ },
+ "g_how": {
+  "message": "Så sparar du en chatt"
+ },
+ "g_s1_h": {
+  "message": "Öppna en chatt"
+ },
+ "g_s1_p": {
+  "message": "I ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot med flera."
+ },
+ "g_s2_h": {
+  "message": "Hela chatten: ikonen i verktygsfältet"
+ },
+ "g_s2_p": {
+  "message": "Klicka på ChatSave i verktygsfältet. På fliken Exportera väljer du PDF, Word, Markdown, Webbsida, Text eller JSON."
+ },
+ "g_s3_h": {
+  "message": "Ett svar: exportikonen"
+ },
+ "g_s3_p": {
+  "message": "Under varje AI-svar, bredvid Kopiera, sparar exportikonen svaret, kopierar det eller skickar det till Notion."
+ },
+ "g_tip": {
+  "message": "För PDF väljer du ”Spara som PDF” i utskriftsfönstret."
+ },
+ "g_more": {
+  "message": "Mer du kan göra"
+ },
+ "g_pub_h": {
+  "message": "Publicera på webben"
+ },
+ "g_pub_p": {
+  "message": "HTML-kod i ett svar får en Publicera-knapp. Anslut Fylo.Host på fliken Anslut för att lägga ut en chatt eller kod på nätet. Publicerar du igen från samma chatt uppdateras samma länk."
+ },
+ "g_notion_h": {
+  "message": "Synka till Notion"
+ },
+ "g_notion_p": {
+  "message": "På fliken Anslut klistrar du in en Notion-integrationstoken och väljer en sida att spara chattar under."
+ },
+ "g_set_h": {
+  "message": "Gör den till din"
+ },
+ "g_set_p": {
+  "message": "På fliken Inställningar väljer du vad exportmenyn visar, filnamnet, sidtemat och ditt namn på sidor."
+ },
+ "g_private": {
+  "message": "Privat från grunden: inget laddas upp om du inte väljer Publicera eller Notion."
+ },
+ "g_help": {
+  "message": "Behöver du hjälp?"
+ },
+ "g_privacy": {
+  "message": "Integritet"
+ },
+ "dir": {
+  "message": "ltr"
+ }
+}
