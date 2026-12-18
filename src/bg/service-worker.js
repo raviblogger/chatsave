@@ -144,10 +144,36 @@ async function api(method, path, body) {
   return j;
 }
 
-/* Publish (or update) a site. `key` maps a chat to its site so re-publishing keeps the URL. */
-async function publish({ key, title, files }) {
+/* Chats are remembered as a SHA-256 of their address (origin + path, so ?query and
+   #hash don't matter) plus what was published, so no browsing history is stored. */
+async function siteKey(chatUrl, kind) {
+  const u = new URL(chatUrl);
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${u.origin}${u.pathname}#${kind}`));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/* v1.0.4 keyed sites by the raw chat URL ("<url>#page"); move those to hashed keys so they keep updating. */
+async function sites() {
   const map = await store.get('fylo.sites', {});
-  const existing = map[key];
+  const legacy = Object.keys(map).filter((k) => k.includes('://'));
+  if (!legacy.length) return map;
+  for (const k of legacy) {
+    const i = k.lastIndexOf('#'), s = map[k];
+    delete map[k];
+    try {
+      const nk = await siteKey(k.slice(0, i), k.slice(i + 1));
+      if (!map[nk] || map[nk].at < s.at) map[nk] = s; // two raw URLs of one chat → keep the newest site
+    } catch (_) {} // unparsable old key: drop it
+  }
+  await store.set({ 'fylo.sites': map });
+  return map;
+}
+
+/* Publish (or update) a site. Re-publishing from the same chat keeps the URL unless `asNew`. */
+async function publish({ chat, kind, title, files, asNew }) {
+  const key = await siteKey(chat, kind);
+  const map = await sites();
+  const existing = asNew ? null : map[key];
   let res, updated = false;
   if (existing?.id) {
     try { res = await api('PUT', `/api/v1/sites/${existing.id}`, { files }); updated = true; }
@@ -155,13 +181,15 @@ async function publish({ key, title, files }) {
   }
   if (!res) res = await api('POST', '/api/v1/sites', { name: title, files });
   const site = res.site || res.project || res;
-  const id = site.id || site.project_id || site.site_id;
+  const id = site.id || site.project_id || site.site_id || (updated ? existing.id : undefined);
   const sub = site.subdomain || site.slug;
-  const url = site.url || site.public_url || (sub ? `https://${sub}.fylo.dev` : null);
+  const url = site.url || site.public_url || (sub ? `https://${sub}.fylo.dev` : null) || (updated ? existing.url : null);
   if (!url) throw new ApiError('Published, but Fylo did not return a URL', 500, 'no_url');
   map[key] = { id, url, title, at: Date.now() };
   await store.set({ 'fylo.sites': map });
-  return { ok: true, url, id, updated };
+  /* AI Safe Mode (website part on): the PUT answers 202 {pending, preview_url}; the change waits for the owner's approval. */
+  const pending = !!(site.pending || res.pending);
+  return { ok: true, url, id, updated, pending, previewUrl: pending ? site.preview_url || res.preview_url || null : null };
 }
 
 /* ---------- print tab (PDF) ---------- */
@@ -171,6 +199,11 @@ async function openPrint(html, title) {
   await chrome.tabs.create({ url: chrome.runtime.getURL(`src/print/print.html?id=${id}`), active: true });
   return { ok: true };
 }
+
+/* Guide page, first install only (not on updates). */
+chrome.runtime.onInstalled.addListener((d) => {
+  if (d.reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL('src/welcome/welcome.html') });
+});
 
 /* ---------- messages ---------- */
 chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
@@ -186,7 +219,11 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
         case 'fylo.connect': { const me = await connect(); return reply({ ok: true, email: me?.email || me?.user?.email || null }); }
         case 'fylo.disconnect': { await disconnect(); return reply({ ok: true }); }
         case 'fylo.publish': return reply(await publish(msg));
-        case 'fylo.sites': return reply({ ok: true, sites: await store.get('fylo.sites', {}) });
+        case 'fylo.sites': return reply({ ok: true, sites: await sites() });
+        case 'fylo.site': { // which publish items would update an existing site for this chat
+          const map = await sites();
+          return reply({ ok: true, update: { 'publish-page': !!map[await siteKey(msg.chat, 'page')], 'publish-code': !!map[await siteKey(msg.chat, 'code')] } });
+        }
         case 'notion.status': { const n = await store.get('notion', null); return reply({ connected: !!n?.token, parent: n?.parent || null, name: n?.name || null }); }
         case 'notion.connect': { const v = await notion.verify(msg.token); const pages = await notion.pages(msg.token); await store.set({ notion: { token: msg.token, name: v.name, parent: null } }); return reply({ ok: true, name: v.name, pages }); }
         case 'notion.pages': { const n = await store.get('notion'); if (!n?.token) throw new ApiError('Not connected to Notion', 401, 'not_connected'); return reply({ ok: true, pages: await notion.pages(n.token) }); }

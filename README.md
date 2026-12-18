@@ -32,10 +32,16 @@ src/bg/notion.js            Notion sync (model → Notion blocks, batched append
 src/bg/service-worker.js    Fylo OAuth 2.1 (PKCE + dynamic registration), publish API, print tab
 src/print/print.{html,js}   Renders the HTML export and opens Print → Save as PDF
 src/popup/popup.{html,css,js}
+src/welcome/welcome.{html,css}  Guide page, opened once on install
+tests/e2e.js, tests/mock-fylo.js   End-to-end test: real Chrome + the extension against a mock Fylo
 icons/
 ```
 
 Exporters consume the model, never the DOM, so adding ChatGPT or Gemini later means one new `parser-<platform>.js` plus a `selectors` entry and a `content_scripts` match. Nothing else changes.
+
+## Tests
+
+`node tests/e2e.js` loads a copy of the extension in Chrome (pointed at `tests/mock-fylo.js`) on a fake claude.ai chat. Needs `playwright`; set `CHROME_PATH` to use a local Chrome.
 
 ## Formats
 
@@ -48,7 +54,7 @@ Exporters consume the model, never the DOM, so adding ChatGPT or Gemini later me
 | PDF | client | Opens a print tab with print CSS; user picks "Save as PDF". No server. |
 | HTML | client | Self-contained share page (same design as the Fylo publish). |
 | Text / JSON | client | JSON includes the full block model. |
-| Publish as web page | Fylo | Chat → `index.html` → `POST /api/v1/sites`. Re-publishing the same chat does `PUT /api/v1/sites/:id` so the URL stays. |
+| Publish as web page | Fylo | Chat → `index.html` → `POST /api/v1/sites`. Re-publishing the same chat does `PUT /api/v1/sites/:id` so the URL stays (menu reads **Update web page**; **Publish as a new site** skips it). Chats are remembered in `fylo.sites` by a SHA-256 of origin + path, never the raw URL. With AI Safe Mode on, the PUT returns 202 and the toast says the change waits for approval. |
 | Publish code as a live site | Fylo | Shown only when the reply contains an HTML code block or artifact code. |
 
 Tool-use chips, thinking summaries, artifact cards and file cards are skipped (parsing is limited to Claude's Markdown roots), and any text Claude renders in stacked duplicate layers is collapsed. For whole-chat exports the extension first scrolls to the top until no more turns load, since Claude lazy-loads older messages. Artifact cards are captured as title + kind (the artifact's code isn't in the chat DOM; see roadmap).

@@ -73,11 +73,12 @@
     return msg ? CX.parser.single(msg) : CX.parser.conversation();
   }
 
-  function openFor(btn, scope) {
+  async function openFor(btn, scope) {
     const conv = convFor(btn, scope);
     const last = conv.messages[conv.messages.length - 1];
     const hasCode = !!(last && CX.model.firstHtmlCode(last));
-    CX.ui.menu(btn, { scope, hasCode, site: SEL.name, includePrompts: settings.includePrompts }, async (id, o) => {
+    const update = (await chrome.runtime.sendMessage({ type: 'fylo.site', chat: conv.url }).catch(() => null))?.update || null;
+    CX.ui.menu(btn, { scope, hasCode, update, site: SEL.name, includePrompts: settings.includePrompts }, async (id, o) => {
       let full = conv;
       if (scope === 'chat') { await CX.parser.loadAll(); full = CX.parser.conversation(); }
       run(id, full, { ...settings, ...o });
@@ -107,11 +108,11 @@
           if (!r?.ok) throw new Error(r?.error || 'Could not open print view');
           return CX.ui.toast('Choose "Save as PDF" in the print dialog');
         }
-        case 'publish-page': return publish(conv, { kind: 'page', files: [{ path: 'index.html', content: CX.exportHtml(conv, { ...o, author: o.author, badge: null }) }] });
+        case 'publish-page': return publish(conv, { kind: 'page', asNew: o.asNew, files: [{ path: 'index.html', content: CX.exportHtml(conv, { ...o, author: o.author, badge: null }) }] });
         case 'publish-code': {
           const last = conv.messages[conv.messages.length - 1];
           const code = CX.model.firstHtmlCode(last);
-          return publish(conv, { kind: 'code', files: [{ path: 'index.html', content: code.code }] });
+          return publish(conv, { kind: 'code', asNew: o.asNew, files: [{ path: 'index.html', content: code.code }] });
         }
       }
     } catch (e) {
@@ -119,7 +120,7 @@
     }
   }
 
-  async function publish(conv, { kind, files }) {
+  async function publish(conv, { kind, files, asNew }) {
     const status = await chrome.runtime.sendMessage({ type: 'fylo.status' });
     if (!status?.connected) {
       CX.ui.toast('Connect your Fylo account first (extension icon → Connect Fylo).', 'error');
@@ -128,14 +129,15 @@
       CX.ui.toast(`Connected as ${r.email || 'Fylo user'}`, 'success');
     }
     CX.ui.toast(kind === 'code' ? 'Publishing site…' : 'Publishing page…');
-    const key = `${conv.url}#${kind}`;
-    const r = await chrome.runtime.sendMessage({ type: 'fylo.publish', key, title: conv.title, files });
+    const r = await chrome.runtime.sendMessage({ type: 'fylo.publish', chat: conv.url, kind, title: conv.title, files, asNew: !!asNew });
     if (!r?.ok) {
       if (r?.code === 'plan_limit') return CX.ui.toast(r.error || 'Your Fylo plan limit was reached.', 'error', { href: 'https://fylo.host/#pricing', label: 'See plans' });
       return CX.ui.toast(r?.error || 'Publish failed', 'error');
     }
+    if (r.pending) return CX.ui.toast('Waiting for your approval · AI Safe Mode is on, so this change is not live yet. Approve it in your Fylo dashboard and it goes live at this URL.', 'info',
+      [r.previewUrl && { href: r.previewUrl, label: 'Open preview' }, { href: 'https://fylo.host/dashboard/ai-safe-mode', label: 'Approve in Fylo' }].filter(Boolean));
     try { await navigator.clipboard.writeText(r.url); } catch (_) {}
-    CX.ui.toast(`${r.updated ? 'Updated' : 'Published'} · link copied`, 'success', { href: r.url, label: 'Open' });
+    CX.ui.toast(`${r.updated ? 'Your site is updated · Same URL, new version' : 'Published'} · link copied`, 'success', { href: r.url, label: 'Open' });
   }
 
   /* Selector report for tuning a platform entry: match counts, and the ancestor

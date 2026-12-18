@@ -30,6 +30,8 @@
     { id: 'publish-code', label: 'Publish code as a live site', icon: ICON.rocket, hint: 'Fylo', when: 'hasCode' }
   ];
 
+  const UPDATE_LABEL = { 'publish-page': 'Update web page', 'publish-code': 'Update live site' };
+
   let openMenu = null;
   function closeMenu() { if (openMenu) { openMenu.remove(); openMenu = null; } }
   document.addEventListener('click', (e) => { if (openMenu && !openMenu.contains(e.target) && !e.target.closest('.cx-btn')) closeMenu(); }, true);
@@ -51,14 +53,19 @@
       m.innerHTML = `<div class="cx-menu-head">${ctx.scope === 'chat' ? 'Export whole chat' : 'Export this reply'}${ctx.site ? ` · ${ctx.site}` : ''}</div>` +
         ITEMS.filter((it) => !it.when || ctx[it.when]).map((it) => it.sep
           ? '<div class="cx-sep"></div>'
-          : `<button type="button" role="menuitem" class="cx-item" data-id="${it.id}">${it.icon}<span>${it.label}</span>${it.hint ? `<em>${it.hint}</em>` : ''}</button>`).join('') +
-        `<div class="cx-menu-foot"><label><input type="checkbox" data-opt="includePrompts" ${ctx.includePrompts ? 'checked' : ''}> Include my prompts</label></div>`;
+          : `<button type="button" role="menuitem" class="cx-item" data-id="${it.id}">${it.icon}${ctx.update?.[it.id] ? `<span data-pub="${it.label}">${UPDATE_LABEL[it.id]}</span>` : `<span>${it.label}</span>`}${it.hint ? `<em>${it.hint}</em>` : ''}</button>`).join('') +
+        `<div class="cx-menu-foot"><label><input type="checkbox" data-opt="includePrompts" ${ctx.includePrompts ? 'checked' : ''}> Include my prompts</label>` +
+        (ctx.update && (ctx.update['publish-page'] || (ctx.hasCode && ctx.update['publish-code'])) ? '<label><input type="checkbox" data-opt="asNew"> Publish as a new site</label>' : '') + '</div>';
+      m.addEventListener('change', (e) => { // "Publish as a new site" turns the Update items back into Publish
+        if (e.target.dataset.opt === 'asNew') for (const s of m.querySelectorAll('[data-pub]')) s.textContent = e.target.checked ? s.dataset.pub : UPDATE_LABEL[s.closest('.cx-item').dataset.id];
+      });
       m.addEventListener('click', (e) => {
         const it = e.target.closest('.cx-item');
         if (!it) return;
         const includePrompts = m.querySelector('[data-opt="includePrompts"]').checked;
+        const asNew = !!m.querySelector('[data-opt="asNew"]')?.checked;
         closeMenu();
-        onPick(it.dataset.id, { includePrompts });
+        onPick(it.dataset.id, { includePrompts, asNew });
       });
       document.body.appendChild(m);
       const r = anchor.getBoundingClientRect();
@@ -77,7 +84,7 @@
       if (!host) { host = document.createElement('div'); host.className = 'cx-toasts'; document.body.appendChild(host); }
       const t = document.createElement('div');
       t.className = `cx-toast cx-${kind}`;
-      t.innerHTML = `<span>${text}</span>${action ? `<a href="${action.href}" target="_blank" rel="noopener">${action.label}</a>` : ''}`;
+      t.innerHTML = `<span>${text}</span>${[].concat(action || []).map((a) => `<a href="${a.href}" target="_blank" rel="noopener">${a.label}</a>`).join('')}`;
       host.appendChild(t);
       setTimeout(() => { t.classList.add('cx-out'); setTimeout(() => t.remove(), 300); }, action ? 9000 : 3500);
     }
