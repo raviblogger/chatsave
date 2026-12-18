@@ -27,3 +27,5 @@ button.small{height:28px;font-size:12px;color:var(--muted);border-style:dashed;m
 .sites-grid a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:10px;text-align:center;line-height:1.1}
 .sites-grid a:hover{background:var(--tint);color:var(--fg)}
 .sites-grid img{border-radius:5px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:13px}
+.checks label{display:flex;align-items:center;gap:6px;cursor:pointer}

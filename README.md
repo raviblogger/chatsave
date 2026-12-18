@@ -14,6 +14,7 @@ No build step, no bundler, no server. Load the folder and go.
    - Under each Claude reply, a new **Export** icon appears beside **Copy**.
    - A floating **Export chat** pill appears bottom-right for the whole conversation.
    - The toolbar popup exports the current chat, holds settings, and connects Fylo.
+   - **Show in the Export menu** (popup) picks which items the in-chat menu lists (`hiddenItems` in `chrome.storage.sync`).
 
 Works in Edge and Brave the same way.
 

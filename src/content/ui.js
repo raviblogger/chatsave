@@ -16,6 +16,9 @@
     publish: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>'
   };
 
+  /* fylo.host's favicon mark (from the fylo.host header logo), drawn inline: no network request. */
+  const FYLO_MARK = '<svg width="18" height="18" viewBox="8 8 48 48" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="11" fill="#4F46E5"/><path transform="translate(19.1 42.95) scale(0.3)" d="M7.4 0.0V-73.0H26.0V0.0ZM24.0 -28.3V-43.5H51.1V-28.3ZM24.0 -57.8V-73.0H52.2V-57.8Z" fill="#FFFFFF" opacity="0.2"/><path transform="translate(23.6 42.95) scale(0.3)" d="M7.4 0.0V-73.0H26.0V0.0ZM24.0 -28.3V-43.5H51.1V-28.3ZM24.0 -57.8V-73.0H52.2V-57.8Z" fill="#FFFFFF" opacity="0.42"/><path transform="translate(28.1 42.95) scale(0.3)" d="M7.4 0.0V-73.0H26.0V0.0ZM24.0 -28.3V-43.5H51.1V-28.3ZM24.0 -57.8V-73.0H52.2V-57.8Z" fill="#FFFFFF"/></svg>';
+
   const ITEMS = [
     { id: 'md', label: 'Save as Markdown', icon: ICON.md },
     { id: 'copy-md', label: 'Copy as Markdown', icon: ICON.copy },
@@ -26,8 +29,8 @@
     { id: 'json', label: 'Save as JSON', icon: ICON.json },
     { sep: true },
     { id: 'notion', label: 'Sync to Notion', icon: ICON.notion },
-    { id: 'publish-page', label: 'Publish as web page', icon: ICON.globe, hint: 'Fylo.Host' },
-    { id: 'publish-code', label: 'Publish code as a live site', icon: ICON.publish, hint: 'Fylo.Host', when: 'hasCode' }
+    { id: 'publish-page', label: 'Publish as web page', icon: ICON.globe, fylo: true },
+    { id: 'publish-code', label: 'Publish code as a live site', icon: ICON.publish, fylo: true, when: 'hasCode' }
   ];
 
   const UPDATE_LABEL = { 'publish-page': 'Update web page', 'publish-code': 'Update live site' };
@@ -50,12 +53,15 @@
       closeMenu();
       const m = document.createElement('div');
       m.className = 'cx-menu'; m.setAttribute('role', 'menu');
+      /* Items the user chose in the popup (Show in the Export menu), minus a separator with nothing on one side. */
+      const items = ITEMS.filter((it) => (!it.when || ctx[it.when]) && !(ctx.hidden || []).includes(it.id))
+        .filter((it, i, a) => !it.sep || (i > 0 && i < a.length - 1));
       m.innerHTML = `<div class="cx-menu-head">${ctx.scope === 'chat' ? 'Export whole chat' : 'Export this reply'}${ctx.site ? ` · ${ctx.site}` : ''}</div>` +
-        ITEMS.filter((it) => !it.when || ctx[it.when]).map((it) => it.sep
+        items.map((it) => it.sep
           ? '<div class="cx-sep"></div>'
-          : `<button type="button" role="menuitem" class="cx-item" data-id="${it.id}">${it.icon}${ctx.update?.[it.id] ? `<span data-pub="${it.label}">${UPDATE_LABEL[it.id]}</span>` : `<span>${it.label}</span>`}${it.hint ? `<em>${it.hint}</em>` : ''}</button>`).join('') +
+          : `<button type="button" role="menuitem" class="cx-item" data-id="${it.id}">${it.icon}${ctx.update?.[it.id] ? `<span data-pub="${it.label}">${UPDATE_LABEL[it.id]}</span>` : `<span>${it.label}</span>`}${it.fylo ? `<i class="cx-fylo" title="Fylo.Host">${FYLO_MARK}</i>` : ''}</button>`).join('') +
         `<div class="cx-menu-foot"><label><input type="checkbox" data-opt="includePrompts" ${ctx.includePrompts ? 'checked' : ''}> Include my prompts</label>` +
-        (ctx.update && (ctx.update['publish-page'] || (ctx.hasCode && ctx.update['publish-code'])) ? '<label><input type="checkbox" data-opt="asNew"> Publish as a new site</label>' : '') + '</div>';
+        (items.some((it) => ctx.update?.[it.id]) ? '<label><input type="checkbox" data-opt="asNew"> Publish as a new site</label>' : '') + '</div>';
       m.addEventListener('change', (e) => { // "Publish as a new site" turns the Update items back into Publish
         if (e.target.dataset.opt === 'asNew') for (const s of m.querySelectorAll('[data-pub]')) s.textContent = e.target.checked ? s.dataset.pub : UPDATE_LABEL[s.closest('.cx-item').dataset.id];
       });
@@ -69,7 +75,7 @@
       });
       document.body.appendChild(m);
       const r = anchor.getBoundingClientRect();
-      const mw = 300, mh = m.offsetHeight || 380;
+      const mw = 280, mh = m.offsetHeight || 380;
       let left = Math.min(r.left, window.innerWidth - mw - 12);
       let top = r.bottom + 6;
       if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 6);

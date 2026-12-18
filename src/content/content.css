@@ -14,7 +14,7 @@
 .cx-btn.cx-pub svg{width:14px;height:14px}
 .cx-btn.cx-pub:disabled{opacity:.7;cursor:progress}
 .cx-menu{
-  position:absolute;z-index:2147483001;width:300px;padding:6px;
+  position:absolute;z-index:2147483001;width:280px;padding:6px;
   background:#fff;color:#1A1A1E;border:1px solid #E3E3E8;border-radius:12px;
   box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -27,7 +27,8 @@
 .cx-item:hover,.cx-item:focus-visible{background:rgba(127,127,127,.14);outline:none}
 .cx-item svg{flex:none;opacity:.8}
 .cx-item span{flex:1}
-.cx-item em{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:#4F46E5;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.cx-fylo{display:inline-flex;flex:none}
+.cx-item .cx-fylo svg{opacity:1;display:block;border-radius:5px}
 .cx-sep{height:1px;background:rgba(127,127,127,.2);margin:6px 4px}
 .cx-menu-foot{padding:8px 10px 6px;border-top:1px solid rgba(127,127,127,.2);margin-top:4px;font-size:13px;color:#6B6B75}
 .cx-menu-foot label{display:flex;align-items:center;gap:8px;cursor:pointer}

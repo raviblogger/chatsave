@@ -1,5 +1,5 @@
 const $ = (s) => document.querySelector(s);
-const DEFAULTS = { includePrompts: true, theme: 'light', filenamePattern: '{title} - {date}', author: '' };
+const DEFAULTS = { includePrompts: true, theme: 'light', filenamePattern: '{title} - {date}', author: '', hiddenItems: [] };
 
 function toast(text) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = text;
@@ -20,6 +20,16 @@ async function init() {
   $('#author').value = s.author;
   for (const id of ['includePrompts', 'theme', 'filenamePattern', 'author']) {
     $(`#${id}`).addEventListener('change', (e) => chrome.storage.sync.set({ [id]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
+  }
+
+  /* Which items the in-chat Export menu shows (at least one stays on). */
+  const checks = [...document.querySelectorAll('#menuItems input')];
+  for (const c of checks) {
+    c.checked = !s.hiddenItems.includes(c.value);
+    c.addEventListener('change', () => {
+      if (!checks.some((x) => x.checked)) { c.checked = true; return toast('Keep at least one item in the menu'); }
+      chrome.storage.sync.set({ hiddenItems: checks.filter((x) => !x.checked).map((x) => x.value) });
+    });
   }
 
   /* page state */

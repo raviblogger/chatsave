@@ -108,15 +108,37 @@ async function toast(page, text) {
     assert.equal(labels['publish-code'], 'Publish code as a live site');
     assert(await page.isVisible('.cx-menu [data-opt="asNew"]'));
     await page.screenshot({ path: `${SHOTS}/1-menu.png` });
-    assert.deepEqual(await page.$$eval('.cx-item em', (es) => es.map((e) => [e.textContent, getComputedStyle(e).color])), [['Fylo.Host', 'rgb(255, 255, 255)'], ['Fylo.Host', 'rgb(255, 255, 255)']]);
+    assert.deepEqual(await page.$$eval('.cx-item .cx-fylo', (es) => es.map((e) => [e.closest('.cx-item').dataset.id, e.title, !!e.querySelector('svg rect[fill="#4F46E5"]'), getComputedStyle(e.querySelector('svg')).opacity])), [['publish-page', 'Fylo.Host', true, '1'], ['publish-code', 'Fylo.Host', true, '1']]);
     const stored = await sw.evaluate(() => chrome.storage.local.get('fylo.sites'));
     const keys = Object.keys(stored['fylo.sites']);
     assert.equal(keys.length, 1);
     assert(/^[0-9a-f]{64}$/.test(keys[0]), keys[0]);
     assert(!JSON.stringify(stored).includes('claude.ai'), 'no chat URL in storage');
-    ok('Old raw-URL entry moved to a SHA-256 key (no chat URL stored); menu says "Update web page" + shows "Publish as a new site"; Fylo.Host tags in white');
+    ok('Old raw-URL entry moved to a SHA-256 key (no chat URL stored); menu says "Update web page" + shows "Publish as a new site"; fylo.host favicon on publish items');
+
+    /* ---------- popup setting: which items the Export menu shows ---------- */
+    await page.keyboard.press('Escape');
+    const extId = new URL(sw.url()).host;
+    const pop = await ctx.newPage();
+    await pop.goto(`chrome-extension://${extId}/src/popup/popup.html`);
+    await pop.waitForSelector('#menuItems input');
+    assert.equal(await pop.$$eval('#menuItems input:checked', (x) => x.length), 10);
+    for (const id of ['md', 'copy-md', 'docx', 'pdf', 'html', 'txt', 'json']) await pop.uncheck(`#menuItems input[value="${id}"]`);
+    await pop.waitForFunction(async () => (await chrome.storage.sync.get('hiddenItems')).hiddenItems?.length === 7);
+    await pop.setViewportSize({ width: 340, height: 900 });
+    await pop.screenshot({ path: `${SHOTS}/3-popup.png`, fullPage: true });
+    await pop.close();
+    await page.bringToFront();
+    labels = await openMenu(page);
+    assert.deepEqual(Object.keys(labels), ['notion', 'publish-page', 'publish-code']);
+    assert.equal(await page.$$eval('.cx-menu .cx-sep', (x) => x.length), 0, 'no separator with nothing above it');
+    await page.keyboard.press('Escape');
+    await sw.evaluate(() => chrome.storage.sync.set({ hiddenItems: [] }));
+    await page.waitForTimeout(200);
+    ok('Popup "Show in the Export menu": unticked items leave the open chat\'s menu (and the empty separator goes)');
 
     /* ---------- fix 1: republish updates ---------- */
+    await openMenu(page);
     await page.click('.cx-item[data-id="publish-page"]'); // not connected yet → OAuth against the mock, then publish
     let t = await toast(page, 'Your site is updated');
     assert.equal(t.text, 'Your site is updated · Same URL, new version · link copied');
