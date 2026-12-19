@@ -18,13 +18,13 @@
   .wrap{max-width:none;padding:0}
   .head{padding:0 0 9pt;border-bottom:.75pt solid var(--border)}
   h1.title{font-size:18pt;margin:0 0 6pt}
-  .meta{font-size:8.5pt;margin:0;gap:3pt 8pt}.meta .pill{padding:1pt 7pt}.meta .pill svg{width:10pt;height:10pt}
+  .meta{font-size:8.5pt;margin:0;gap:3pt 8pt}.meta .pill{padding:1pt 7pt}.meta .pill svg,.meta .pill img{width:10pt;height:10pt}
   .meta .url{display:block;flex-basis:100%;word-break:break-all}
   .body,main{display:block;padding:0;max-width:none}
   .turn{display:block;position:relative;padding:9pt 0 9pt 25pt;border-bottom:.75pt solid var(--border)}
   .turn:last-child{border-bottom:0}
   .avatar{position:absolute;left:0;top:9pt;width:18pt;height:18pt;border-radius:5pt;font-size:7.5pt}
-  .avatar svg{width:11pt;height:11pt}
+  .avatar svg{width:11pt;height:11pt}.avatar img{width:12pt;height:12pt}
   .role{text-transform:none;letter-spacing:0;font-size:10pt;line-height:18pt;color:var(--fg);margin:0 0 4pt;break-after:avoid}
   .turn.user>.content{padding:0;background:none;border:0;border-radius:0}
   .turn.user .msg{background:var(--tint);border-radius:5pt;padding:7pt 9pt}
@@ -75,6 +75,7 @@ main{flex:999 1 560px;min-width:0;max-width:760px;display:flex;flex-direction:co
 .avatar{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
 .turn.user .avatar{background:var(--accent);color:#fff}
 .turn.assistant .avatar{background:var(--surface);border:1px solid var(--border);color:var(--fg)}
+.avatar img{width:22px;height:22px;border-radius:4px}.pill img{width:14px;height:14px;border-radius:3px}
 .turn>.content{flex:1;min-width:0}
 .turn.user>.content{padding:16px 20px;border-radius:12px;background:var(--tint);border:1px solid var(--border)}
 .role{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
@@ -149,6 +150,8 @@ ${PAPER}
     const date = new Date(conv.exportedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
     const words = CX.model.wordCount(conv);
     const srcName = conv.sourceName || conv.source;
+    // The site's own favicon when the content script could read it, else a sparkle.
+    const AI_ICON = /^data:image\/png;/.test(conv.icon || '') ? `<img src="${conv.icon}" alt="">` : ICON_SPARK;
 
     const toc = prompts.length
       ? `<aside aria-label="On this page"><h2>On this page</h2><ol>${prompts.map((m, i) => `<li><a href="#${m.id}">${i + 1}. ${esc(CX.model.blockToPlain(m.blocks[0] || { type: 'paragraph', inlines: [] }).slice(0, 60))}</a></li>`).join('')}</ol>
@@ -157,7 +160,7 @@ ${PAPER}
 
     const turns = msgs.map((m) => {
       const user = m.role === 'user';
-      return `<section class="turn ${m.role}" id="${m.id}"><span class="avatar" aria-hidden="true">${user ? (author ? esc(author.trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()) : ICON_USER) : ICON_SPARK}</span><div class="content"><div class="role">${user ? 'You' : srcName}</div><div class="msg">${m.blocks.map(block).join('\n')}</div></div></section>`;
+      return `<section class="turn ${m.role}" id="${m.id}"><span class="avatar" aria-hidden="true">${user ? (author ? esc(author.trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()) : ICON_USER) : AI_ICON}</span><div class="content"><div class="role">${user ? 'You' : srcName}</div><div class="msg">${m.blocks.map(block).join('\n')}</div></div></section>`;
     }).join('\n');
 
     const badgeHtml = badge ? `<a class="badge" href="${esc(badge.href)}" rel="noopener"><span class="dot">${ICON_ARROW}</span>${esc(badge.label)}</a>` : '';
@@ -186,7 +189,7 @@ ${chrome ? `<header class="top"><div class="wrap">
 </div></header>` : ''}
 ${includeMeta ? `<div class="wrap head" id="top">
   <h1 class="title">${esc(conv.title)}</h1>
-  <div class="meta"><span class="pill">${ICON_SPARK} ${esc(srcName)}</span><span>${conv.messages.length} messages</span><span>·</span><span>${esc(date)}</span>${conv.url ? `<span class="url">${esc(conv.url)}</span>` : ''}</div>
+  <div class="meta"><span class="pill">${AI_ICON} ${esc(srcName)}</span><span>${conv.messages.length} messages</span><span>·</span><span>${esc(date)}</span>${conv.url ? `<span class="url">${esc(conv.url)}</span>` : ''}</div>
   <p class="summary" style="margin:12px 0 0;color:var(--muted);max-width:720px">${esc(summary(conv))}</p>
 </div>` : ''}
 <div class="wrap body">${toc}<main>${turns}</main></div>

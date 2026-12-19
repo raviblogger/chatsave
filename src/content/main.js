@@ -144,8 +144,30 @@
     });
   }
 
+  // The site's own favicon as a 64px PNG data URL, so exports show the platform's icon beside its replies.
+  let iconP;
+  function siteIcon() {
+    return (iconP ??= (async () => {
+      const px = (l) => /\.svg(\?|$)/i.test(l.href) ? -1 : l.rel === 'apple-touch-icon' ? 180 : Math.max(0, ...(l.sizes?.value || '').split(/\s+/).map((s) => parseInt(s) || 16));
+      const links = [...document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]')].sort((a, b) => px(b) - px(a));
+      for (const href of [...links.map((l) => l.href), location.origin + '/favicon.ico']) {
+        try {
+          const r = await fetch(href, { credentials: 'omit' });
+          if (!r.ok) continue;
+          const bmp = await createImageBitmap(await r.blob());
+          const cv = new OffscreenCanvas(64, 64);
+          cv.getContext('2d').drawImage(bmp, 0, 0, 64, 64);
+          const blob = await cv.convertToBlob({ type: 'image/png' });
+          return await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(blob); });
+        } catch { /* cross-origin without CORS, SVG, or not an image: try the next one */ }
+      }
+      return null;
+    })());
+  }
+
   async function run(id, conv, o) {
     if (!conv.messages.length) return CX.ui.toast(CX.t('t_empty'), 'error');
+    if (['pdf', 'preview', 'html', 'publish-page'].includes(id)) conv.icon ??= await siteIcon();
     const name = (ext) => CX.filename(conv, ext, o.filenamePattern);
     try {
       switch (id) {

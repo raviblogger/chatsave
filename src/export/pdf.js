@@ -82,6 +82,11 @@
     return { text: clean(out.text.join('\n')), mono: clean(out.mono.join('\n')) };
   }
 
+  // Same icons as the preview: person on indigo for you; the site's favicon (or a sparkle) for the AI.
+  const AV_USER = `<svg width="13" height="13" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="${C.accent}"/><g transform="translate(5.5 5.5) scale(0.54)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></svg>`;
+  const AV_AI = `<svg width="13" height="13" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="${C.tint}" stroke="${C.border}"/><g transform="translate(5.5 5.5) scale(0.54)" fill="none" stroke="${C.fg}" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></g></svg>`;
+  const avatar = (user, icon) => user ? { width: 14, svg: AV_USER } : /^data:image\/png;/.test(icon || '') ? { width: 14, image: icon, fit: [13, 13] } : { width: 14, svg: AV_AI };
+
   function docDefinition(conv, opts) {
     const msgs = conv.messages.filter((m) => opts.includePrompts !== false || m.role !== 'user');
     const src = conv.sourceName || conv.source;
@@ -101,7 +106,7 @@
         unbreakable: false, margin: [0, 9, 0, 0],
         stack: [
           { columns: [
-            { width: 14, canvas: [{ type: 'rect', x: 0, y: 0, w: 13, h: 13, r: 3.5, color: user ? C.accent : C.border, lineColor: user ? C.accent : C.border, lineWidth: 0.6 }] },
+            avatar(user, conv.icon),
             { width: '*', text: user ? 'You' : clean(src), bold: true, fontSize: 9.5, margin: [5, 1, 0, 0] }
           ], margin: [0, 0, 0, 4] },
           user
