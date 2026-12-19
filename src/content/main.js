@@ -4,7 +4,7 @@
   const S = CX.selectors, SEL = S.current();
   if (!SEL) return;
 
-  const settings = { includePrompts: true, theme: 'light', filenamePattern: '{title} - {date}', author: '', hiddenItems: [] };
+  const settings = { includePrompts: true, theme: 'light', filenamePattern: '{title} - {date}', author: '', hiddenItems: [], wholeChat: false };
   chrome.storage.sync.get(settings).then((v) => Object.assign(settings, v));
   chrome.storage.onChanged.addListener((ch, area) => { if (area === 'sync') for (const k in ch) if (k in settings) settings[k] = ch[k].newValue; });
 
@@ -137,9 +137,9 @@
     const last = conv.messages[conv.messages.length - 1];
     const hasCode = !!(last && CX.model.firstHtmlCode(last));
     const update = (await chrome.runtime.sendMessage({ type: 'fylo.site', chat: conv.url }).catch(() => null))?.update || null;
-    CX.ui.menu(btn, { scope, hasCode, update, hidden: settings.hiddenItems, site: SEL.name, includePrompts: settings.includePrompts }, async (id, o) => {
+    CX.ui.menu(btn, { scope, hasCode, update, hidden: settings.hiddenItems, site: SEL.name, includePrompts: settings.includePrompts, wholeChat: settings.wholeChat }, async (id, o) => {
       let full = conv;
-      if (scope === 'chat') { await CX.parser.loadAll(); full = CX.parser.conversation(); }
+      if (scope === 'chat' || o.wholeChat) { await CX.parser.loadAll(); full = CX.parser.conversation(); }
       run(id, full, { ...settings, ...o });
     });
   }

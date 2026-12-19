@@ -16,6 +16,8 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const FAVICON = 'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAs0lEQVR4Xu2X3Q2AIBCD0WUcyVGcwVEcyWk0PkAE7qD8HJJIn6U9vpIgSv1dUw6Ac1svbt2yH0me8Meh0JJhZoRATvgjZF2QAGKAiquGJVAzPESDHKB2uBblC50BSXkDSO2eo2ANIB1ODdFfBa1lCLTC79YwKhgEBgFDIPVPplQ6b1RgEWhVwzvHq0B6CNe/zzMgRYHyZQnUHoLzgx4mJVd1bCPQGYiZlLyMIAKuar4NP9cNVwpENsCk8M4AAAAASUVORK5CYII='; // 32px orange dot
 const PAGE_HTML = '<!DOCTYPE html><html><head><title>Coffee page</title></head><body><h1>Coffee &amp; Co</h1></body></html>';
 const CHAT = `<!DOCTYPE html><html><head><title>Coffee page - Claude</title><link rel="icon" href="/images/icon-32.png" sizes="32x32"></head><body><main>
+<div data-test-render-count="0"><div data-testid="user-message"><p>Hi, I run a café.</p></div></div>
+<div data-test-render-count="0"><div class="font-claude-response"><div class="standard-markdown"><p>Nice! How can I help with the café?</p></div></div></div>
 <div data-test-render-count="1"><div data-testid="user-message"><p>Make me a landing page for my café, one HTML file.</p></div></div>
 <div data-test-render-count="2"><div class="font-claude-response">
   <div class="standard-markdown"><p>Here is your landing page for the café.</p>
@@ -254,6 +256,26 @@ async function toast(page, text) {
     assert.equal(imgs.length, 1, 'favicon embedded once: ' + imgs.join(' | '));
     await toast(page, 'Saved as PDF');
     ok('Menu "Save as PDF" downloads a real PDF (pdfmake): title, messages, "Exported with ChatSave", page numbers, the site\'s own favicon beside the AI');
+
+    /* "Export whole chat" in the reply's menu: the preview then holds every turn, and the choice is remembered. */
+    await openMenu(page);
+    assert.equal(await page.textContent('.cx-menu-head'), 'Export this reply · Claude');
+    await page.check('[data-opt="wholeChat"]');
+    assert.equal(await page.textContent('.cx-menu-head'), 'Export whole chat · Claude');
+    const wholeP = ctx.waitForEvent('page', { predicate: (p) => p.url().includes('/src/print/print.html'), timeout: 15000 });
+    await page.click('.cx-preview');
+    const whole = await wholeP;
+    await whole.waitForFunction(() => document.getElementById('count')?.textContent === '4 messages', null, { timeout: 15000 });
+    await whole.close();
+    await openMenu(page);
+    assert(await page.isChecked('[data-opt="wholeChat"]'), 'remembered');
+    await page.uncheck('[data-opt="wholeChat"]');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('.cx-menu'));
+    await openMenu(page);
+    assert(!(await page.isChecked('[data-opt="wholeChat"]')), 'untick remembered too');
+    await page.keyboard.press('Escape');
+    ok('Reply menu "Export whole chat": all 4 messages, not just this reply; the tick is remembered');
 
     /* Menu "Open full preview": its own button below the items. */
     await openMenu(page);

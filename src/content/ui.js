@@ -57,14 +57,16 @@
       /* Items the user chose in the popup (Show in the Export menu), minus a separator with nothing on one side. */
       const items = ITEMS.filter((it) => (!it.when || ctx[it.when]) && !(ctx.hidden || []).includes(it.id))
         .filter((it, i, a) => !it.sep || (i > 0 && i < a.length - 1));
-      m.innerHTML = `<div class="cx-menu-head">${ctx.scope === 'chat' ? t('m_head_chat') : t('m_head_reply')}${ctx.site ? ` · ${ctx.site}` : ''}</div>` +
+      const head = (whole) => (whole ? t('m_head_chat') : t('m_head_reply')) + (ctx.site ? ` · ${ctx.site}` : '');
+      m.innerHTML = `<div class="cx-menu-head">${head(ctx.scope === 'chat' || ctx.wholeChat)}</div>` +
         items.map((it) => it.sep
           ? '<div class="cx-sep"></div>'
           : `<button type="button" role="menuitem" class="cx-item" data-id="${it.id}">${it.icon}${ctx.update?.[it.id] ? `<span data-pub="${it.label}">${UPDATE_LABEL[it.id]}</span>` : `<span>${it.label}</span>`}${it.fylo ? `<i class="cx-fylo" title="Fylo.Host">${FYLO_MARK}</i>` : ''}</button>`).join('') +
         `<button type="button" class="cx-preview" data-id="preview">${t('pv_open')}<span aria-hidden="true">→</span></button>` +
-        `<div class="cx-menu-foot"><label><input type="checkbox" data-opt="includePrompts" ${ctx.includePrompts ? 'checked' : ''}> ${t('m_prompts')}</label>` +
+        `<div class="cx-menu-foot">${ctx.scope === 'chat' ? '' : `<label><input type="checkbox" data-opt="wholeChat" ${ctx.wholeChat ? 'checked' : ''}> ${t('m_head_chat')}</label>`}<label><input type="checkbox" data-opt="includePrompts" ${ctx.includePrompts ? 'checked' : ''}> ${t('m_prompts')}</label>` +
         (items.some((it) => ctx.update?.[it.id]) ? `<label><input type="checkbox" data-opt="asNew"> ${t('m_asnew')}</label>` : '') + '</div>';
       m.addEventListener('change', (e) => { // "Publish as a new site" turns the Update items back into Publish
+        if (e.target.dataset.opt === 'wholeChat') { m.querySelector('.cx-menu-head').textContent = head(e.target.checked); chrome.storage.sync.set({ wholeChat: e.target.checked }); }
         if (e.target.dataset.opt === 'asNew') for (const s of m.querySelectorAll('[data-pub]')) s.textContent = e.target.checked ? s.dataset.pub : UPDATE_LABEL[s.closest('.cx-item').dataset.id];
       });
       m.addEventListener('click', (e) => {
@@ -73,7 +75,8 @@
         const includePrompts = m.querySelector('[data-opt="includePrompts"]').checked;
         const asNew = !!m.querySelector('[data-opt="asNew"]')?.checked;
         closeMenu();
-        onPick(it.dataset.id, { includePrompts, asNew });
+        const wholeChat = !!m.querySelector('[data-opt="wholeChat"]')?.checked;
+        onPick(it.dataset.id, { includePrompts, asNew, wholeChat });
       });
       document.body.appendChild(m);
       const r = anchor.getBoundingClientRect();
