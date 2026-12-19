@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "AI ಸಂದೇಶಗಳು"
  },
+ "t_saved_pdf": {
+  "message": "PDF ಆಗಿ ಉಳಿಸಲಾಗಿದೆ"
+ },
  "dir": {
   "message": "ltr"
  }

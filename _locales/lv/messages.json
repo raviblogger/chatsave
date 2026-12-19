@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "MI ziņojumi"
  },
+ "t_saved_pdf": {
+  "message": "Saglabāts kā PDF"
+ },
  "dir": {
   "message": "ltr"
  }

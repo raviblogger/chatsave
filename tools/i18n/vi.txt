@@ -125,3 +125,4 @@ pv_include=Bao gồm
 pv_meta=Tiêu đề và thông tin
 pv_yours=Tin nhắn của bạn
 pv_ai=Tin nhắn AI
+t_saved_pdf=Đã lưu dạng PDF

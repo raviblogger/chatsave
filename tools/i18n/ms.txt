@@ -125,3 +125,4 @@ pv_include=Sertakan
 pv_meta=Tajuk & metadata
 pv_yours=Mesej anda
 pv_ai=Mesej AI
+t_saved_pdf=Disimpan sebagai PDF

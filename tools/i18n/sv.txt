@@ -125,3 +125,4 @@ pv_include=Ta med
 pv_meta=Titel och metadata
 pv_yours=Dina meddelanden
 pv_ai=AI-meddelanden
+t_saved_pdf=Sparad som PDF

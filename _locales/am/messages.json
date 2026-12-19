@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "የAI መልዕክቶች"
  },
+ "t_saved_pdf": {
+  "message": "እንደ PDF ተቀምጧል"
+ },
  "dir": {
   "message": "ltr"
  }

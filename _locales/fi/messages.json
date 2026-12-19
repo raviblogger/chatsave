@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "Tekoälyn viestit"
  },
+ "t_saved_pdf": {
+  "message": "Tallennettu PDF:nä"
+ },
  "dir": {
   "message": "ltr"
  }

@@ -125,3 +125,4 @@ pv_include=చేర్చండి
 pv_meta=శీర్షిక మరియు వివరాలు
 pv_yours=మీ సందేశాలు
 pv_ai=AI సందేశాలు
+t_saved_pdf=PDF‌గా సేవ్ అయింది

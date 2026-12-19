@@ -125,3 +125,4 @@ pv_include=Uwzględnij
 pv_meta=Tytuł i metadane
 pv_yours=Twoje wiadomości
 pv_ai=Wiadomości AI
+t_saved_pdf=Zapisano jako PDF

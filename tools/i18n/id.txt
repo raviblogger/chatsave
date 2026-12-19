@@ -125,3 +125,4 @@ pv_include=Sertakan
 pv_meta=Judul & metadata
 pv_yours=Pesan Anda
 pv_ai=Pesan AI
+t_saved_pdf=Disimpan sebagai PDF

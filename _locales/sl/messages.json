@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "Sporočila UI"
  },
+ "t_saved_pdf": {
+  "message": "Shranjeno kot PDF"
+ },
  "dir": {
   "message": "ltr"
  }

@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "AI 메시지"
  },
+ "t_saved_pdf": {
+  "message": "PDF로 저장했습니다"
+ },
  "dir": {
   "message": "ltr"
  }

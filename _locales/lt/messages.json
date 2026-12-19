@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "DI žinutės"
  },
+ "t_saved_pdf": {
+  "message": "Išsaugota kaip PDF"
+ },
  "dir": {
   "message": "ltr"
  }

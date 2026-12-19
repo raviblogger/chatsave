@@ -125,3 +125,4 @@ pv_include=Uključi
 pv_meta=Naslov i metapodaci
 pv_yours=Vaše poruke
 pv_ai=AI poruke
+t_saved_pdf=Spremljeno kao PDF

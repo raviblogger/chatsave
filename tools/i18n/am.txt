@@ -125,3 +125,4 @@ pv_include=አካትት
 pv_meta=ርዕስ እና መረጃ
 pv_yours=የእርስዎ መልዕክቶች
 pv_ai=የAI መልዕክቶች
+t_saved_pdf=እንደ PDF ተቀምጧል

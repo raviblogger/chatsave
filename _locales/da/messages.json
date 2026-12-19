@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "AI-beskeder"
  },
+ "t_saved_pdf": {
+  "message": "Gemt som PDF"
+ },
  "dir": {
   "message": "ltr"
  }

@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "Mesej AI"
  },
+ "t_saved_pdf": {
+  "message": "Disimpan sebagai PDF"
+ },
  "dir": {
   "message": "ltr"
  }

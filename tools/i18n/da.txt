@@ -125,3 +125,4 @@ pv_include=Medtag
 pv_meta=Titel og metadata
 pv_yours=Dine beskeder
 pv_ai=AI-beskeder
+t_saved_pdf=Gemt som PDF

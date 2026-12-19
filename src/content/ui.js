@@ -61,13 +61,14 @@
         items.map((it) => it.sep
           ? '<div class="cx-sep"></div>'
           : `<button type="button" role="menuitem" class="cx-item" data-id="${it.id}">${it.icon}${ctx.update?.[it.id] ? `<span data-pub="${it.label}">${UPDATE_LABEL[it.id]}</span>` : `<span>${it.label}</span>`}${it.fylo ? `<i class="cx-fylo" title="Fylo.Host">${FYLO_MARK}</i>` : ''}</button>`).join('') +
+        `<button type="button" class="cx-preview" data-id="preview">${t('pv_open')}<span aria-hidden="true">→</span></button>` +
         `<div class="cx-menu-foot"><label><input type="checkbox" data-opt="includePrompts" ${ctx.includePrompts ? 'checked' : ''}> ${t('m_prompts')}</label>` +
         (items.some((it) => ctx.update?.[it.id]) ? `<label><input type="checkbox" data-opt="asNew"> ${t('m_asnew')}</label>` : '') + '</div>';
       m.addEventListener('change', (e) => { // "Publish as a new site" turns the Update items back into Publish
         if (e.target.dataset.opt === 'asNew') for (const s of m.querySelectorAll('[data-pub]')) s.textContent = e.target.checked ? s.dataset.pub : UPDATE_LABEL[s.closest('.cx-item').dataset.id];
       });
       m.addEventListener('click', (e) => {
-        const it = e.target.closest('.cx-item');
+        const it = e.target.closest('.cx-item, .cx-preview');
         if (!it) return;
         const includePrompts = m.querySelector('[data-opt="includePrompts"]').checked;
         const asNew = !!m.querySelector('[data-opt="asNew"]')?.checked;

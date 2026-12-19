@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "AI செய்திகள்"
  },
+ "t_saved_pdf": {
+  "message": "PDF ஆகச் சேமிக்கப்பட்டது"
+ },
  "dir": {
   "message": "ltr"
  }

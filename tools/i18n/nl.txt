@@ -125,3 +125,4 @@ pv_include=Opnemen
 pv_meta=Titel en metadata
 pv_yours=Jouw berichten
 pv_ai=AI-berichten
+t_saved_pdf=Opgeslagen als PDF

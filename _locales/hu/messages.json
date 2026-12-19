@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "AI-üzenetek"
  },
+ "t_saved_pdf": {
+  "message": "Mentve PDF-ként"
+ },
  "dir": {
   "message": "ltr"
  }

@@ -68,6 +68,7 @@
         "src/export/text.js",
         "src/export/json.js",
         "src/export/html.js",
+        "src/export/pdf.js",
         "src/export/docx.js",
         "src/export/download.js",
         "src/content/parser.js",
@@ -83,7 +84,9 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "src/print/print.html"
+        "src/print/print.html",
+        "lib/pdfmake.min.js",
+        "lib/pdf-fonts.js"
       ],
       "matches": [
         "https://aistudio.google.com/*",

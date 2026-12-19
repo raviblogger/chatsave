@@ -125,3 +125,4 @@ pv_include=Include
 pv_meta=Titlu și metadate
 pv_yours=Mesajele tale
 pv_ai=Mesajele IA
+t_saved_pdf=Salvat ca PDF

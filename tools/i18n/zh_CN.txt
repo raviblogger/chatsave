@@ -125,3 +125,4 @@ pv_include=包含
 pv_meta=标题和信息
 pv_yours=你的消息
 pv_ai=AI 消息
+t_saved_pdf=已保存为 PDF

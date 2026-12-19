@@ -125,3 +125,4 @@ pv_include=Ta med
 pv_meta=Tittel og metadata
 pv_yours=Meldingene dine
 pv_ai=AI-meldinger
+t_saved_pdf=Lagret som PDF

@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "Μηνύματα AI"
  },
+ "t_saved_pdf": {
+  "message": "Αποθηκεύτηκε ως PDF"
+ },
  "dir": {
   "message": "ltr"
  }

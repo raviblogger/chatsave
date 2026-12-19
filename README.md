@@ -31,7 +31,10 @@ src/content/main.js         Wiring: observe DOM, run exports, call background
 src/export/{inline,markdown,text,json,html,docx,download}.js   docx.js = OOXML + tiny ZIP writer, no library
 src/bg/notion.js            Notion sync (model → Notion blocks, batched appends)
 src/bg/service-worker.js    Fylo OAuth 2.1 (PKCE + dynamic registration), publish API, print tab
-src/print/print.{html,css,js}  Full preview page: the chat as it prints, Download buttons, Include switches; PDF prints from here
+src/export/pdf.js           PDF built in the page with pdfmake (no print window)
+src/print/print.{html,css,js}  Full preview page: the chat as it prints, Download buttons, Include switches
+lib/pdfmake.min.js          pdfmake 0.2.23 (MIT, see lib/pdfmake.LICENSE), loaded only when a PDF is made
+lib/pdf-fonts.js            Fonts for it: Roboto (Apache-2.0) with symbols from DejaVu Sans, DejaVu Sans Mono subset (Bitstream Vera licence, see lib/dejavu.LICENSE)
 src/popup/popup.{html,css,js}
 src/welcome/welcome.{html,css}  Guide page, opened once on install
 src/shared/i18n.js          Fills extension pages from _locales
@@ -58,7 +61,7 @@ All text the extension shows (menu, messages, popup, guide page, store name and 
 | Copy as Markdown | client | clipboard |
 | Word | client | Real `.docx` (OOXML written in JS, store-only ZIP). Title, headings, lists with restart numbering, code with shading, tables, hyperlinks. Verified with python-docx and LibreOffice. |
 | Sync to Notion | Notion API | Internal-integration token pasted in the popup; pick a parent page. Headings, lists, code (with language), quotes, tables, images (external), dividers. Batched 100 blocks per request. |
-| PDF | client | Opens the full preview with the print window on top; user picks "Save as PDF". A4, compact layout; page margin boxes (Chrome 131+) give the "Exported with ChatSave · n / N" footer and stop Chrome's own date/title/URL lines. No server. |
+| PDF | client | Built in the page with pdfmake and downloaded straight away: A4, compact layout, dark code blocks, "Exported with ChatSave · n / N" footer. Emoji are dropped. Chats with text the bundled fonts can't draw (Chinese, Japanese, Korean, Arabic, Indic scripts…) open the full preview with the print window instead, where Chrome's own fonts draw them. Linked images print as their alt text. No server. |
 | HTML | client | Self-contained share page (same design as the Fylo publish). |
 | Text / JSON | client | JSON includes the full block model. |
 | Publish as web page | Fylo | Chat → `index.html` → `POST /api/v1/sites`. Re-publishing the same chat does `PUT /api/v1/sites/:id` so the URL stays (menu reads **Update web page**; **Publish as a new site** skips it). Chats are remembered in `fylo.sites` by a SHA-256 of origin + path, never the raw URL. With AI Safe Mode on, the PUT returns 202 and the toast says the change waits for approval. |
@@ -112,5 +115,4 @@ Open DevTools on a chat, inspect a reply, and add the new stable attribute (`dat
 2. Artifact code capture: open the artifact's code view or hook its Copy button to include the real source.
 3. Message selection UI (checkboxes + Shift-click range) for partial exports.
 4. ChatGPT parser, then Gemini — each as its own store listing sharing this codebase.
-5. Optional direct PDF download (no print window) later if the print step proves to be friction.
-6. Firefox build (MV3 with `browser_specific_settings`), Edge Add-ons listing.
+5. Firefox build (MV3 with `browser_specific_settings`), Edge Add-ons listing.

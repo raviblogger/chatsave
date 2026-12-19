@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "Tehisaru sõnumid"
  },
+ "t_saved_pdf": {
+  "message": "Salvestatud PDF-ina"
+ },
  "dir": {
   "message": "ltr"
  }

@@ -129,3 +129,4 @@ pv_include=Include
 pv_meta=Title & metadata
 pv_yours=Your messages
 pv_ai=AI messages
+t_saved_pdf=Saved as PDF

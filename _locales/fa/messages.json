@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "پیام‌های هوش مصنوعی"
  },
+ "t_saved_pdf": {
+  "message": "به‌صورت PDF ذخیره شد"
+ },
  "dir": {
   "message": "rtl"
  }

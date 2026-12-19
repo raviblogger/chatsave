@@ -125,3 +125,4 @@ pv_include=含める項目
 pv_meta=タイトルと情報
 pv_yours=自分のメッセージ
 pv_ai=AIのメッセージ
+t_saved_pdf=PDFで保存しました

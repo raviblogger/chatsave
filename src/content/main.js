@@ -161,7 +161,11 @@
           return CX.ui.toast(CX.t('t_notion_saved', [String(r.blocks)]), 'success', { href: r.url, label: CX.t('t_open') });
         }
         case 'html': await CX.download(name('html'), CX.exportHtml(conv, { ...o, noindex: false })); return CX.ui.toast(CX.t('t_saved_html'), 'success');
-        case 'pdf': case 'preview': { // PDF opens the preview page with the print window on top
+        case 'pdf': {
+          const blob = await CX.exportPdf(conv, o);
+          if (blob) { await CX.download(name('pdf'), blob); return CX.ui.toast(CX.t('t_saved_pdf'), 'success'); }
+        } // falls through: text the PDF fonts can't draw (CJK, Arabic, Indic…) prints from the preview page instead
+        case 'preview': {
           const r = await chrome.runtime.sendMessage({ type: 'preview', conv, opts: o, print: id === 'pdf' });
           if (!r?.ok) throw new Error(r?.error || CX.t('t_print_fail'));
           return id === 'pdf' && CX.ui.toast(CX.t('t_pdf_hint'));

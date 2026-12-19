@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "AI মেসেজ"
  },
+ "t_saved_pdf": {
+  "message": "PDF হিসেবে সেভ হয়েছে"
+ },
  "dir": {
   "message": "ltr"
  }

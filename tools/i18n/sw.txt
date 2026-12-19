@@ -125,3 +125,4 @@ pv_include=Jumuisha
 pv_meta=Kichwa na maelezo
 pv_yours=Ujumbe wako
 pv_ai=Ujumbe wa AI
+t_saved_pdf=Imehifadhiwa kama PDF

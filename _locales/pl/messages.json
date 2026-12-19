@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "Wiadomości AI"
  },
+ "t_saved_pdf": {
+  "message": "Zapisano jako PDF"
+ },
  "dir": {
   "message": "ltr"
  }

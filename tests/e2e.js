@@ -40,7 +40,7 @@ document.querySelector('[aria-label="Preview"]').onclick = () => { body.innerHTM
 
 function buildTestCopy(base) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cs-ext-'));
-  for (const f of ['manifest.json', '_locales', 'icons', 'src']) fs.cpSync(path.join(SRC, f), path.join(dir, f), { recursive: true });
+  for (const f of ['manifest.json', '_locales', 'icons', 'lib', 'src']) fs.cpSync(path.join(SRC, f), path.join(dir, f), { recursive: true });
   const sw = path.join(dir, 'src/bg/service-worker.js');
   const code = fs.readFileSync(sw, 'utf8');
   assert(code.includes("const FYLO = 'https://fylo.host';"));
@@ -234,9 +234,26 @@ async function toast(page, text) {
     ok('ChatGPT: Publish pill first in the code block toolbar; from Preview it reads the code, publishes it, flips back');
 
     /* ---------- full preview page + PDF layout ---------- */
-    await gpt.close(); // only the Claude chat tab has a content script left to answer
+    await gpt.close();
+    await page.bringToFront();
+    /* Menu "Save as PDF": a real PDF file straight from pdfmake, no print window. */
+    await openMenu(page);
+    const pdfDl = page.waitForEvent('download', { timeout: 30000 });
+    await page.click('.cx-item[data-id="pdf"]');
+    const pdfFile = await (await pdfDl).path();
+    assert.equal(fs.readFileSync(pdfFile).subarray(0, 5).toString(), '%PDF-');
+    const pdfText = execFileSync('pdftotext', ['-layout', pdfFile, '-']).toString();
+    assert(/Coffee page/.test(pdfText) && /Make me a landing page/.test(pdfText) && /Exported with ChatSave/.test(pdfText) && /1 ?\/ ?1/.test(pdfText), pdfText);
+    assert((await (await pdfDl).suggestedFilename()).endsWith('.pdf'));
+    await toast(page, 'Saved as PDF');
+    ok('Menu "Save as PDF" downloads a real PDF (pdfmake): title, messages, "Exported with ChatSave", page numbers');
+
+    /* Menu "Open full preview": its own button below the items. */
+    await openMenu(page);
+    assert.deepEqual(await page.$$eval('.cx-menu > *', (els) => els.slice(-3).map((e) => e.className)), ['cx-item', 'cx-preview', 'cx-menu-foot']);
+    await page.screenshot({ path: `${SHOTS}/6-menu-preview-btn.png` });
     const pvP = ctx.waitForEvent('page', { predicate: (p) => p.url().includes('/src/print/print.html'), timeout: 15000 });
-    await sw.evaluate(async () => { for (const t of await chrome.tabs.query({})) chrome.tabs.sendMessage(t.id, { type: 'export', id: 'preview', opts: {} }).catch(() => {}); });
+    await page.click('.cx-preview');
     const pv = await pvP;
     pv.on('pageerror', (e) => errors.push('preview: ' + e.message));
     await pv.waitForFunction(() => document.getElementById('f').contentDocument?.querySelector('.turn'));
@@ -256,7 +273,19 @@ async function toast(page, text) {
     await pv.click('[data-f="md"]');
     const md = fs.readFileSync(await (await dl).path(), 'utf8');
     assert(md.includes('## Claude') && !md.includes('## You') && !md.includes('Exported from'), md.slice(0, 200));
-    ok('Full preview: opens from the export path, Include switches re-render it, Markdown download follows them');
+    const pvPdf = pv.waitForEvent('download', { timeout: 30000 });
+    await pv.click('[data-f="pdf"]');
+    const pvPdfText = execFileSync('pdftotext', [await (await pvPdf).path(), '-']).toString();
+    assert(/Claude/.test(pvPdfText) && !/Make me a landing page/.test(pvPdfText), 'preview PDF follows the switches');
+    /* Fonts: emoji are dropped and still make a PDF; Japanese has no glyphs in the bundled fonts, so null = print window. */
+    const kinds = await pv.evaluate(async () => {
+      const mk = (v) => ({ title: 'T', source: 'claude', exportedAt: new Date().toISOString(), messages: [{ id: 'a', role: 'assistant', blocks: [{ type: 'paragraph', inlines: [{ v }] }] }] });
+      const a = await CX.exportPdf(mk('Done ✅ 🎉 café – “quotes” → arrows'), {});
+      const b = await CX.exportPdf(mk('こんにちは'), {});
+      return [a && a.type, b];
+    });
+    assert.deepEqual(kinds, ['application/pdf', null]);
+    ok('Full preview: menu button opens it, Include switches re-render it, Markdown and PDF downloads follow them; emoji dropped, Japanese goes to the print window');
 
     /* Real PDF with Chrome's own header/footer turned on: ours replace them; long code starts on page 1. */
     const longConv = { title: 'Write HTML Heading', source: 'chatgpt', sourceName: 'ChatGPT', url: 'https://chatgpt.com/c/abc', exportedAt: new Date().toISOString(), messages: [

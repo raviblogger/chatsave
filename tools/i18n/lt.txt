@@ -125,3 +125,4 @@ pv_include=Įtraukti
 pv_meta=Pavadinimas ir metaduomenys
 pv_yours=Jūsų žinutės
 pv_ai=DI žinutės
+t_saved_pdf=Išsaugota kaip PDF

@@ -125,3 +125,4 @@ pv_include=Einbeziehen
 pv_meta=Titel & Metadaten
 pv_yours=Deine Nachrichten
 pv_ai=KI-Nachrichten
+t_saved_pdf=Als PDF gespeichert

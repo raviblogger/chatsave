@@ -1,5 +1,5 @@
 /* ChatSave — full preview: the chat as it will print, with downloads and Include switches.
-   Opened with ?print=1 from "Save as PDF", which also opens the print window. */
+   Opened with ?print=1 when a PDF needs the print window (scripts the PDF fonts can't draw). */
 (async () => {
   const $ = (s) => document.querySelector(s);
   const q = new URLSearchParams(location.search);
@@ -31,7 +31,12 @@
 
   const name = (ext) => CX.filename(conv, ext, opts.filenamePattern);
   const run = {
-    pdf: () => { f.contentWindow.focus(); f.contentWindow.print(); },
+    print: () => { f.contentWindow.focus(); f.contentWindow.print(); },
+    pdf: async () => {
+      const blob = await CX.exportPdf(view(), o());
+      if (blob) return CX.download(name('pdf'), blob);
+      run.print(); // text the PDF fonts can't draw: Chrome's print window has every font
+    },
     docx: () => CX.download(name('docx'), CX.exportDocx(view(), o())),
     md: () => CX.download(name('md'), CX.exportMarkdown(view(), o())),
     txt: () => CX.download(name('txt'), CX.exportText(view(), o())),
@@ -41,5 +46,5 @@
   for (const b of document.querySelectorAll('[data-f]')) b.addEventListener('click', () => run[b.dataset.f]());
 
   await render();
-  if (q.get('print')) setTimeout(run.pdf, 300);
+  if (q.get('print')) setTimeout(run.print, 300);
 })();

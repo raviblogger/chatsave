@@ -125,3 +125,4 @@ pv_include=Incluir
 pv_meta=Título e metadados
 pv_yours=As suas mensagens
 pv_ai=Mensagens da IA
+t_saved_pdf=Guardado como PDF

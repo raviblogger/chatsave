@@ -125,3 +125,4 @@ pv_include=Dahil et
 pv_meta=Başlık ve bilgiler
 pv_yours=Mesajlarınız
 pv_ai=YZ mesajları
+t_saved_pdf=PDF olarak kaydedildi

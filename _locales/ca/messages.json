@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "Missatges de l'IA"
  },
+ "t_saved_pdf": {
+  "message": "Desat com a PDF"
+ },
  "dir": {
   "message": "ltr"
  }

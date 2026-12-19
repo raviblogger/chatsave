@@ -125,3 +125,4 @@ pv_include=Isama
 pv_meta=Pamagat at metadata
 pv_yours=Mga mensahe mo
 pv_ai=Mga mensahe ng AI
+t_saved_pdf=Na-save bilang PDF

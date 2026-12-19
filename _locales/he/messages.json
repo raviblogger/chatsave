@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "הודעות AI"
  },
+ "t_saved_pdf": {
+  "message": "נשמר כ-PDF"
+ },
  "dir": {
   "message": "rtl"
  }

@@ -125,3 +125,4 @@ pv_include=Iekļaut
 pv_meta=Nosaukums un metadati
 pv_yours=Jūsu ziņojumi
 pv_ai=MI ziņojumi
+t_saved_pdf=Saglabāts kā PDF

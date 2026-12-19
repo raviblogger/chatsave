@@ -125,3 +125,4 @@ pv_include=Zahrnúť
 pv_meta=Názov a metadáta
 pv_yours=Vaše správy
 pv_ai=Správy AI
+t_saved_pdf=Uložené ako PDF

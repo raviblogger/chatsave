@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "Správy AI"
  },
+ "t_saved_pdf": {
+  "message": "Uložené ako PDF"
+ },
  "dir": {
   "message": "ltr"
  }

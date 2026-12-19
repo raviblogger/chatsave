@@ -125,3 +125,4 @@ pv_include=Inclou
 pv_meta=Títol i metadades
 pv_yours=Els teus missatges
 pv_ai=Missatges de l'IA
+t_saved_pdf=Desat com a PDF

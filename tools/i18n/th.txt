@@ -125,3 +125,4 @@ pv_include=รวม
 pv_meta=ชื่อเรื่องและข้อมูล
 pv_yours=ข้อความของคุณ
 pv_ai=ข้อความของ AI
+t_saved_pdf=บันทึกเป็น PDF แล้ว

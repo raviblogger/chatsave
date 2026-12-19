@@ -125,3 +125,4 @@ pv_include=Sisällytä
 pv_meta=Otsikko ja tiedot
 pv_yours=Omat viestisi
 pv_ai=Tekoälyn viestit
+t_saved_pdf=Tallennettu PDF:nä

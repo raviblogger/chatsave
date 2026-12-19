@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "Mga mensahe ng AI"
  },
+ "t_saved_pdf": {
+  "message": "Na-save bilang PDF"
+ },
  "dir": {
   "message": "ltr"
  }

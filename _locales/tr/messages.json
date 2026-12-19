@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "YZ mesajları"
  },
+ "t_saved_pdf": {
+  "message": "PDF olarak kaydedildi"
+ },
  "dir": {
   "message": "ltr"
  }

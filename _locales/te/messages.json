@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "AI సందేశాలు"
  },
+ "t_saved_pdf": {
+  "message": "PDF‌గా సేవ్ అయింది"
+ },
  "dir": {
   "message": "ltr"
  }

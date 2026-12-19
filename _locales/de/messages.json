@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "KI-Nachrichten"
  },
+ "t_saved_pdf": {
+  "message": "Als PDF gespeichert"
+ },
  "dir": {
   "message": "ltr"
  }

@@ -125,3 +125,4 @@ pv_include=Belefoglalás
 pv_meta=Cím és metaadatok
 pv_yours=Saját üzenetek
 pv_ai=AI-üzenetek
+t_saved_pdf=Mentve PDF-ként

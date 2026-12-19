@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "رسائل الذكاء الاصطناعي"
  },
+ "t_saved_pdf": {
+  "message": "تم الحفظ بتنسيق PDF"
+ },
  "dir": {
   "message": "rtl"
  }

@@ -125,3 +125,4 @@ pv_include=לכלול
 pv_meta=כותרת ופרטים
 pv_yours=ההודעות שלכם
 pv_ai=הודעות AI
+t_saved_pdf=נשמר כ-PDF

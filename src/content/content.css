@@ -49,3 +49,6 @@
 .cx-veil{position:fixed;inset:0;z-index:2147482999;background:rgba(20,20,22,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;animation:cx-in .12s ease-out}
 .cx-veil-box{padding:12px 18px;border-radius:12px;background:#1A1A1E;color:#fff;font:500 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.3)}
 @media (prefers-reduced-motion:reduce){.cx-veil{animation:none}}
+.cx-preview{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 8px);height:38px;margin:6px 4px 2px;border:0;border-radius:9px;background:#4F46E5;color:#fff;font:600 13.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.cx-preview:hover,.cx-preview:focus-visible{background:#4338CA;outline:none}
+.cx-menu[dir="rtl"] .cx-preview span{transform:scaleX(-1)}

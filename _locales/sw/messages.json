@@ -392,6 +392,9 @@
  "pv_ai": {
   "message": "Ujumbe wa AI"
  },
+ "t_saved_pdf": {
+  "message": "Imehifadhiwa kama PDF"
+ },
  "dir": {
   "message": "ltr"
  }

@@ -125,3 +125,4 @@ pv_include=অন্তর্ভুক্ত করুন
 pv_meta=শিরোনাম ও তথ্য
 pv_yours=আপনার মেসেজ
 pv_ai=AI মেসেজ
+t_saved_pdf=PDF হিসেবে সেভ হয়েছে

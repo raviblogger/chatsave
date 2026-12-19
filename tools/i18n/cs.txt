@@ -125,3 +125,4 @@ pv_include=Zahrnout
 pv_meta=Název a metadata
 pv_yours=Vaše zprávy
 pv_ai=Zprávy AI
+t_saved_pdf=Uloženo jako PDF

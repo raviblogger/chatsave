@@ -125,3 +125,4 @@ pv_include=Включить
 pv_meta=Заголовок и данные
 pv_yours=Ваши сообщения
 pv_ai=Сообщения ИИ
+t_saved_pdf=Сохранено в PDF
