@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Privasi"
  },
+ "pv_open": {
+  "message": "Buka pratonton penuh"
+ },
+ "pv_download": {
+  "message": "Muat turun"
+ },
+ "pv_include": {
+  "message": "Sertakan"
+ },
+ "pv_meta": {
+  "message": "Tajuk & metadata"
+ },
+ "pv_yours": {
+  "message": "Mesej anda"
+ },
+ "pv_ai": {
+  "message": "Mesej AI"
+ },
  "dir": {
   "message": "ltr"
  }

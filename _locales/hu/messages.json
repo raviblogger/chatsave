@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Adatvédelem"
  },
+ "pv_open": {
+  "message": "Teljes előnézet megnyitása"
+ },
+ "pv_download": {
+  "message": "Letöltés"
+ },
+ "pv_include": {
+  "message": "Belefoglalás"
+ },
+ "pv_meta": {
+  "message": "Cím és metaadatok"
+ },
+ "pv_yours": {
+  "message": "Saját üzenetek"
+ },
+ "pv_ai": {
+  "message": "AI-üzenetek"
+ },
  "dir": {
   "message": "ltr"
  }

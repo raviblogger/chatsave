@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Privātums"
  },
+ "pv_open": {
+  "message": "Atvērt pilnu priekšskatījumu"
+ },
+ "pv_download": {
+  "message": "Lejupielādēt"
+ },
+ "pv_include": {
+  "message": "Iekļaut"
+ },
+ "pv_meta": {
+  "message": "Nosaukums un metadati"
+ },
+ "pv_yours": {
+  "message": "Jūsu ziņojumi"
+ },
+ "pv_ai": {
+  "message": "MI ziņojumi"
+ },
  "dir": {
   "message": "ltr"
  }

@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Конфіденційність"
  },
+ "pv_open": {
+  "message": "Відкрити повний перегляд"
+ },
+ "pv_download": {
+  "message": "Завантажити"
+ },
+ "pv_include": {
+  "message": "Включити"
+ },
+ "pv_meta": {
+  "message": "Заголовок і дані"
+ },
+ "pv_yours": {
+  "message": "Ваші повідомлення"
+ },
+ "pv_ai": {
+  "message": "Повідомлення ШІ"
+ },
  "dir": {
   "message": "ltr"
  }

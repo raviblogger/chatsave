@@ -4,6 +4,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os');
 const assert = require('assert');
+const { execFileSync } = require('child_process');
 const mock = require('./mock-fylo');
 
 const SRC = path.resolve(__dirname, '..');
@@ -231,6 +232,49 @@ async function toast(page, text) {
     assert.equal(gptBody.files[0].content, PAGE_HTML);
     assert(await gpt.$('[data-code-block-preview-pane="html"]'), 'flipped back to Preview');
     ok('ChatGPT: Publish pill first in the code block toolbar; from Preview it reads the code, publishes it, flips back');
+
+    /* ---------- full preview page + PDF layout ---------- */
+    await gpt.close(); // only the Claude chat tab has a content script left to answer
+    const pvP = ctx.waitForEvent('page', { predicate: (p) => p.url().includes('/src/print/print.html'), timeout: 15000 });
+    await sw.evaluate(async () => { for (const t of await chrome.tabs.query({})) chrome.tabs.sendMessage(t.id, { type: 'export', id: 'preview', opts: {} }).catch(() => {}); });
+    const pv = await pvP;
+    pv.on('pageerror', (e) => errors.push('preview: ' + e.message));
+    await pv.waitForFunction(() => document.getElementById('f').contentDocument?.querySelector('.turn'));
+    const frame = () => pv.frames().find((fr) => fr !== pv.mainFrame());
+    assert.equal(await frame().$eval('h1.title', (e) => e.textContent), 'Coffee page');
+    assert.equal(await frame().$$eval('.turn', (x) => x.map((e) => e.className)).then((c) => c.join(',')), 'turn user,turn assistant');
+    assert.equal(await pv.textContent('#count'), '2 messages');
+    await pv.setViewportSize({ width: 1280, height: 900 });
+    await pv.screenshot({ path: `${SHOTS}/5-preview.png` });
+    await pv.uncheck('#inc-user');
+    await pv.waitForFunction(() => !document.getElementById('f').contentDocument.querySelector('.turn.user'));
+    await pv.click('#inc-ai'); // the last side on can't be switched off
+    assert(await pv.isChecked('#inc-ai'), 'one side of the chat always stays on');
+    await pv.uncheck('#inc-meta');
+    await pv.waitForFunction(() => !document.getElementById('f').contentDocument.querySelector('h1.title'));
+    const dl = pv.waitForEvent('download');
+    await pv.click('[data-f="md"]');
+    const md = fs.readFileSync(await (await dl).path(), 'utf8');
+    assert(md.includes('## Claude') && !md.includes('## You') && !md.includes('Exported from'), md.slice(0, 200));
+    ok('Full preview: opens from the export path, Include switches re-render it, Markdown download follows them');
+
+    /* Real PDF with Chrome's own header/footer turned on: ours replace them; long code starts on page 1. */
+    const longConv = { title: 'Write HTML Heading', source: 'chatgpt', sourceName: 'ChatGPT', url: 'https://chatgpt.com/c/abc', exportedAt: new Date().toISOString(), messages: [
+      { id: 'u1', role: 'user', blocks: [{ type: 'paragraph', inlines: [{ v: 'write html code for a simple website' }] }] },
+      { id: 'a1', role: 'assistant', blocks: [{ type: 'paragraph', inlines: [{ v: 'Here is a simple page.' }] },
+        { type: 'code', lang: 'html', code: Array.from({ length: 140 }, (_, i) => `<p>line ${String(i + 1).padStart(3, '0')}</p>`).join('\n') }] }] };
+    const pdfHtml = await pv.evaluate((c) => CX.exportHtml(c, { theme: 'light', chrome: false }), longConv);
+    const pp = await ctx.newPage();
+    await pp.setContent(pdfHtml);
+    const pdfPath = path.join(SHOTS, 'sample.pdf');
+    await pp.pdf({ path: pdfPath, format: 'A4', displayHeaderFooter: true, preferCSSPageSize: true });
+    await pp.close();
+    const page1 = execFileSync('pdftotext', ['-f', '1', '-l', '1', '-layout', pdfPath, '-']).toString();
+    const all = execFileSync('pdftotext', [pdfPath, '-']).toString();
+    assert(page1.includes('line 001'), 'long code starts on page 1');
+    assert(/Exported with ChatSave/.test(page1) && /\b1 ?\/ ?\d/.test(page1), page1.slice(-300));
+    assert(!/about:blank|chrome-extension:|\d+\/\d+\/\d+, \d+:\d+/.test(all), 'no browser header/footer (URL, date)');
+    ok('PDF: our footer and page numbers replace Chrome\'s header/footer; long code starts on page 1');
 
     assert.deepEqual(errors, []);
     ok('no page errors');

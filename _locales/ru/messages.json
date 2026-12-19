@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Конфиденциальность"
  },
+ "pv_open": {
+  "message": "Открыть полный просмотр"
+ },
+ "pv_download": {
+  "message": "Скачать"
+ },
+ "pv_include": {
+  "message": "Включить"
+ },
+ "pv_meta": {
+  "message": "Заголовок и данные"
+ },
+ "pv_yours": {
+  "message": "Ваши сообщения"
+ },
+ "pv_ai": {
+  "message": "Сообщения ИИ"
+ },
  "dir": {
   "message": "ltr"
  }

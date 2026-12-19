@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "प्राइवेसी"
  },
+ "pv_open": {
+  "message": "पूरा प्रीव्यू खोलें"
+ },
+ "pv_download": {
+  "message": "डाउनलोड"
+ },
+ "pv_include": {
+  "message": "शामिल करें"
+ },
+ "pv_meta": {
+  "message": "शीर्षक और जानकारी"
+ },
+ "pv_yours": {
+  "message": "आपके मैसेज"
+ },
+ "pv_ai": {
+  "message": "AI मैसेज"
+ },
  "dir": {
   "message": "ltr"
  }

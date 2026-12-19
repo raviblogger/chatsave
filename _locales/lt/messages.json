@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Privatumas"
  },
+ "pv_open": {
+  "message": "Atidaryti visą peržiūrą"
+ },
+ "pv_download": {
+  "message": "Atsisiųsti"
+ },
+ "pv_include": {
+  "message": "Įtraukti"
+ },
+ "pv_meta": {
+  "message": "Pavadinimas ir metaduomenys"
+ },
+ "pv_yours": {
+  "message": "Jūsų žinutės"
+ },
+ "pv_ai": {
+  "message": "DI žinutės"
+ },
  "dir": {
   "message": "ltr"
  }

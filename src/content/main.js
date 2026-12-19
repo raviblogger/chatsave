@@ -161,11 +161,10 @@
           return CX.ui.toast(CX.t('t_notion_saved', [String(r.blocks)]), 'success', { href: r.url, label: CX.t('t_open') });
         }
         case 'html': await CX.download(name('html'), CX.exportHtml(conv, { ...o, noindex: false })); return CX.ui.toast(CX.t('t_saved_html'), 'success');
-        case 'pdf': {
-          const html = CX.exportHtml(conv, { ...o, theme: 'light', chrome: false });
-          const r = await chrome.runtime.sendMessage({ type: 'print', html, title: conv.title });
+        case 'pdf': case 'preview': { // PDF opens the preview page with the print window on top
+          const r = await chrome.runtime.sendMessage({ type: 'preview', conv, opts: o, print: id === 'pdf' });
           if (!r?.ok) throw new Error(r?.error || CX.t('t_print_fail'));
-          return CX.ui.toast(CX.t('t_pdf_hint'));
+          return id === 'pdf' && CX.ui.toast(CX.t('t_pdf_hint'));
         }
         case 'publish-page': return publish(conv, { kind: 'page', asNew: o.asNew, files: [{ path: 'index.html', content: CX.exportHtml(conv, { ...o, author: o.author, badge: null }) }] });
         case 'publish-code': {

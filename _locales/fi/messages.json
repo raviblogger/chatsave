@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Tietosuoja"
  },
+ "pv_open": {
+  "message": "Avaa koko esikatselu"
+ },
+ "pv_download": {
+  "message": "Lataa"
+ },
+ "pv_include": {
+  "message": "Sisällytä"
+ },
+ "pv_meta": {
+  "message": "Otsikko ja tiedot"
+ },
+ "pv_yours": {
+  "message": "Omat viestisi"
+ },
+ "pv_ai": {
+  "message": "Tekoälyn viestit"
+ },
  "dir": {
   "message": "ltr"
  }

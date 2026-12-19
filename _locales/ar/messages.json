@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "الخصوصية"
  },
+ "pv_open": {
+  "message": "فتح المعاينة الكاملة"
+ },
+ "pv_download": {
+  "message": "تنزيل"
+ },
+ "pv_include": {
+  "message": "تضمين"
+ },
+ "pv_meta": {
+  "message": "العنوان والبيانات"
+ },
+ "pv_yours": {
+  "message": "رسائلك"
+ },
+ "pv_ai": {
+  "message": "رسائل الذكاء الاصطناعي"
+ },
  "dir": {
   "message": "rtl"
  }

@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Quyền riêng tư"
  },
+ "pv_open": {
+  "message": "Mở bản xem trước đầy đủ"
+ },
+ "pv_download": {
+  "message": "Tải xuống"
+ },
+ "pv_include": {
+  "message": "Bao gồm"
+ },
+ "pv_meta": {
+  "message": "Tiêu đề và thông tin"
+ },
+ "pv_yours": {
+  "message": "Tin nhắn của bạn"
+ },
+ "pv_ai": {
+  "message": "Tin nhắn AI"
+ },
  "dir": {
   "message": "ltr"
  }

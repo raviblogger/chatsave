@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Privaatsus"
  },
+ "pv_open": {
+  "message": "Ava täielik eelvaade"
+ },
+ "pv_download": {
+  "message": "Laadi alla"
+ },
+ "pv_include": {
+  "message": "Kaasa"
+ },
+ "pv_meta": {
+  "message": "Pealkiri ja metaandmed"
+ },
+ "pv_yours": {
+  "message": "Sinu sõnumid"
+ },
+ "pv_ai": {
+  "message": "Tehisaru sõnumid"
+ },
  "dir": {
   "message": "ltr"
  }

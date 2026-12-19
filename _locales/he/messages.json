@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "פרטיות"
  },
+ "pv_open": {
+  "message": "פתיחת תצוגה מקדימה מלאה"
+ },
+ "pv_download": {
+  "message": "הורדה"
+ },
+ "pv_include": {
+  "message": "לכלול"
+ },
+ "pv_meta": {
+  "message": "כותרת ופרטים"
+ },
+ "pv_yours": {
+  "message": "ההודעות שלכם"
+ },
+ "pv_ai": {
+  "message": "הודעות AI"
+ },
  "dir": {
   "message": "rtl"
  }

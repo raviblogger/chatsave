@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "પ્રાઇવસી"
  },
+ "pv_open": {
+  "message": "સંપૂર્ણ પ્રીવ્યૂ ખોલો"
+ },
+ "pv_download": {
+  "message": "ડાઉનલોડ"
+ },
+ "pv_include": {
+  "message": "સામેલ કરો"
+ },
+ "pv_meta": {
+  "message": "શીર્ષક અને માહિતી"
+ },
+ "pv_yours": {
+  "message": "તમારા મેસેજ"
+ },
+ "pv_ai": {
+  "message": "AI મેસેજ"
+ },
  "dir": {
   "message": "ltr"
  }

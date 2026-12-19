@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Privatliv"
  },
+ "pv_open": {
+  "message": "Åbn fuld forhåndsvisning"
+ },
+ "pv_download": {
+  "message": "Download"
+ },
+ "pv_include": {
+  "message": "Medtag"
+ },
+ "pv_meta": {
+  "message": "Titel og metadata"
+ },
+ "pv_yours": {
+  "message": "Dine beskeder"
+ },
+ "pv_ai": {
+  "message": "AI-beskeder"
+ },
  "dir": {
   "message": "ltr"
  }

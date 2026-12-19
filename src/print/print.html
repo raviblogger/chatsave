@@ -2,17 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Preparing PDF…</title>
-<style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%}
-.bar{position:fixed;top:0;left:0;right:0;display:flex;gap:12px;align-items:center;padding:10px 16px;background:#1A1A1E;color:#fff;font:13px system-ui,sans-serif;z-index:2}
-.bar button{height:32px;padding:0 14px;border-radius:8px;border:0;background:#4F46E5;color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer}
-.bar span{opacity:.75}
-iframe{padding-top:52px;box-sizing:border-box}
-@media print{.bar{display:none}iframe{padding-top:0}}</style>
+<title>ChatSave</title>
+<link rel="stylesheet" href="print.css">
 </head>
 <body>
-<div class="bar"><button id="print" type="button">Print / Save as PDF</button><span>In the print dialog choose "Save as PDF" as the destination.</span></div>
-<iframe id="f" title="Export preview"></iframe>
+<aside class="side">
+  <div class="card">
+    <span class="mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+    <div class="who"><b id="title"></b><small id="src"></small></div>
+    <span id="count" class="chip"></span>
+  </div>
+  <h2 data-i18n="pv_download">Download</h2>
+  <div class="grid">
+      <button type="button" data-f="pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span data-i18n="p_pdf"></span></button>
+      <button type="button" data-f="docx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13l1.5 5 2-4 2 4 1.5-5"/></svg><span data-i18n="p_word"></span></button>
+      <button type="button" data-f="md"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15V9l2.5 3L12 9v6M16 9v6m0 0l-2-2m2 2l2-2"/></svg><span data-i18n="p_md"></span></button>
+      <button type="button" data-f="txt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i18n="p_text"></span></button>
+      <button type="button" data-f="json"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg><span data-i18n="p_json"></span></button>
+      <button type="button" data-f="html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>HTML</span></button>
+  </div>
+  <h2 data-i18n="pv_include">Include</h2>
+  <label class="row"><span data-i18n="pv_meta"></span><input type="checkbox" class="tog" id="inc-meta" checked></label>
+  <label class="row"><span data-i18n="pv_yours"></span><input type="checkbox" class="tog" id="inc-user" checked></label>
+  <label class="row"><span data-i18n="pv_ai"></span><input type="checkbox" class="tog" id="inc-ai" checked></label>
+  <p class="hint" data-i18n="t_pdf_hint"></p>
+</aside>
+<main><div class="paper"><iframe id="f" title="Preview"></iframe></div></main>
+<script src="../shared/i18n.js"></script>
+<script src="../shared/model.js"></script>
+<script src="../export/inline.js"></script>
+<script src="../export/html.js"></script>
+<script src="../export/markdown.js"></script>
+<script src="../export/text.js"></script>
+<script src="../export/json.js"></script>
+<script src="../export/docx.js"></script>
+<script src="../export/download.js"></script>
 <script src="print.js"></script>
 </body>
 </html>

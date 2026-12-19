@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "隐私政策"
  },
+ "pv_open": {
+  "message": "打开完整预览"
+ },
+ "pv_download": {
+  "message": "下载"
+ },
+ "pv_include": {
+  "message": "包含"
+ },
+ "pv_meta": {
+  "message": "标题和信息"
+ },
+ "pv_yours": {
+  "message": "你的消息"
+ },
+ "pv_ai": {
+  "message": "AI 消息"
+ },
  "dir": {
   "message": "ltr"
  }

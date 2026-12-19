@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Privatnost"
  },
+ "pv_open": {
+  "message": "Otvori cijeli pregled"
+ },
+ "pv_download": {
+  "message": "Preuzmi"
+ },
+ "pv_include": {
+  "message": "Uključi"
+ },
+ "pv_meta": {
+  "message": "Naslov i metapodaci"
+ },
+ "pv_yours": {
+  "message": "Vaše poruke"
+ },
+ "pv_ai": {
+  "message": "AI poruke"
+ },
  "dir": {
   "message": "ltr"
  }

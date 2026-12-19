@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "സ്വകാര്യത"
  },
+ "pv_open": {
+  "message": "പൂർണ്ണ പ്രിവ്യൂ തുറക്കുക"
+ },
+ "pv_download": {
+  "message": "ഡൗൺലോഡ്"
+ },
+ "pv_include": {
+  "message": "ഉൾപ്പെടുത്തുക"
+ },
+ "pv_meta": {
+  "message": "തലക്കെട്ടും വിവരങ്ങളും"
+ },
+ "pv_yours": {
+  "message": "നിങ്ങളുടെ സന്ദേശങ്ങൾ"
+ },
+ "pv_ai": {
+  "message": "AI സന്ദേശങ്ങൾ"
+ },
  "dir": {
   "message": "ltr"
  }

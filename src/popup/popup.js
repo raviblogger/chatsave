@@ -54,13 +54,13 @@ async function init() {
   const canExport = !!(ping && ping.messages);
   const dg = $('#diag'); dg.hidden = !(onClaude && ping);
   dg.addEventListener('click', async () => { const r = await chrome.tabs.sendMessage(tab.id, { type: 'diag' }); await navigator.clipboard.writeText(r?.text || ''); toast(t('p_diag_done')); });
-  document.querySelectorAll('#export .grid button').forEach((b) => {
+  document.querySelectorAll('#export .grid button, #preview').forEach((b) => {
     b.disabled = !canExport;
     b.addEventListener('click', async () => {
       b.disabled = true;
       await chrome.tabs.sendMessage(tab.id, { type: 'export', id: b.dataset.id, opts: { includePrompts: $('#includePrompts').checked } });
       b.disabled = false;
-      if (b.dataset.id !== 'pdf') window.close();
+      window.close();
     });
   });
 

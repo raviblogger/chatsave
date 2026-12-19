@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "ความเป็นส่วนตัว"
  },
+ "pv_open": {
+  "message": "เปิดตัวอย่างแบบเต็ม"
+ },
+ "pv_download": {
+  "message": "ดาวน์โหลด"
+ },
+ "pv_include": {
+  "message": "รวม"
+ },
+ "pv_meta": {
+  "message": "ชื่อเรื่องและข้อมูล"
+ },
+ "pv_yours": {
+  "message": "ข้อความของคุณ"
+ },
+ "pv_ai": {
+  "message": "ข้อความของ AI"
+ },
  "dir": {
   "message": "ltr"
  }

@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Integritet"
  },
+ "pv_open": {
+  "message": "Öppna hela förhandsvisningen"
+ },
+ "pv_download": {
+  "message": "Ladda ned"
+ },
+ "pv_include": {
+  "message": "Ta med"
+ },
+ "pv_meta": {
+  "message": "Titel och metadata"
+ },
+ "pv_yours": {
+  "message": "Dina meddelanden"
+ },
+ "pv_ai": {
+  "message": "AI-meddelanden"
+ },
  "dir": {
   "message": "ltr"
  }

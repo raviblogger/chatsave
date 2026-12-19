@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "ግላዊነት"
  },
+ "pv_open": {
+  "message": "ሙሉ ቅድመ-እይታ ክፈት"
+ },
+ "pv_download": {
+  "message": "አውርድ"
+ },
+ "pv_include": {
+  "message": "አካትት"
+ },
+ "pv_meta": {
+  "message": "ርዕስ እና መረጃ"
+ },
+ "pv_yours": {
+  "message": "የእርስዎ መልዕክቶች"
+ },
+ "pv_ai": {
+  "message": "የAI መልዕክቶች"
+ },
  "dir": {
   "message": "ltr"
  }

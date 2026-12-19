@@ -193,11 +193,11 @@ async function publish({ chat, kind, title, files, asNew }) {
   return { ok: true, url, id, updated, pending, previewUrl: pending ? site.preview_url || res.preview_url || null : null };
 }
 
-/* ---------- print tab (PDF) ---------- */
-async function openPrint(html, title) {
+/* ---------- preview tab (full preview; PDF prints from it) ---------- */
+async function openPreview(conv, opts, print) {
   const id = `print-${Date.now()}`;
-  await chrome.storage.session.set({ [id]: { html, title } });
-  await chrome.tabs.create({ url: chrome.runtime.getURL(`src/print/print.html?id=${id}`), active: true });
+  await chrome.storage.session.set({ [id]: { conv, opts } });
+  await chrome.tabs.create({ url: chrome.runtime.getURL(`src/print/print.html?id=${id}${print ? '&print=1' : ''}`), active: true });
   return { ok: true };
 }
 
@@ -211,7 +211,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
   (async () => {
     try {
       switch (msg?.type) {
-        case 'print': return reply(await openPrint(msg.html, msg.title));
+        case 'preview': return reply(await openPreview(msg.conv, msg.opts, msg.print));
         case 'download': { await chrome.downloads.download({ url: msg.dataUrl, filename: msg.filename, saveAs: false }); return reply({ ok: true }); }
         case 'fylo.status': {
           const t = await store.get('fylo.tokens'); const me = await store.get('fylo.me');

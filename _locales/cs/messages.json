@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Soukromí"
  },
+ "pv_open": {
+  "message": "Otevřít celý náhled"
+ },
+ "pv_download": {
+  "message": "Stáhnout"
+ },
+ "pv_include": {
+  "message": "Zahrnout"
+ },
+ "pv_meta": {
+  "message": "Název a metadata"
+ },
+ "pv_yours": {
+  "message": "Vaše zprávy"
+ },
+ "pv_ai": {
+  "message": "Zprávy AI"
+ },
  "dir": {
   "message": "ltr"
  }

@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "ಗೌಪ್ಯತೆ"
  },
+ "pv_open": {
+  "message": "ಪೂರ್ಣ ಪೂರ್ವವೀಕ್ಷಣೆ ತೆರೆಯಿರಿ"
+ },
+ "pv_download": {
+  "message": "ಡೌನ್‌ಲೋಡ್"
+ },
+ "pv_include": {
+  "message": "ಸೇರಿಸಿ"
+ },
+ "pv_meta": {
+  "message": "ಶೀರ್ಷಿಕೆ ಮತ್ತು ಮಾಹಿತಿ"
+ },
+ "pv_yours": {
+  "message": "ನಿಮ್ಮ ಸಂದೇಶಗಳು"
+ },
+ "pv_ai": {
+  "message": "AI ಸಂದೇಶಗಳು"
+ },
  "dir": {
   "message": "ltr"
  }

@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Confidențialitate"
  },
+ "pv_open": {
+  "message": "Deschide previzualizarea completă"
+ },
+ "pv_download": {
+  "message": "Descarcă"
+ },
+ "pv_include": {
+  "message": "Include"
+ },
+ "pv_meta": {
+  "message": "Titlu și metadate"
+ },
+ "pv_yours": {
+  "message": "Mesajele tale"
+ },
+ "pv_ai": {
+  "message": "Mesajele IA"
+ },
  "dir": {
   "message": "ltr"
  }

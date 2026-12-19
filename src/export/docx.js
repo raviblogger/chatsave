@@ -85,7 +85,7 @@
     const date = new Date(conv.exportedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
     const srcName = conv.sourceName || conv.source;
     let body = `<w:p><w:pPr><w:pStyle w:val="Title"/></w:pPr><w:r>${T(conv.title)}</w:r></w:p>`;
-    body += `<w:p><w:pPr><w:pStyle w:val="Meta"/></w:pPr><w:r>${T(`Exported from ${srcName} · ${date}`)}</w:r>${conv.url ? `<w:r>${T('  ·  ')}</w:r><w:hyperlink r:id="${relId(conv.url)}"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr>${T('Original chat')}</w:r></w:hyperlink>` : ''}</w:p>`;
+    if (opts.includeMeta !== false) body += `<w:p><w:pPr><w:pStyle w:val="Meta"/></w:pPr><w:r>${T(`Exported from ${srcName} · ${date}`)}</w:r>${conv.url ? `<w:r>${T('  ·  ')}</w:r><w:hyperlink r:id="${relId(conv.url)}"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr>${T('Original chat')}</w:r></w:hyperlink>` : ''}</w:p>`;
     for (const m of conv.messages) {
       if (m.role === 'user' && !opts.includePrompts) continue;
       body += `<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r>${T(m.role === 'user' ? 'You' : srcName)}</w:r></w:p>`;

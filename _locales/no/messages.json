@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Personvern"
  },
+ "pv_open": {
+  "message": "Åpne full forhåndsvisning"
+ },
+ "pv_download": {
+  "message": "Last ned"
+ },
+ "pv_include": {
+  "message": "Ta med"
+ },
+ "pv_meta": {
+  "message": "Tittel og metadata"
+ },
+ "pv_yours": {
+  "message": "Meldingene dine"
+ },
+ "pv_ai": {
+  "message": "AI-meldinger"
+ },
  "dir": {
   "message": "ltr"
  }

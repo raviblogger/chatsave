@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "개인정보처리방침"
  },
+ "pv_open": {
+  "message": "전체 미리보기 열기"
+ },
+ "pv_download": {
+  "message": "다운로드"
+ },
+ "pv_include": {
+  "message": "포함 항목"
+ },
+ "pv_meta": {
+  "message": "제목 및 정보"
+ },
+ "pv_yours": {
+  "message": "내 메시지"
+ },
+ "pv_ai": {
+  "message": "AI 메시지"
+ },
  "dir": {
   "message": "ltr"
  }

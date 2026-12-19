@@ -7,6 +7,41 @@
   const CX = (g.CX = g.CX || {});
   const { esc, toHtml: h } = CX.inline;
 
+  /* Print layout, also used on screen for the preview page ("paper"). Chrome 131+ page
+     margin boxes give the footer and page numbers; defining them (the empty top one too)
+     stops Chrome printing its own date/title/URL lines. */
+  const PAPER = `
+  :root{--bg:#fff;--surface:#fff;--tint:#F3F4F6;--fg:#111827;--muted:#6B7280;--border:#E5E7EB;--code-bg:#111827;--code-head:#1F2937;--code-fg:#E5E7EB;--code-muted:#9CA3AF}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header.top,.actions,aside,footer,.summary{display:none!important}
+  body{font-size:10pt;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  .head{padding:0 0 9pt;border-bottom:.75pt solid var(--border)}
+  h1.title{font-size:18pt;margin:0 0 6pt}
+  .meta{font-size:8.5pt;margin:0;gap:3pt 8pt}.meta .pill{padding:1pt 7pt}.meta .pill svg{width:10pt;height:10pt}
+  .meta .url{display:block;flex-basis:100%;word-break:break-all}
+  .body,main{display:block;padding:0;max-width:none}
+  .turn{display:block;position:relative;padding:9pt 0 9pt 25pt;border-bottom:.75pt solid var(--border)}
+  .turn:last-child{border-bottom:0}
+  .avatar{position:absolute;left:0;top:9pt;width:18pt;height:18pt;border-radius:5pt;font-size:7.5pt}
+  .avatar svg{width:11pt;height:11pt}
+  .role{text-transform:none;letter-spacing:0;font-size:10pt;line-height:18pt;color:var(--fg);margin:0 0 4pt;break-after:avoid}
+  .turn.user>.content{padding:0;background:none;border:0;border-radius:0}
+  .turn.user .msg{background:var(--tint);border-radius:5pt;padding:7pt 9pt}
+  .content p{margin:0 0 6pt}
+  .content h2,.content h3,.content h4{margin:9pt 0 4pt;break-after:avoid}.content h2{font-size:13pt}.content h3{font-size:11.5pt}.content h4{font-size:10.5pt}
+  .content ul,.content ol{margin:0 0 6pt;padding-left:16pt}.content li{margin:2pt 0}
+  .content blockquote{margin:0 0 6pt;padding:5pt 9pt;break-inside:avoid}
+  .content code{font-size:.9em}
+  .codeblock{margin:3pt 0 8pt;border:0;border-radius:5pt}
+  .codeblock .bar{padding:3pt 9pt;font-size:7.5pt;break-after:avoid}
+  .codeblock pre{padding:7pt 9pt;font-size:8pt;line-height:1.45;white-space:pre-wrap;word-break:break-word;overflow:visible}
+  .tablewrap{margin:0 0 6pt;overflow:visible}table{font-size:9pt}th,td{padding:4pt 6pt}tr{break-inside:avoid}
+  .artifact{padding:6pt 9pt;margin:0 0 6pt;font-size:9.5pt;break-inside:avoid}
+  .content img{max-height:170mm;width:auto;margin:0 0 6pt;break-inside:avoid}
+  hr{margin:8pt 0}
+  a{color:inherit;text-decoration:none}`;
+
   const CSS = `
 :root{--bg:#F7F7F8;--surface:#fff;--tint:#EFEFF4;--fg:#1A1A1E;--muted:#5C5C66;--border:#E3E3E8;--accent:#4F46E5;--code-bg:#1E1E24;--code-head:#2A2A32;--code-fg:#E6E6EA;--code-muted:#A0A0AA}
 :root[data-theme="dark"]{--bg:#141416;--surface:#1C1C1F;--tint:#232327;--fg:#ECECEE;--muted:#A3A3AB;--border:#2C2C31;--code-bg:#0F0F11;--code-head:#17171A}
@@ -23,6 +58,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .btn{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--fg);font:500 14px inherit;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--tint)}
 .head{padding:44px 0 20px}
+.meta .url{display:none}
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:14px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--fg)}
 h1.title{margin:0 0 8px;font-size:clamp(26px,4vw,36px);line-height:1.2;font-weight:600;letter-spacing:-.01em}
@@ -38,7 +74,6 @@ main{flex:999 1 560px;min-width:0;max-width:760px;display:flex;flex-direction:co
 .turn{display:flex;gap:16px}
 .avatar{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
 .turn.user .avatar{background:var(--accent);color:#fff}
-.printfoot{display:none}
 .turn.assistant .avatar{background:var(--surface);border:1px solid var(--border);color:var(--fg)}
 .turn>.content{flex:1;min-width:0}
 .turn.user>.content{padding:16px 20px;border-radius:12px;background:var(--tint);border:1px solid var(--border)}
@@ -65,24 +100,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--fg);text-decoration:none;font-weight:500}
 .badge .dot{width:20px;height:20px;border-radius:6px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center}
 @media print{
-  :root{--bg:#fff;--surface:#fff;--tint:#F3F3F6;--border:#DDD;--code-bg:#F6F6F8;--code-head:#ECECF0;--code-fg:#1A1A1E;--code-muted:#55555F}
-  @page{margin:18mm 16mm}
-  header.top,.actions,aside,footer .badge{display:none!important}
-  body{font-size:12pt}.head{padding:0 0 12pt}
-  /* Long turns must flow across pages; only small units avoid breaks. */
-  .body,main{display:block}
-  .turn{display:block;break-inside:auto;margin:0 0 18pt}
-  .turn.user>.content{padding:10pt 12pt}
-  .avatar{display:none}
-  .role{break-after:avoid}
-  .codeblock,.tablewrap,blockquote,tr,.artifact{break-inside:avoid}
-  .codeblock .bar{break-after:avoid}
-  h2,h3,h4{break-after:avoid}
-  .head{break-after:avoid}
-  .codeblock pre{white-space:pre-wrap;word-break:break-word}
-  a{color:inherit;text-decoration:none}
-  .printfoot{display:block;position:fixed;bottom:0;left:0;right:0;font-size:9pt;color:#777;border-top:1px solid #ddd;padding-top:4pt}
-  body{padding-bottom:28pt}
+  @page{size:A4;margin:14mm 14mm 16mm;@top-center{content:""}@bottom-left{content:"Exported with ChatSave";font:8pt system-ui,sans-serif;color:#9CA3AF}@bottom-right{content:counter(page) " / " counter(pages);font:8pt system-ui,sans-serif;color:#9CA3AF}}
+${PAPER}
 }`;
 
   const ICON_SPARK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>';
@@ -122,9 +141,9 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     return t.length > 220 ? t.slice(0, 217).replace(/\s+\S*$/, '') + '…' : t;
   }
 
-  /* opts: includePrompts, theme ('light'|'dark'|'auto'), noindex, author, publicUrl, badge ({href,label}) */
+  /* opts: includePrompts, includeMeta, theme ('light'|'dark'|'auto'), noindex, author, publicUrl, badge ({href,label}), paper (screen looks like the PDF) */
   CX.exportHtml = function (conv, opts = {}) {
-    const { includePrompts = true, theme = 'light', noindex = true, author = '', publicUrl = '', badge = null, chrome = true } = opts;
+    const { includePrompts = true, includeMeta = true, theme = 'light', noindex = true, author = '', publicUrl = '', badge = null, chrome = true, paper = false } = opts;
     const msgs = conv.messages.filter((m) => includePrompts || m.role !== 'user');
     const prompts = conv.messages.filter((m) => m.role === 'user');
     const date = new Date(conv.exportedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
@@ -138,7 +157,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
     const turns = msgs.map((m) => {
       const user = m.role === 'user';
-      return `<section class="turn ${m.role}" id="${m.id}"><span class="avatar" aria-hidden="true">${user ? (author ? esc(author.trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()) : ICON_USER) : ICON_SPARK}</span><div class="content"><div class="role">${user ? 'You' : srcName}</div>${m.blocks.map(block).join('\n')}</div></section>`;
+      return `<section class="turn ${m.role}" id="${m.id}"><span class="avatar" aria-hidden="true">${user ? (author ? esc(author.trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()) : ICON_USER) : ICON_SPARK}</span><div class="content"><div class="role">${user ? 'You' : srcName}</div><div class="msg">${m.blocks.map(block).join('\n')}</div></div></section>`;
     }).join('\n');
 
     const badgeHtml = badge ? `<a class="badge" href="${esc(badge.href)}" rel="noopener"><span class="dot">${ICON_ARROW}</span>${esc(badge.label)}</a>` : '';
@@ -154,7 +173,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <meta name="description" content="${esc(summary(conv))}">
 <meta property="og:title" content="${esc(conv.title)}">
 <meta property="og:description" content="${esc(summary(conv))}">
-<style>${CSS}</style>
+<style>${CSS}${paper ? `@media screen{${PAPER}}` : ''}</style>
 </head>
 <body>
 ${chrome ? `<header class="top"><div class="wrap">
@@ -165,13 +184,12 @@ ${chrome ? `<header class="top"><div class="wrap">
     ${conv.url ? `<a class="btn" href="${esc(conv.url)}" target="_blank" rel="noopener">Open in ${esc(srcName)}</a>` : ''}
   </nav>
 </div></header>` : ''}
-<div class="wrap head" id="top">
-  <div class="meta"><span class="pill">${ICON_SPARK} Exported from ${esc(srcName)}</span><span>${conv.messages.length} messages</span><span>·</span><span>${esc(date)}</span></div>
+${includeMeta ? `<div class="wrap head" id="top">
   <h1 class="title">${esc(conv.title)}</h1>
-  <p style="margin:0;color:var(--muted);max-width:720px">${esc(summary(conv))}</p>
-</div>
+  <div class="meta"><span class="pill">${ICON_SPARK} ${esc(srcName)}</span><span>${conv.messages.length} messages</span><span>·</span><span>${esc(date)}</span>${conv.url ? `<span class="url">${esc(conv.url)}</span>` : ''}</div>
+  <p class="summary" style="margin:12px 0 0;color:var(--muted);max-width:720px">${esc(summary(conv))}</p>
+</div>` : ''}
 <div class="wrap body">${toc}<main>${turns}</main></div>
-<div class="printfoot">${esc(conv.title)}${conv.url ? ` · ${esc(conv.url)}` : ''} · exported ${esc(date)}</div>
 <footer><div class="wrap"><span>${author ? `Shared by ${esc(author)}` : 'Shared chat'}${noindex ? ' · Not indexed by search engines' : ''}</span>${badgeHtml}</div></footer>
 <script>
 (function(){

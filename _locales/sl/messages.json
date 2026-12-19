@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Zasebnost"
  },
+ "pv_open": {
+  "message": "Odpri celoten predogled"
+ },
+ "pv_download": {
+  "message": "Prenesi"
+ },
+ "pv_include": {
+  "message": "Vključi"
+ },
+ "pv_meta": {
+  "message": "Naslov in metapodatki"
+ },
+ "pv_yours": {
+  "message": "Vaša sporočila"
+ },
+ "pv_ai": {
+  "message": "Sporočila UI"
+ },
  "dir": {
   "message": "ltr"
  }

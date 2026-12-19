@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Privacy"
  },
+ "pv_open": {
+  "message": "Buksan ang buong preview"
+ },
+ "pv_download": {
+  "message": "I-download"
+ },
+ "pv_include": {
+  "message": "Isama"
+ },
+ "pv_meta": {
+  "message": "Pamagat at metadata"
+ },
+ "pv_yours": {
+  "message": "Mga mensahe mo"
+ },
+ "pv_ai": {
+  "message": "Mga mensahe ng AI"
+ },
  "dir": {
   "message": "ltr"
  }

@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "தனியுரிமை"
  },
+ "pv_open": {
+  "message": "முழு முன்னோட்டத்தைத் திற"
+ },
+ "pv_download": {
+  "message": "பதிவிறக்கு"
+ },
+ "pv_include": {
+  "message": "சேர்"
+ },
+ "pv_meta": {
+  "message": "தலைப்பு மற்றும் விவரங்கள்"
+ },
+ "pv_yours": {
+  "message": "உங்கள் செய்திகள்"
+ },
+ "pv_ai": {
+  "message": "AI செய்திகள்"
+ },
  "dir": {
   "message": "ltr"
  }

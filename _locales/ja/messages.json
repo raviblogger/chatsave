@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "プライバシー"
  },
+ "pv_open": {
+  "message": "フルプレビューを開く"
+ },
+ "pv_download": {
+  "message": "ダウンロード"
+ },
+ "pv_include": {
+  "message": "含める項目"
+ },
+ "pv_meta": {
+  "message": "タイトルと情報"
+ },
+ "pv_yours": {
+  "message": "自分のメッセージ"
+ },
+ "pv_ai": {
+  "message": "AIのメッセージ"
+ },
  "dir": {
   "message": "ltr"
  }

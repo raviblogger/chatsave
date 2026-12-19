@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Απόρρητο"
  },
+ "pv_open": {
+  "message": "Άνοιγμα πλήρους προεπισκόπησης"
+ },
+ "pv_download": {
+  "message": "Λήψη"
+ },
+ "pv_include": {
+  "message": "Συμπερίληψη"
+ },
+ "pv_meta": {
+  "message": "Τίτλος και μεταδεδομένα"
+ },
+ "pv_yours": {
+  "message": "Τα μηνύματά σας"
+ },
+ "pv_ai": {
+  "message": "Μηνύματα AI"
+ },
  "dir": {
   "message": "ltr"
  }

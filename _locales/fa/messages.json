@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "حریم خصوصی"
  },
+ "pv_open": {
+  "message": "باز کردن پیش‌نمایش کامل"
+ },
+ "pv_download": {
+  "message": "دانلود"
+ },
+ "pv_include": {
+  "message": "شامل شود"
+ },
+ "pv_meta": {
+  "message": "عنوان و فراداده"
+ },
+ "pv_yours": {
+  "message": "پیام‌های شما"
+ },
+ "pv_ai": {
+  "message": "پیام‌های هوش مصنوعی"
+ },
  "dir": {
   "message": "rtl"
  }

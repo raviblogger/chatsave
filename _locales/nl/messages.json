@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Privacy"
  },
+ "pv_open": {
+  "message": "Volledig voorbeeld openen"
+ },
+ "pv_download": {
+  "message": "Downloaden"
+ },
+ "pv_include": {
+  "message": "Opnemen"
+ },
+ "pv_meta": {
+  "message": "Titel en metadata"
+ },
+ "pv_yours": {
+  "message": "Jouw berichten"
+ },
+ "pv_ai": {
+  "message": "AI-berichten"
+ },
  "dir": {
   "message": "ltr"
  }

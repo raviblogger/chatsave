@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Gizlilik"
  },
+ "pv_open": {
+  "message": "Tam önizlemeyi aç"
+ },
+ "pv_download": {
+  "message": "İndir"
+ },
+ "pv_include": {
+  "message": "Dahil et"
+ },
+ "pv_meta": {
+  "message": "Başlık ve bilgiler"
+ },
+ "pv_yours": {
+  "message": "Mesajlarınız"
+ },
+ "pv_ai": {
+  "message": "YZ mesajları"
+ },
  "dir": {
   "message": "ltr"
  }

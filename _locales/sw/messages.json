@@ -374,6 +374,24 @@
  "g_privacy": {
   "message": "Faragha"
  },
+ "pv_open": {
+  "message": "Fungua onyesho kamili"
+ },
+ "pv_download": {
+  "message": "Pakua"
+ },
+ "pv_include": {
+  "message": "Jumuisha"
+ },
+ "pv_meta": {
+  "message": "Kichwa na maelezo"
+ },
+ "pv_yours": {
+  "message": "Ujumbe wako"
+ },
+ "pv_ai": {
+  "message": "Ujumbe wa AI"
+ },
  "dir": {
   "message": "ltr"
  }
