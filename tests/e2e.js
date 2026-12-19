@@ -13,14 +13,15 @@ let step = 0;
 const ok = (m) => console.log(`  ✓ ${++step}. ${m}`);
 
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const SHOT = 'iVBORw0KGgoAAAANSUhEUgAAASwAAADICAIAAADdvUsCAAACZUlEQVR4Xu3VsQ2DQBQFQQ6Ruwoil3WRK6IyqiByB5YLIPUGnmngnU5a/bHPawE6azcNfIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKE2Fbtn8ejmoY7z9f795/jEkJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAixsc8rfgL8N5cQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKE2AdZZwd3Yuoy5wAAAABJRU5ErkJggg=='; // 300×200 screenshot stand-in
 const FAVICON = 'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAs0lEQVR4Xu2X3Q2AIBCD0WUcyVGcwVEcyWk0PkAE7qD8HJJIn6U9vpIgSv1dUw6Ac1svbt2yH0me8Meh0JJhZoRATvgjZF2QAGKAiquGJVAzPESDHKB2uBblC50BSXkDSO2eo2ANIB1ODdFfBa1lCLTC79YwKhgEBgFDIPVPplQ6b1RgEWhVwzvHq0B6CNe/zzMgRYHyZQnUHoLzgx4mJVd1bCPQGYiZlLyMIAKuar4NP9cNVwpENsCk8M4AAAAASUVORK5CYII='; // 32px orange dot
 const PAGE_HTML = '<!DOCTYPE html><html><head><title>Coffee page</title></head><body><h1>Coffee &amp; Co</h1></body></html>';
 const CHAT = `<!DOCTYPE html><html><head><title>Coffee page - Claude</title><link rel="icon" href="/images/icon-32.png" sizes="32x32"></head><body><main>
 <div data-test-render-count="0"><div data-testid="user-message"><p>Hi, I run a café.</p></div></div>
 <div data-test-render-count="0"><div class="font-claude-response"><div class="standard-markdown"><p>Nice! How can I help with the café?</p></div></div></div>
-<div data-test-render-count="1"><div data-testid="user-message"><p>Make me a landing page for my café, one HTML file.</p></div></div>
+<div data-test-render-count="1"><button type="button" data-testid="file-thumbnail" aria-label="shot.png, PNG"><img alt="" src="/api/files/shot/thumbnail"></button><div data-testid="user-message"><p>Make me a landing page for my café, one HTML file.</p></div></div>
 <div data-test-render-count="2"><div class="font-claude-response">
-  <div class="standard-markdown"><p>Here is your landing page for the café.</p>
+  <div class="standard-markdown"><p>Here is your landing page for the café.</p><p>The<span data-hang-space="dq"> </span><span data-hang-quote="dq"><span>“menu” section is written once.</span></span></p>
     <div data-testid="code-block"><div id="codeHead" style="display:flex;gap:4px"><span>html</span><button aria-label="Copy code">Copy code</button></div><pre><code class="language-html">${esc(PAGE_HTML)}</code></pre></div></div>
   <div class="actions"><button aria-label="Copy">Copy</button><button aria-label="Retry">Retry</button></div>
 </div></div>
@@ -87,6 +88,7 @@ async function toast(page, text) {
     await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'https://claude.ai' });
     await ctx.route('https://claude.ai/**', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: CHAT }));
     // Later routes win: the mock Claude site serves the icon its <link rel="icon"> names (Playwright can't route /favicon.ico itself).
+    await ctx.route('https://claude.ai/api/files/shot/preview', (r) => r.fulfill({ contentType: 'image/png', body: Buffer.from(SHOT, 'base64') }));
     await ctx.route('https://claude.ai/images/icon-32.png', (r) => r.fulfill({ contentType: 'image/png', body: Buffer.from(FAVICON, 'base64') }));
     await ctx.route('https://chatgpt.com/**', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: GPT_CHAT }));
 
@@ -253,9 +255,10 @@ async function toast(page, text) {
     assert((await (await pdfDl).suggestedFilename()).endsWith('.pdf'));
     // Icons: the site's favicon (an image) beside Claude's reply; the person icon is vector art, not an image.
     const imgs = execFileSync('pdfimages', ['-list', pdfFile]).toString().trim().split('\n').slice(2).filter((l) => /^\s*\d+\s+\d+\s+image\b/.test(l)); // an smask is the same icon's transparency
-    assert.equal(imgs.length, 1, 'favicon embedded once: ' + imgs.join(' | '));
+    assert.equal(imgs.length, 2, 'favicon + your screenshot: ' + imgs.join(' | '));
+    assert(imgs.some((l) => /\b300\s+200\b/.test(l)), 'screenshot embedded at full size (the /preview, not the tile)');
     await toast(page, 'Saved as PDF');
-    ok('Menu "Save as PDF" downloads a real PDF (pdfmake): title, messages, "Exported with ChatSave", page numbers, the site\'s own favicon beside the AI');
+    ok('Menu "Save as PDF" downloads a real PDF (pdfmake): title, messages, "Exported with ChatSave", page numbers, the site\'s own favicon beside the AI, your pasted screenshot');
 
     /* "Export whole chat" in the reply's menu: the preview then holds every turn, and the choice is remembered. */
     await openMenu(page);
@@ -292,6 +295,8 @@ async function toast(page, text) {
     assert.equal(await pv.textContent('#count'), '2 messages');
     assert.match(await frame().$eval('.turn.assistant .avatar img', (e) => e.src), /^data:image\/png;base64,/);
     assert.equal(await frame().$$eval('.turn.user .avatar svg', (x) => x.length), 1);
+    assert.deepEqual(await frame().$$eval('.turn.user .content img', (x) => x.map((i) => [i.alt, i.src.slice(0, 23)])), [['shot.png', 'data:image/jpeg;base64,']]);
+    assert.equal((await frame().textContent('.turn.assistant .content')).split('written once').length - 1, 1, 'curly-quote sentence not repeated');
     await pv.setViewportSize({ width: 1280, height: 900 });
     await pv.screenshot({ path: `${SHOTS}/5-preview.png` });
     await pv.uncheck('#inc-user');
@@ -316,7 +321,7 @@ async function toast(page, text) {
       return [a && a.type, b];
     });
     assert.deepEqual(kinds, ['application/pdf', null]);
-    ok('Full preview: site favicon on the AI, person icon on you; menu button opens it, Include switches re-render it, Markdown and PDF downloads follow them; emoji dropped, Japanese goes to the print window');
+    ok('Full preview: site favicon on the AI, person icon on you; your pasted screenshot embedded; claude.ai curly-quote text not repeated; menu button opens it, Include switches re-render it, Markdown and PDF downloads follow them; emoji dropped, Japanese goes to the print window');
 
     /* Real PDF with Chrome's own header/footer turned on: ours replace them; long code starts on page 1. */
     const longConv = { title: 'Write HTML Heading', source: 'chatgpt', sourceName: 'ChatGPT', url: 'https://chatgpt.com/c/abc', exportedAt: new Date().toISOString(), messages: [

@@ -38,7 +38,8 @@
     /* merge adjacent plain text runs */
     return out.reduce((acc, i) => {
       const p = acc[acc.length - 1];
-      if (p && p.t === 'text' && i.t === 'text') p.v += i.v; else acc.push(i);
+      // a new object: the pieces live in `out`, which nested calls share, so changing them in place repeats text
+      if (p && p.t === 'text' && i.t === 'text') acc[acc.length - 1] = { t: 'text', v: p.v + i.v }; else acc.push(i);
       return acc;
     }, []);
   }
@@ -163,8 +164,15 @@
         .filter((r) => { const k = r.closest(skipSel); return !(k && el.contains(k)); }) // not inside a tool/thinking chip
         .filter((r, _, arr) => !arr.some((o) => o !== r && o.contains(r)));            // outermost only
     }
+    if (!roots.length) roots = [el];
+    const row = SEL.attachmentImage && (el.closest('article') || el.closest(SEL.turn.join(',')));
+    const pics = row ? [...new Set(S.qa(SEL.attachmentImage, row))].filter((img) => !roots.some((r) => r.contains(img))) : [];
     const out = [];
-    if (roots.length) for (const r of roots) blocks(r, out); else blocks(el, out);
+    for (const n of [...roots, ...pics].sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))) {
+      if (n.tagName !== 'IMG') { blocks(n, out); continue; }
+      const name = n.closest('button[data-testid="file-thumbnail"]')?.getAttribute('aria-label') || n.parentElement?.querySelector(':scope > span')?.textContent || '';
+      out.push({ type: 'image', src: n.currentSrc || n.src, alt: name.replace(/,\s*[A-Z0-9]+$/, '').trim() });
+    }
     return { id: `m${idx + 1}`, role, blocks: tidy(out) };
   }
 

@@ -67,6 +67,9 @@
         'div[class*="thinking" i]'
       ],
       thinking: ['[data-testid*="thinking" i]', 'details', 'div[class*="thinking" i]'],
+      /* Images attached to a message, outside its text: screenshots you paste, images Claude sends.
+         Searched in the message's row (article). Tool-step screenshots and file cards don't match. */
+      attachmentImage: ['[data-cds="MessageAttachmentsImage"] img', 'button[data-testid="file-thumbnail"] img'],
       /* Artifact cards embedded in a reply. */
       artifactCard: [
         '[data-testid*="artifact" i]',

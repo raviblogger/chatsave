@@ -59,7 +59,7 @@
         return { table: { headerRows: 1, widths: Array(n).fill('*'), body: [row(b.header, true), ...b.rows.map((r) => row(r, false))] },
           layout: { hLineColor: () => C.border, vLineColor: () => C.border, hLineWidth: () => 0.5, vLineWidth: () => 0.5 }, fontSize: 8.5, margin: [0, 0, 0, 7] };
       }
-      // shortcut: only images already inside the chat as data: URLs are drawn; linked images show their alt text. Fetch them if users ask.
+      // Images are embedded as data: URLs before export (main.js); one that couldn't be fetched shows its name.
       case 'image': return /^data:image\/(png|jpe?g);/i.test(b.src || '') ? { image: b.src, fit: [460, 360], margin: [0, 0, 0, 6] } : { text: `[${clean(b.alt) || 'Image'}]`, italics: true, color: C.muted, margin: [0, 0, 0, 6] };
       case 'rule': return { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 470, y2: 0, lineWidth: 0.5, lineColor: C.border }], margin: [0, 4, 0, 8] };
       case 'artifact': return b.code ? codeBox(`${b.title || 'Artifact'}${b.lang ? ' · ' + b.lang : ''}`, b.code)

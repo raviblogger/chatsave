@@ -21,7 +21,11 @@
   const render = () => new Promise((done) => {
     const v = view();
     $('#count').textContent = t('p_msgs', [String(v.messages.length)]);
-    f.addEventListener('load', () => { f.style.height = f.contentDocument.documentElement.scrollHeight + 'px'; done(); }, { once: true });
+    f.addEventListener('load', () => {
+      const root = f.contentDocument.documentElement, fit = () => { f.style.height = root.scrollHeight + 'px'; };
+      fit(); new ResizeObserver(fit).observe(f.contentDocument.body); // images finish loading after 'load' and grow the page
+      done();
+    }, { once: true });
     f.srcdoc = CX.exportHtml(v, { ...o(), theme: 'light', chrome: false, paper: true });
   });
   for (const c of Object.values(inc)) c.addEventListener('change', () => {

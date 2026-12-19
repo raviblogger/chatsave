@@ -144,6 +144,30 @@
     });
   }
 
+  // Fetch an image and redraw it as a data URL (fixed size, or longest side ≤ max), so exports carry it with them.
+  async function toDataUrl(href, { size, max, type = 'image/png', credentials = 'omit' }) {
+    const r = await fetch(href, { credentials });
+    if (!r.ok) throw new Error(r.status);
+    const bmp = await createImageBitmap(await r.blob());
+    const k = max ? Math.min(1, max / Math.max(bmp.width, bmp.height)) : 0;
+    const cv = new OffscreenCanvas(size || Math.round(bmp.width * k), size || Math.round(bmp.height * k));
+    const g = cv.getContext('2d');
+    if (type === 'image/jpeg') { g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); } // JPEG has no transparency
+    g.drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await cv.convertToBlob({ type, quality: 0.85 });
+    return new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(blob); });
+  }
+
+  // Images in the chat link to the site (and need its login): embed them for the PDF and pages.
+  async function embedImages(conv) {
+    for (const b of conv.messages.flatMap((m) => m.blocks)) {
+      if (b.type !== 'image' || !b.src || b.src.startsWith('data:')) continue;
+      for (const href of [b.src.replace(/\/thumbnail(?=\?|$)/, '/preview'), b.src]) { // Claude's small tiles have a full-size /preview
+        try { b.src = await toDataUrl(href, { max: 1600, type: 'image/jpeg', credentials: 'include' }); break; } catch { /* keep the link */ }
+      }
+    }
+  }
+
   // The site's own favicon as a 64px PNG data URL, so exports show the platform's icon beside its replies.
   let iconP;
   function siteIcon() {
@@ -152,13 +176,7 @@
       const links = [...document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]')].sort((a, b) => px(b) - px(a));
       for (const href of [...links.map((l) => l.href), location.origin + '/favicon.ico']) {
         try {
-          const r = await fetch(href, { credentials: 'omit' });
-          if (!r.ok) continue;
-          const bmp = await createImageBitmap(await r.blob());
-          const cv = new OffscreenCanvas(64, 64);
-          cv.getContext('2d').drawImage(bmp, 0, 0, 64, 64);
-          const blob = await cv.convertToBlob({ type: 'image/png' });
-          return await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(blob); });
+          return await toDataUrl(href, { size: 64 });
         } catch { /* cross-origin without CORS, SVG, or not an image: try the next one */ }
       }
       return null;
@@ -167,7 +185,7 @@
 
   async function run(id, conv, o) {
     if (!conv.messages.length) return CX.ui.toast(CX.t('t_empty'), 'error');
-    if (['pdf', 'preview', 'html', 'publish-page'].includes(id)) conv.icon ??= await siteIcon();
+    if (['pdf', 'preview', 'html', 'publish-page'].includes(id)) { conv.icon ??= await siteIcon(); await embedImages(conv); }
     const name = (ext) => CX.filename(conv, ext, o.filenamePattern);
     try {
       switch (id) {
