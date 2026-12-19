@@ -75,7 +75,7 @@ main{flex:999 1 560px;min-width:0;max-width:760px;display:flex;flex-direction:co
 .avatar{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
 .turn.user .avatar{background:var(--accent);color:#fff}
 .turn.assistant .avatar{background:var(--surface);border:1px solid var(--border);color:var(--fg)}
-.avatar img{width:22px;height:22px;border-radius:4px}.pill img{width:14px;height:14px;border-radius:3px}
+.avatar img{width:22px;height:22px;border-radius:4px}.role .time{float:right;font-weight:400;letter-spacing:0;text-transform:none}.pill img{width:14px;height:14px;border-radius:3px}
 .turn>.content{flex:1;min-width:0}
 .turn.user>.content{padding:16px 20px;border-radius:12px;background:var(--tint);border:1px solid var(--border)}
 .role{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
@@ -160,7 +160,7 @@ ${PAPER}
 
     const turns = msgs.map((m) => {
       const user = m.role === 'user';
-      return `<section class="turn ${m.role}" id="${m.id}"><span class="avatar" aria-hidden="true">${user ? (author ? esc(author.trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()) : ICON_USER) : AI_ICON}</span><div class="content"><div class="role">${user ? 'You' : srcName}</div><div class="msg">${m.blocks.map(block).join('\n')}</div></div></section>`;
+      return `<section class="turn ${m.role}" id="${m.id}"><span class="avatar" aria-hidden="true">${user ? (author ? esc(author.trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()) : ICON_USER) : AI_ICON}</span><div class="content"><div class="role">${user ? 'You' : esc(srcName)}${m.time ? `<span class="time">${esc(new Date(m.time).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }))}</span>` : ''}</div><div class="msg">${m.blocks.map(block).join('\n')}</div></div></section>`;
     }).join('\n');
 
     const badgeHtml = badge ? `<a class="badge" href="${esc(badge.href)}" rel="noopener"><span class="dot">${ICON_ARROW}</span>${esc(badge.label)}</a>` : '';
@@ -189,7 +189,7 @@ ${chrome ? `<header class="top"><div class="wrap">
 </div></header>` : ''}
 ${includeMeta ? `<div class="wrap head" id="top">
   <h1 class="title">${esc(conv.title)}</h1>
-  <div class="meta"><span class="pill">${AI_ICON} ${esc(srcName)}</span><span>${conv.messages.length} messages</span><span>·</span><span>${esc(date)}</span>${conv.url ? `<span class="url">${esc(conv.url)}</span>` : ''}</div>
+  <div class="meta"><span class="pill">${AI_ICON} ${esc(srcName)}</span>${conv.model ? `<span>${esc(conv.model)}</span><span>·</span>` : ''}<span>${conv.messages.length} messages</span><span>·</span><span>${esc(date)}</span>${conv.url ? `<span class="url">${esc(conv.url)}</span>` : ''}</div>
   <p class="summary" style="margin:12px 0 0;color:var(--muted);max-width:720px">${esc(summary(conv))}</p>
 </div>` : ''}
 <div class="wrap body">${toc}<main>${turns}</main></div>

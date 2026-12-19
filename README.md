@@ -34,6 +34,7 @@ src/bg/service-worker.js    Fylo OAuth 2.1 (PKCE + dynamic registration), publis
 src/export/pdf.js           PDF built in the page with pdfmake (no print window)
 src/print/print.{html,css,js}  Full preview page: the chat as it prints, Download buttons, Include switches
 lib/pdfmake.min.js          pdfmake 0.2.23 (MIT, see lib/pdfmake.LICENSE), loaded only when a PDF is made
+lib/marked.umd.js           marked 15 (MIT, see lib/marked.LICENSE.md): turns Claude's Markdown into blocks, loaded only for a whole-chat Claude export
 lib/pdf-fonts.js            Fonts for it: Roboto (Apache-2.0) with symbols from DejaVu Sans, DejaVu Sans Mono subset (Bitstream Vera licence, see lib/dejavu.LICENSE)
 src/popup/popup.{html,css,js}
 src/welcome/welcome.{html,css}  Guide page, opened once on install
@@ -116,3 +117,7 @@ Open DevTools on a chat, inspect a reply, and add the new stable attribute (`dat
 3. Message selection UI (checkboxes + Shift-click range) for partial exports.
 4. ChatGPT parser, then Gemini — each as its own store listing sharing this codebase.
 5. Firefox build (MV3 with `browser_specific_settings`), Edge Add-ons listing.
+
+## Claude whole-chat exports
+
+claude.ai keeps only the messages near the screen in the page. A whole-chat export (toolbar icon, or "Export whole chat" in a reply's menu) therefore reads the conversation from claude.ai's own API with your login: `/api/organizations/{org}/chat_conversations/{id}`, following the branch you're viewing. That gives every message, the chat's title, the model and each message's time; text parts only (no tool calls, tool output or thinking). If the API read fails, ChatSave falls back to scrolling the page. Exporting a single reply still reads the page.

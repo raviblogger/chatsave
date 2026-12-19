@@ -86,7 +86,8 @@
       "resources": [
         "src/print/print.html",
         "lib/pdfmake.min.js",
-        "lib/pdf-fonts.js"
+        "lib/pdf-fonts.js",
+        "lib/marked.umd.js"
       ],
       "matches": [
         "https://aistudio.google.com/*",

@@ -87,6 +87,8 @@
   const AV_AI = `<svg width="13" height="13" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="${C.tint}" stroke="${C.border}"/><g transform="translate(5.5 5.5) scale(0.54)" fill="none" stroke="${C.fg}" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></g></svg>`;
   const avatar = (user, icon) => user ? { width: 14, svg: AV_USER } : /^data:image\/png;/.test(icon || '') ? { width: 14, image: icon, fit: [13, 13] } : { width: 14, svg: AV_AI };
 
+  const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
   function docDefinition(conv, opts) {
     const msgs = conv.messages.filter((m) => opts.includePrompts !== false || m.role !== 'user');
     const src = conv.sourceName || conv.source;
@@ -95,7 +97,7 @@
     if (opts.includeMeta !== false) {
       const date = new Date(conv.exportedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
       content.push({ text: clean(conv.title), fontSize: 18, bold: true, margin: [0, 0, 0, 5] },
-        { text: `${clean(src)}  ·  ${conv.messages.length} messages  ·  ${date}`, fontSize: 8.5, color: C.muted },
+        { text: [clean(src), conv.model, `${conv.messages.length} messages`, date].filter(Boolean).join('  ·  '), fontSize: 8.5, color: C.muted },
         conv.url ? { text: conv.url, link: conv.url, fontSize: 8, color: C.muted, margin: [0, 2, 0, 0] } : '',
         { ...line, margin: [0, 8, 0, 0] });
     }
@@ -107,7 +109,8 @@
         stack: [
           { columns: [
             avatar(user, conv.icon),
-            { width: '*', text: user ? 'You' : clean(src), bold: true, fontSize: 9.5, margin: [5, 1, 0, 0] }
+            { width: '*', text: user ? 'You' : clean(src), bold: true, fontSize: 9.5, margin: [5, 1, 0, 0] },
+            m.time ? { width: 'auto', text: when(m.time), fontSize: 7.5, color: C.faint, margin: [0, 2, 0, 0] } : ''
           ], margin: [0, 0, 0, 4] },
           user
             ? { table: { widths: ['*'], body: [[{ stack: body, fillColor: C.tint, margin: [7, 5, 7, 0] }]] }, layout: 'noBorders', margin: [19, 0, 0, 0] }

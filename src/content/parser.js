@@ -191,7 +191,47 @@
   }
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  /* claude.ai keeps only the rows near the screen in the page, so a whole-chat export
+     reads the conversation from claude.ai's own API (your login, same origin): every
+     message on the branch you're viewing, the title, the model and the times. */
+  async function claudeApi() {
+    const id = location.pathname.match(/\/chat\/([0-9a-f-]{36})/i)?.[1];
+    if (!id) return null;
+    const get = (u) => fetch(u, { credentials: 'include' }).then((r) => { if (!r.ok) throw new Error(`${u} → ${r.status}`); return r.json(); });
+    const org = decodeURIComponent(document.cookie.match(/(?:^|;\s*)lastActiveOrg=([^;]+)/)?.[1] || '') || [].concat(await get('/api/organizations')).find((o) => o?.uuid)?.uuid;
+    const raw = await get(`/api/organizations/${org}/chat_conversations/${id}?tree=True&rendering_mode=messages&render_all_tools=true`);
+    const byId = new Map((raw.chat_messages || []).map((m) => [m.uuid, m]));
+    const path = [];
+    for (let m = byId.get(raw.current_leaf_message_uuid); m && path.length < byId.size; m = byId.get(m.parent_message_uuid)) path.unshift(m);
+    if (!path.length) path.push(...byId.values());
+    if (!globalThis.marked) await import(chrome.runtime.getURL('lib/marked.umd.js'));
+    const conv = CX.model.create(SEL.key, SEL.name, raw.name || title(), location.origin + location.pathname);
+    conv.model = raw.model || '';
+    path.forEach((m, i) => {
+      const user = m.sender === 'human', out = [];
+      for (const f of [...(m.files || []), ...(m.files_v2 || [])]) {
+        const src = f.preview_url || f.preview_asset?.url || f.thumbnail_url;
+        if (f.file_kind === 'image' && src && !out.some((b) => b.alt === f.file_name)) out.push({ type: 'image', src: new URL(src, location.origin).href, alt: f.file_name || '' });
+      }
+      // Text parts only: tool calls, tool results and thinking are left out, as on the page.
+      const md = Array.isArray(m.content) && m.content.length ? m.content.filter((c) => c.type === 'text' && c.text).map((c) => c.text).join('\n\n') : (m.text || '');
+      if (user) { // your prompt is shown as typed, not as Markdown
+        for (const p of md.split(/\n{2,}/)) if (p.trim()) out.push({ type: 'paragraph', inlines: p.split('\n').flatMap((l, k) => (k ? [{ t: 'br' }] : []).concat({ t: 'text', v: l })) });
+      } else blocks(new DOMParser().parseFromString(globalThis.marked.parse(md), 'text/html').body, out);
+      conv.messages.push({ id: `m${i + 1}`, role: user ? 'user' : 'assistant', time: m.created_at || '', blocks: tidy(out) });
+    });
+    return conv;
+  }
+
   CX.parser = {
+    /* The whole chat: from claude.ai's API where we can, else by scrolling the page. */
+    async full() {
+      if (SEL.key === 'claude') {
+        try { const c = await claudeApi(); if (c?.messages.length) return c; } catch (e) { console.warn('ChatSave: Claude API read failed, reading the page instead', e); }
+      }
+      await this.loadAll();
+      return this.conversation();
+    },
     /* Claude lazy-loads older turns. Scroll to the top until the count stops
        growing, then restore the scroll position. onProgress(count) is optional. */
     async loadAll(onProgress) {

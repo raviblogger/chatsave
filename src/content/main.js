@@ -139,7 +139,7 @@
     const update = (await chrome.runtime.sendMessage({ type: 'fylo.site', chat: conv.url }).catch(() => null))?.update || null;
     CX.ui.menu(btn, { scope, hasCode, update, hidden: settings.hiddenItems, site: SEL.name, includePrompts: settings.includePrompts, wholeChat: settings.wholeChat }, async (id, o) => {
       let full = conv;
-      if (scope === 'chat' || o.wholeChat) { await CX.parser.loadAll(); full = CX.parser.conversation(); }
+      if (scope === 'chat' || o.wholeChat) full = await CX.parser.full();
       run(id, full, { ...settings, ...o });
     });
   }
@@ -257,7 +257,7 @@
 
   /* Popup asks the page to export the whole chat. */
   chrome.runtime.onMessage.addListener((msg, _s, reply) => {
-    if (msg?.type === 'export') { CX.parser.loadAll().then(() => run(msg.id, CX.parser.conversation(), { ...settings, ...(msg.opts || {}) })).then(() => reply({ ok: true })); return true; }
+    if (msg?.type === 'export') { CX.parser.full().then((c) => run(msg.id, c, { ...settings, ...(msg.opts || {}) })).then(() => reply({ ok: true })); return true; }
     if (msg?.type === 'ping') { reply({ ok: true, messages: CX.parser.messageElements().length }); }
     if (msg?.type === 'diag') { reply({ ok: true, text: diag() }); }
   });

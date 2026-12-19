@@ -30,6 +30,29 @@ const CHAT = `<!DOCTYPE html><html><head><title>Coffee page - Claude</title><lin
 <script>document.getElementById('artCopy').onclick = () => navigator.clipboard.writeText(${JSON.stringify(PAGE_HTML)});</script>
 </body></html>`;
 
+/* claude.ai keeps only rows near the screen in the page: this chat shows just its last exchange,
+   while its API (mocked below) holds all of it, plus an abandoned branch that must not export. */
+const API_CHAT_ID = '11111111-2222-3333-4444-555555555555';
+const API_CHAT = `<!DOCTYPE html><html><head><title>Long chat - Claude</title></head><body><main>
+<div class="shell-turn" style="height:300px"></div>
+<div data-test-render-count="3"><div data-testid="user-message"><p>Last question</p></div></div>
+<div data-test-render-count="4"><div class="font-claude-response"><div class="standard-markdown"><p>Last answer.</p></div>
+  <div class="actions"><button aria-label="Copy">Copy</button></div></div></div></main></body></html>`;
+const API_JSON = {
+  name: 'API chat title', model: 'claude-opus-5-5', current_leaf_message_uuid: 'a2',
+  chat_messages: [
+    { uuid: 'u1', parent_message_uuid: '00000000-0000-4000-8000-000000000000', sender: 'human', created_at: '2026-12-18T16:06:00Z', content: [{ type: 'text', text: 'First question\nsecond line' }],
+      files: [{ file_kind: 'image', file_name: 'pasted.png', preview_url: '/api/org1/files/f1/preview', thumbnail_url: '/api/org1/files/f1/thumbnail' }] },
+    { uuid: 'a1', parent_message_uuid: 'u1', sender: 'assistant', created_at: '2026-12-18T16:08:00Z', content: [
+      { type: 'text', text: '## Plan\n\n| Fix | Applies |\n|---|---|\n| 1 | yes |\n\n```js\nconst x = 1;\n```' },
+      { type: 'tool_use', name: 'bash', input: { command: 'ls' } }, { type: 'tool_result', content: [{ type: 'text', text: 'TOOL OUTPUT' }] },
+      { type: 'text', text: 'Done with **bold** and `code`.' }] },
+    { uuid: 'u2x', parent_message_uuid: 'a1', sender: 'human', created_at: '2026-12-18T16:09:00Z', content: [{ type: 'text', text: 'Abandoned branch' }] },
+    { uuid: 'u2', parent_message_uuid: 'a1', sender: 'human', created_at: '2026-12-18T16:10:00Z', content: [{ type: 'text', text: 'Last question' }] },
+    { uuid: 'a2', parent_message_uuid: 'u2', sender: 'assistant', created_at: '2026-12-18T16:11:00Z', content: [{ type: 'text', text: 'Last answer.' }] }
+  ]
+};
+
 /* ChatGPT: an HTML code block showing its Preview tab, so its code isn't in the page until "Code" is clicked. */
 const GPT_CHAT = `<!DOCTYPE html><html><head><title>Write HTML Heading</title></head><body><main>
 <article data-turn="user"><div data-message-author-role="user"><p>Write me an HTML page.</p></div></article>
@@ -88,6 +111,10 @@ async function toast(page, text) {
     await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'https://claude.ai' });
     await ctx.route('https://claude.ai/**', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: CHAT }));
     // Later routes win: the mock Claude site serves the icon its <link rel="icon"> names (Playwright can't route /favicon.ico itself).
+    await ctx.route('https://claude.ai/api/organizations', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ uuid: 'org1' }]) }));
+    await ctx.route(`https://claude.ai/api/organizations/org1/chat_conversations/${API_CHAT_ID}?**`, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(API_JSON) }));
+    await ctx.route('https://claude.ai/api/org1/files/f1/preview', (r) => r.fulfill({ contentType: 'image/png', body: Buffer.from(SHOT, 'base64') }));
+    await ctx.route(`https://claude.ai/chat/${API_CHAT_ID}`, (r) => r.fulfill({ contentType: 'text/html', body: API_CHAT }));
     await ctx.route('https://claude.ai/api/files/shot/preview', (r) => r.fulfill({ contentType: 'image/png', body: Buffer.from(SHOT, 'base64') }));
     await ctx.route('https://claude.ai/images/icon-32.png', (r) => r.fulfill({ contentType: 'image/png', body: Buffer.from(FAVICON, 'base64') }));
     await ctx.route('https://chatgpt.com/**', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: GPT_CHAT }));
@@ -279,6 +306,37 @@ async function toast(page, text) {
     assert(!(await page.isChecked('[data-opt="wholeChat"]')), 'untick remembered too');
     await page.keyboard.press('Escape');
     ok('Reply menu "Export whole chat": all 4 messages, not just this reply; the tick is remembered');
+
+    /* A long Claude chat whose page holds only the last exchange: whole-chat export reads claude.ai's API. */
+    {
+      const p2 = await ctx.newPage();
+      p2.on('pageerror', (e) => errors.push('api chat: ' + e.message));
+      await p2.goto(`https://claude.ai/chat/${API_CHAT_ID}`);
+      await p2.waitForSelector('.cx-btn[data-cx-scope="message"]', { timeout: 10000 });
+      await openMenu(p2);
+      await p2.check('[data-opt="wholeChat"]');
+      const apiP = ctx.waitForEvent('page', { predicate: (p) => p.url().includes('/src/print/print.html'), timeout: 15000 });
+      await p2.click('.cx-preview');
+      const ap = await apiP;
+      await ap.waitForFunction(() => document.getElementById('count')?.textContent === '4 messages', null, { timeout: 15000 });
+      const af = ap.frames().find((fr) => fr !== ap.mainFrame());
+      await af.waitForSelector('.turn');
+      assert.equal(await af.textContent('h1.title'), 'API chat title');
+      const meta = await af.textContent('.meta');
+      assert(meta.includes('claude-opus-5-5'), 'model in the header: ' + meta);
+      assert.deepEqual(await af.$$eval('.turn', (x) => x.map((t) => t.className.replace('turn ', ''))), ['user', 'assistant', 'user', 'assistant']);
+      assert.match(await af.textContent('.turn.user .role .time'), /18 Dec 2026/);
+      const body = await af.textContent('main');
+      for (const t of ['First question', 'second line', 'Plan', 'const x = 1;', 'Done with bold and code.', 'Last answer.']) assert(body.includes(t), 'has ' + t);
+      for (const t of ['Abandoned branch', 'TOOL OUTPUT']) assert(!body.includes(t), 'leaves out ' + t);
+      assert.equal(await af.$$eval('table td', (x) => x.map((c) => c.textContent).join('|')), '1|yes');
+      assert.deepEqual(await af.$$eval('.turn.user .content img', (x) => x.map((i) => [i.alt, i.src.slice(0, 23)])), [['pasted.png', 'data:image/jpeg;base64,']]);
+      await ap.close();
+      await openMenu(p2);
+      await p2.uncheck('[data-opt="wholeChat"]');
+      await p2.close();
+      ok('Long Claude chat (page shows only the last exchange): whole-chat export reads claude.ai\'s API: all 4 messages on the current branch, title, model, times, table, code, your image; tool output and the abandoned branch left out');
+    }
 
     /* Menu "Open full preview": its own button below the items. */
     await openMenu(page);
