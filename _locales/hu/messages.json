@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: AI-csevegés exportálása – ChatGPT, Claude, Gemini PDF-be, MD"
+ },
+ "extDesc": {
+  "message": "ChatGPT, Claude, Gemini, Grok, DeepSeek és más exportálása PDF, Word, Markdown, Notion formába. Ingyenes, fiók nélkül."
+ },
+ "m_head_reply": {
+  "message": "Válasz exportálása"
+ },
+ "m_md": {
+  "message": "Mentés Markdownként"
+ },
+ "m_copy": {
+  "message": "Másolás Markdownként"
+ },
+ "m_docx": {
+  "message": "Mentés Wordként (.docx)"
+ },
+ "m_pdf": {
+  "message": "Mentés PDF-ként"
+ },
+ "m_html": {
+  "message": "Mentés weboldalként (HTML)"
+ },
+ "m_txt": {
+  "message": "Mentés szövegként"
+ },
+ "m_json": {
+  "message": "Mentés JSON-ként"
+ },
+ "m_notion": {
+  "message": "Szinkronizálás a Notionnel"
+ },
+ "m_pubpage": {
+  "message": "Közzététel weboldalként"
+ },
+ "m_pubcode": {
+  "message": "Kód közzététele élő oldalként"
+ },
+ "m_updcode": {
+  "message": "Élő oldal frissítése"
+ },
+ "m_prompts": {
+  "message": "A kérdéseim is"
+ },
+ "m_asnew": {
+  "message": "Közzététel új oldalként"
+ },
+ "b_publish": {
+  "message": "Közzététel"
+ },
+ "b_publishing": {
+  "message": "Közzététel…"
+ },
+ "b_pub_title": {
+  "message": "A kód közzététele élő oldalként a Fylo.Hoston"
+ },
+ "t_notpage": {
+  "message": "Ez a kód nem HTML-weboldal, így nincs mit közzétenni."
+ },
+ "t_pubfail": {
+  "message": "A közzététel nem sikerült"
+ },
+ "t_empty": {
+  "message": "Még nincs mit exportálni. A csevegés üresnek tűnik."
+ },
+ "t_saved_md": {
+  "message": "Mentve Markdownként"
+ },
+ "t_copied_md": {
+  "message": "Markdown másolva"
+ },
+ "t_saved_txt": {
+  "message": "Mentve szövegként"
+ },
+ "t_saved_json": {
+  "message": "Mentve JSON-ként"
+ },
+ "t_saved_docx": {
+  "message": "Mentve Wordként"
+ },
+ "t_saved_html": {
+  "message": "Mentve weboldalként"
+ },
+ "t_notion_sending": {
+  "message": "Küldés a Notionbe…"
+ },
+ "t_notion_fail": {
+  "message": "A Notion-szinkronizálás nem sikerült"
+ },
+ "t_notion_saved": {
+  "message": "Mentve a Notionbe ($1 blokk)"
+ },
+ "t_print_fail": {
+  "message": "Nem sikerült megnyitni a nyomtatási nézetet"
+ },
+ "t_pdf_hint": {
+  "message": "A nyomtatási ablakban válaszd a „Mentés PDF-ként” lehetőséget"
+ },
+ "t_export_fail": {
+  "message": "Az exportálás nem sikerült"
+ },
+ "t_publishing_site": {
+  "message": "Oldal közzététele…"
+ },
+ "t_publishing_page": {
+  "message": "Lap közzététele…"
+ },
+ "t_pending": {
+  "message": "Jóváhagyásra vár · Az AI Safe Mode be van kapcsolva, ezért a módosítás még nem él. Hagyd jóvá a Fylo irányítópulton, és ezen a címen élesedik."
+ },
+ "t_open_preview": {
+  "message": "Előnézet megnyitása"
+ },
+ "t_approve": {
+  "message": "Jóváhagyás a Fylo-ban"
+ },
+ "t_updated": {
+  "message": "Az oldal frissült · Ugyanaz a cím, új verzió · link másolva"
+ },
+ "t_published": {
+  "message": "Közzétéve · link másolva"
+ },
+ "t_open": {
+  "message": "Megnyitás"
+ },
+ "t_close": {
+  "message": "Bezárás"
+ },
+ "t_plans": {
+  "message": "Csomagok megtekintése"
+ },
+ "t_loading": {
+  "message": "A teljes csevegés betöltése… $1 üzenet"
+ },
+ "e_not_connected": {
+  "message": "Nincs kapcsolat a Fylo.Hosttal"
+ },
+ "e_plan": {
+  "message": "Elérted a Fylo-csomagod korlátját."
+ },
+ "e_rate": {
+  "message": "Túl sok kérés. Próbáld újra egy perc múlva."
+ },
+ "e_signin": {
+  "message": "A bejelentkezés megszakadt. Próbáld újra."
+ },
+ "e_notion_nc": {
+  "message": "Nincs kapcsolat a Notionnel"
+ },
+ "e_notion_token": {
+  "message": "Először add meg a Notion-tokened a ChatSave ablakban."
+ },
+ "e_notion_parent": {
+  "message": "Válassz oldalt a Notion-exportokhoz a ChatSave ablakban."
+ },
+ "p_tab_export": {
+  "message": "Exportálás"
+ },
+ "p_tab_connect": {
+  "message": "Kapcsolatok"
+ },
+ "p_tab_settings": {
+  "message": "Beállítások"
+ },
+ "p_save_chat": {
+  "message": "A teljes csevegés mentése"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Weboldal"
+ },
+ "p_text": {
+  "message": "Szöveg"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Működik itt"
+ },
+ "p_diag": {
+  "message": "Oldaldiagnosztika másolása"
+ },
+ "p_diag_done": {
+  "message": "Diagnosztika másolva"
+ },
+ "p_open_chat": {
+  "message": "Nyiss meg egy AI-csevegést"
+ },
+ "p_reload": {
+  "message": "Töltsd újra a csevegés lapját"
+ },
+ "p_no_msgs": {
+  "message": "Még nincsenek üzenetek"
+ },
+ "p_msgs": {
+  "message": "$1 üzenet"
+ },
+ "p_fylo_desc": {
+  "message": "Tegyél közzé egy csevegést weboldalként, vagy egy válasz kódját élő oldalként."
+ },
+ "p_connect": {
+  "message": "Összekapcsolás"
+ },
+ "p_disconnect": {
+  "message": "Leválasztás"
+ },
+ "p_connected": {
+  "message": "Összekapcsolva"
+ },
+ "p_not_connected": {
+  "message": "Nincs összekapcsolva"
+ },
+ "p_notion_desc": {
+  "message": "Hozz létre belső integrációt a notion.so/my-integrations oldalon, oszd meg vele az oldalt, majd illeszd be a tokenjét. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "Mentés ide"
+ },
+ "p_choose_page": {
+  "message": "Válassz oldalt…"
+ },
+ "p_loading_pages": {
+  "message": "Oldalak betöltése…"
+ },
+ "p_no_pages": {
+  "message": "Nincs az integrációval megosztott oldal"
+ },
+ "p_paste_token": {
+  "message": "Illeszd be a Notion-integráció tokenjét"
+ },
+ "p_token_rejected": {
+  "message": "A Notion elutasította a tokent"
+ },
+ "p_no_pages_yet": {
+  "message": "Összekapcsolva, de még nincs az integrációval megosztott oldal"
+ },
+ "p_wrong": {
+  "message": "Hiba történt"
+ },
+ "p_show_menu": {
+  "message": "Megjelenítés az Exportálás menüben"
+ },
+ "p_pub_web": {
+  "message": "Weboldal közzététele"
+ },
+ "p_pub_code": {
+  "message": "Kód közzététele"
+ },
+ "p_keep_one": {
+  "message": "Legalább egy elem maradjon a menüben"
+ },
+ "p_filename": {
+  "message": "Fájlnév"
+ },
+ "p_filename_hint": {
+  "message": "Használd: {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Oldalak témája"
+ },
+ "p_light": {
+  "message": "Világos"
+ },
+ "p_dark": {
+  "message": "Sötét"
+ },
+ "p_auto": {
+  "message": "Rendszer szerint"
+ },
+ "p_author": {
+  "message": "A neved az oldalakon"
+ },
+ "p_optional": {
+  "message": "nem kötelező"
+ },
+ "p_privacy": {
+  "message": "Minden a böngésződben készül. Semmi sem töltődik fel, hacsak közzé nem teszed."
+ },
+ "pr_nothing": {
+  "message": "Nincs mit nyomtatni. Térj vissza a csevegéshez, és próbáld újra."
+ },
+ "g_title": {
+  "message": "Üdv a ChatSave-ben"
+ },
+ "g_eyebrow": {
+  "message": "Telepítve, használatra kész"
+ },
+ "g_h1": {
+  "message": "Köszönjük, hogy telepítetted a ChatSave-et"
+ },
+ "g_lead": {
+  "message": "Ments el bármilyen AI-csevegést PDF, Word, Markdown és más formában, egy kattintással. Minden a böngésződben történik."
+ },
+ "g_open": {
+  "message": "$1 megnyitása"
+ },
+ "g_pin_h": {
+  "message": "Először tűzd ki az eszköztárra"
+ },
+ "g_pin_p": {
+  "message": "Kattints a Chrome jobb felső sarkában a puzzle ikonra, majd a ChatSave melletti rajzszögre."
+ },
+ "g_how": {
+  "message": "Így mentesz el egy csevegést"
+ },
+ "g_s1_h": {
+  "message": "Nyiss meg egy csevegést"
+ },
+ "g_s1_p": {
+  "message": "A ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot és más oldalakon."
+ },
+ "g_s2_h": {
+  "message": "Teljes csevegés: az eszköztár ikonja"
+ },
+ "g_s2_p": {
+  "message": "Kattints a ChatSave-re az eszköztáron. Az Exportálás lapon válaszd a PDF, Word, Markdown, Weboldal, Szöveg vagy JSON lehetőséget."
+ },
+ "g_s3_h": {
+  "message": "Egy válasz: az Exportálás ikon"
+ },
+ "g_s3_p": {
+  "message": "Minden AI-válasz alatt, a Másolás mellett, az Exportálás ikon elmenti, másolja vagy a Notionbe küldi a választ."
+ },
+ "g_tip": {
+  "message": "A PDF azonnal letöltődik. Ha helyette a nyomtatási ablak nyílik meg, válaszd a „Mentés PDF-ként” lehetőséget."
+ },
+ "g_more": {
+  "message": "Mit tehetsz még"
+ },
+ "g_pub_h": {
+  "message": "Közzététel a weben"
+ },
+ "g_pub_p": {
+  "message": "A válaszban lévő HTML-kód Közzététel gombot kap. Ugyanabból a csevegésből újra közzétéve ugyanaz a link frissül."
+ },
+ "g_notion_h": {
+  "message": "Szinkronizálás a Notionnel"
+ },
+ "g_notion_p": {
+  "message": "A Kapcsolatok lapon illessz be egy Notion-integrációs tokent, és válaszd ki, melyik oldal alá kerüljenek a csevegések."
+ },
+ "g_set_h": {
+  "message": "Szabd testre"
+ },
+ "g_set_p": {
+  "message": "A Beállítások lapon válaszd ki, mit mutasson az Exportálás menü, a fájlnevet, az oldalak témáját és a neved az oldalakon."
+ },
+ "g_clip": {
+  "message": "Ha a Chrome engedélyt kér a vágólap megtekintésére, kattints az Engedélyezés gombra. A ChatSave csak a közzétett kód beolvasására és az új link másolására használja."
+ },
+ "g_private": {
+  "message": "Alapból privát: semmi sem töltődik fel, hacsak nem a Közzétételt vagy a Notiont választod."
+ },
+ "g_help": {
+  "message": "Segítség kell?"
+ },
+ "g_privacy": {
+  "message": "Adatvédelem"
+ },
+ "pv_open": {
+  "message": "Teljes előnézet megnyitása"
+ },
+ "pv_download": {
+  "message": "Letöltés"
+ },
+ "pv_include": {
+  "message": "Belefoglalás"
+ },
+ "pv_meta": {
+  "message": "Cím és metaadatok"
+ },
+ "pv_yours": {
+  "message": "Saját üzenetek"
+ },
+ "pv_ai": {
+  "message": "AI-üzenetek"
+ },
+ "t_saved_pdf": {
+  "message": "Mentve PDF-ként"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "Válasz"
+ },
+ "m_s_whole": {
+  "message": "Teljes csevegés"
+ },
+ "m_s_copy": {
+  "message": "Másolás"
+ },
+ "m_s_preview": {
+  "message": "Előnézet"
+ },
+ "m_s_chat": {
+  "message": "Csevegés"
+ },
+ "m_s_code": {
+  "message": "Kód"
+ },
+ "m_s_prompts": {
+  "message": "Kérdéseim"
+ },
+ "m_s_update": {
+  "message": "Frissítés"
+ },
+ "m_s_new": {
+  "message": "Új oldal"
+ },
+ "t_guest": {
+  "message": "Elérhető eddig: $1 · link másolva"
+ },
+ "t_keep": {
+  "message": "Megtartom"
+ },
+ "t_kept": {
+  "message": "Mentve a fiókodba"
+ },
+ "t_expired": {
+  "message": "Ez a link lejárt. Tedd közzé újra."
+ },
+ "p_guest": {
+  "message": "Nincs fiókod? A linked 30 percig működik. Kapcsold össze a Fylo.Hostot, hogy megtartsd és később frissíthesd."
+ },
+ "r_ask": {
+  "message": "Már $1 alkalommal használtad a ChatSave-et. Értékeled?"
+ },
+ "r_rate": {
+  "message": "A ChatSave értékelése"
+ },
+ "r_later": {
+  "message": "Most nem"
+ },
+ "r_report": {
+  "message": "Hiba bejelentése"
+ }
+}

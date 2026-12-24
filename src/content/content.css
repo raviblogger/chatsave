@@ -4,45 +4,82 @@
   width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
   cursor:pointer;vertical-align:middle;transition:background .12s,opacity .12s;
 }
+/* DeepSeek's page text colour is purple; use its own icon colour, which follows light and dark */
+.ds-flex>.cx-btn:not(.cx-pub){color:var(--dsw-alias-label-tertiary,#adb2b8);opacity:1}
 .cx-btn:hover,.cx-btn:focus-visible{opacity:1;background:rgba(127,127,127,.14);outline:none}
 .cx-btn:focus-visible{box-shadow:0 0 0 2px #4F46E5}
 .cx-btn.cx-pub{
-  width:auto;height:28px;padding:0 10px 0 8px;gap:6px;opacity:1;margin:0 6px;
-  background:#4F46E5;color:#fff;border-radius:8px;font:500 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
+  width:auto;height:28px;padding:0 12px 0 10px;gap:6px;opacity:1;margin:0 4px;flex-shrink:0;white-space:nowrap;
+  background:#4F46E5;color:#fff;border-radius:999px;font:500 12.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-.cx-btn.cx-pub:hover{background:#4338CA}
+.cx-btn.cx-pub:hover,.cx-btn.cx-pub:focus-visible{background:#4338CA}
+.cx-btn.cx-card{pointer-events:auto;justify-self:start} /* ChatGPT's card text lets clicks through; Grok's cards sit in a grid */
+.cx-btn.cx-pub svg{width:14px;height:14px}
 .cx-btn.cx-pub:disabled{opacity:.7;cursor:progress}
 .cx-menu{
-  position:absolute;z-index:2147483001;width:280px;padding:6px;
-  background:#fff;color:#1A1A1E;border:1px solid #E3E3E8;border-radius:12px;
-  box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+  position:absolute;z-index:2147483001;box-sizing:border-box;width:280px;padding:10px;display:flex;flex-direction:column;gap:10px;
+  background:#111114;color:#ECECEE;border:1px solid #26262C;border-radius:14px;
+  box-shadow:0 12px 32px rgba(0,0,0,.45);font:13px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:start;
 }
-@media (prefers-color-scheme:dark){.cx-menu{background:#1F1F23;color:#ECECEE;border-color:#34343A}}
-.cx-menu-head{font-size:12px;font-weight:600;color:#6B6B75;padding:8px 10px 6px}
-.cx-item{
-  display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;
-  background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
-}
-.cx-item:hover,.cx-item:focus-visible{background:rgba(127,127,127,.14);outline:none}
-.cx-item svg{flex:none;opacity:.8}
-.cx-item span{flex:1}
-.cx-item em{font-style:normal;font-size:11px;font-weight:600;color:#4F46E5;background:rgba(79,70,229,.1);padding:2px 7px;border-radius:999px}
-.cx-sep{height:1px;background:rgba(127,127,127,.2);margin:6px 4px}
-.cx-menu-foot{padding:8px 10px 6px;border-top:1px solid rgba(127,127,127,.2);margin-top:4px;font-size:13px;color:#6B6B75}
-.cx-menu-foot label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.cx-menu button{appearance:none;box-sizing:border-box;margin:0;padding:0;border:0;min-width:0;background:transparent;color:inherit;font:inherit;text-align:center;cursor:pointer}
+.cx-menu button:focus-visible,.cx-switch input:focus-visible{outline:2px solid #A5B4FC;outline-offset:1px}
+.cx-menu svg{flex:none}
+.cx-seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;background:#1C1C21;border-radius:9px}
+.cx-menu .cx-seg button{min-height:30px;padding:4px 6px;border-radius:7px;font-weight:600;color:#A3A3AB}
+.cx-menu .cx-seg button:hover{color:#fff}
+.cx-menu .cx-seg [aria-pressed="true"]{background:#3A3A42;color:#fff}
+.cx-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cx-menu .cx-tiles .cx-item{min-height:62px;padding:8px 3px;border:1px solid #26262C;border-radius:10px;background:#17171B;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;overflow-wrap:anywhere}
+.cx-tiles svg{width:18px;height:18px;color:#A5B4FC}
+.cx-menu .cx-tiles .cx-item:hover{background:#1F1F24;border-color:#3A3A42}
+.cx-quick{display:flex;flex-wrap:wrap;gap:2px}
+.cx-menu .cx-quick .cx-item{flex:1 1 auto;min-height:32px;padding:0 3px;border-radius:8px;color:#C9C9D1;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:5px}
+.cx-quick svg{width:15px;height:15px}
+.cx-menu .cx-quick .cx-item:hover{background:#1F1F24;color:#fff}
+.cx-pubrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;border-top:1px solid #26262C}
+.cx-pubrow b{flex:1;font-weight:600}
+.cx-fylo{display:inline-flex;flex:none}
+.cx-menu .cx-pubrow .cx-item{min-height:32px;padding:0 14px;border-radius:999px;background:#26262C;font-weight:600}
+.cx-menu .cx-pubrow .cx-item:hover{background:#34343B}
+.cx-menu .cx-pubrow .cx-item+.cx-item,.cx-menu .cx-pick .cx-item[data-id="update"]{background:#4F46E5;color:#fff}
+.cx-menu .cx-pubrow .cx-item+.cx-item:hover,.cx-menu .cx-pick .cx-item[data-id="update"]:hover{background:#4338CA}
+.cx-switch{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;margin:0;color:#A3A3AB;font-weight:400;cursor:pointer}
+/* Drawn by hand: ChatGPT's reset hides native checkboxes (appearance:none, 0×0) */
+.cx-menu .cx-switch input{appearance:none;box-sizing:border-box;flex:none;width:34px;height:20px;margin:0;padding:0;border:0;border-radius:999px;background:#3A3A42;cursor:pointer;position:relative;transition:background .15s}
+.cx-menu .cx-switch input::before{content:"";position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:#fff;transform:none;opacity:1;transition:inset-inline-start .15s}
+.cx-menu .cx-switch input:checked{background:#4F46E5}
+.cx-menu .cx-switch input:checked::before{inset-inline-start:16px}
+.cx-menu-head{display:flex;align-items:center;gap:8px;color:#A3A3AB;overflow-wrap:anywhere}
+.cx-pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cx-menu .cx-pick .cx-item{min-height:38px;padding:4px 8px;border-radius:9px;background:#26262C;font-weight:600}
+.cx-menu .cx-pick .cx-item[data-id="new"]:hover{background:#34343B}
 .cx-toasts{position:fixed;right:20px;bottom:148px;z-index:2147483002;display:flex;flex-direction:column;gap:8px;max-width:360px}
 .cx-toast{
   display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;
   background:#1A1A1E;color:#fff;font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
   box-shadow:0 8px 24px rgba(0,0,0,.2);animation:cx-in .18s ease-out;
 }
-.cx-toast a{color:#A5B4FC;font-weight:600;text-decoration:none;white-space:nowrap}
+.cx-act{appearance:none;padding:0;border:0;background:transparent;color:#A5B4FC;font:inherit;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer}
+.cx-act:hover,.cx-act:focus-visible{text-decoration:underline}
+.cx-act:disabled{opacity:.6;cursor:progress}
+.cx-close{appearance:none;flex:none;width:28px;height:28px;margin:-4px -6px -4px 0;padding:0;border:0;border-radius:7px;background:transparent;color:#fff;opacity:.8;font:20px/1 system-ui,sans-serif;cursor:pointer}
+[dir="rtl"] .cx-close{margin:-4px 0 -4px -6px}
+.cx-close:hover,.cx-close:focus-visible{opacity:1;background:rgba(255,255,255,.16);outline:none}
+.cx-close:focus-visible{box-shadow:0 0 0 2px #A5B4FC}
+.cx-ask{flex-wrap:wrap}.cx-ask>span{flex:1 1 calc(100% - 48px)}.cx-ask>.cx-close{order:1}.cx-ask>.cx-act{order:2}
 .cx-toast.cx-error{background:#7F1D1D}
 .cx-toast.cx-success{background:#14532D}
 .cx-toast.cx-out{opacity:0;transform:translateY(6px);transition:all .3s}
 @keyframes cx-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cx-toast{animation:none}.cx-toast.cx-out{transition:none}}
 
-.cx-veil{position:fixed;inset:0;z-index:2147482999;background:rgba(20,20,22,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;animation:cx-in .12s ease-out}
-.cx-veil-box{padding:12px 18px;border-radius:12px;background:#1A1A1E;color:#fff;font:500 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.3)}
-@media (prefers-reduced-motion:reduce){.cx-veil{animation:none}}
+.cx-veil{position:fixed;inset:0;z-index:2147482999;background:rgba(20,20,22,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;animation:cx-in .15s .25s ease-out both} /* the delay keeps a quick export from flashing */
+.cx-veil.cx-now{animation:none}
+.cx-skel{box-sizing:border-box;width:min(440px,calc(100vw - 32px));padding:24px;border-radius:16px;background:#111114;border:1px solid #26262C;color:#A3A3AB;box-shadow:0 12px 32px rgba(0,0,0,.45);font:500 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;gap:10px}
+.cx-skel i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#222228 25%,#34343D 50%,#222228 75%) 0 0/200% 100%;animation:cx-shine 1.4s linear infinite}
+.cx-skel .cx-me{align-self:flex-end;width:46%;height:32px;border-radius:12px}
+.cx-skel .cx-ai{width:24px;height:24px;border-radius:50%}
+.cx-skel .cx-end{width:62%;margin-bottom:8px}
+.cx-skel span{min-height:18px;text-align:center}
+@keyframes cx-shine{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.cx-veil,.cx-skel i{animation:none}}

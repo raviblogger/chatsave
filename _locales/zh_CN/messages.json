@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave：AI 聊天导出 – 将 ChatGPT、Claude、Gemini 保存为 PDF、MD 等"
+ },
+ "extDesc": {
+  "message": "将 ChatGPT、Claude、Gemini、Grok、DeepSeek 等导出为 PDF、Word、Markdown、Notion。免费、无需账号。"
+ },
+ "m_head_reply": {
+  "message": "导出此回复"
+ },
+ "m_md": {
+  "message": "保存为 Markdown"
+ },
+ "m_copy": {
+  "message": "复制为 Markdown"
+ },
+ "m_docx": {
+  "message": "保存为 Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "保存为 PDF"
+ },
+ "m_html": {
+  "message": "保存为网页 (HTML)"
+ },
+ "m_txt": {
+  "message": "保存为文本"
+ },
+ "m_json": {
+  "message": "保存为 JSON"
+ },
+ "m_notion": {
+  "message": "同步到 Notion"
+ },
+ "m_pubpage": {
+  "message": "发布为网页"
+ },
+ "m_pubcode": {
+  "message": "将代码发布为在线网站"
+ },
+ "m_updcode": {
+  "message": "更新在线网站"
+ },
+ "m_prompts": {
+  "message": "包含我的提问"
+ },
+ "m_asnew": {
+  "message": "发布为新网站"
+ },
+ "b_publish": {
+  "message": "发布"
+ },
+ "b_publishing": {
+  "message": "正在发布…"
+ },
+ "b_pub_title": {
+  "message": "在 Fylo.Host 上将此代码发布为在线网站"
+ },
+ "t_notpage": {
+  "message": "此代码不是 HTML 网页，没有可发布的内容。"
+ },
+ "t_pubfail": {
+  "message": "发布失败"
+ },
+ "t_empty": {
+  "message": "暂无可导出的内容，对话似乎是空的。"
+ },
+ "t_saved_md": {
+  "message": "已保存为 Markdown"
+ },
+ "t_copied_md": {
+  "message": "已复制 Markdown"
+ },
+ "t_saved_txt": {
+  "message": "已保存为文本"
+ },
+ "t_saved_json": {
+  "message": "已保存为 JSON"
+ },
+ "t_saved_docx": {
+  "message": "已保存为 Word"
+ },
+ "t_saved_html": {
+  "message": "已保存为网页"
+ },
+ "t_notion_sending": {
+  "message": "正在发送到 Notion…"
+ },
+ "t_notion_fail": {
+  "message": "同步到 Notion 失败"
+ },
+ "t_notion_saved": {
+  "message": "已保存到 Notion（$1 个块）"
+ },
+ "t_print_fail": {
+  "message": "无法打开打印预览"
+ },
+ "t_pdf_hint": {
+  "message": "请在打印窗口中选择“另存为 PDF”"
+ },
+ "t_export_fail": {
+  "message": "导出失败"
+ },
+ "t_publishing_site": {
+  "message": "正在发布网站…"
+ },
+ "t_publishing_page": {
+  "message": "正在发布页面…"
+ },
+ "t_pending": {
+  "message": "等待你的批准 · AI Safe Mode 已开启，因此此更改尚未上线。在 Fylo 控制台中批准后，它将在此 URL 上线。"
+ },
+ "t_open_preview": {
+  "message": "打开预览"
+ },
+ "t_approve": {
+  "message": "在 Fylo 中批准"
+ },
+ "t_updated": {
+  "message": "网站已更新 · 网址不变，版本已更新 · 链接已复制"
+ },
+ "t_published": {
+  "message": "已发布 · 链接已复制"
+ },
+ "t_open": {
+  "message": "打开"
+ },
+ "t_close": {
+  "message": "关闭"
+ },
+ "t_plans": {
+  "message": "查看套餐"
+ },
+ "t_loading": {
+  "message": "正在加载完整对话… $1 条消息"
+ },
+ "e_not_connected": {
+  "message": "未连接到 Fylo.Host"
+ },
+ "e_plan": {
+  "message": "已达到你的 Fylo 套餐上限。"
+ },
+ "e_rate": {
+  "message": "请求过多，请一分钟后重试。"
+ },
+ "e_signin": {
+  "message": "登录被中断，请重试。"
+ },
+ "e_notion_nc": {
+  "message": "未连接到 Notion"
+ },
+ "e_notion_token": {
+  "message": "请先在 ChatSave 弹窗中添加你的 Notion 令牌。"
+ },
+ "e_notion_parent": {
+  "message": "请在 ChatSave 弹窗中选择 Notion 导出的页面。"
+ },
+ "p_tab_export": {
+  "message": "导出"
+ },
+ "p_tab_connect": {
+  "message": "连接"
+ },
+ "p_tab_settings": {
+  "message": "设置"
+ },
+ "p_save_chat": {
+  "message": "保存整个对话"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "网页"
+ },
+ "p_text": {
+  "message": "文本"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "支持平台"
+ },
+ "p_diag": {
+  "message": "复制页面诊断信息"
+ },
+ "p_diag_done": {
+  "message": "已复制诊断信息"
+ },
+ "p_open_chat": {
+  "message": "请打开 AI 对话"
+ },
+ "p_reload": {
+  "message": "请重新加载对话标签页"
+ },
+ "p_no_msgs": {
+  "message": "暂无消息"
+ },
+ "p_msgs": {
+  "message": "$1 条消息"
+ },
+ "p_fylo_desc": {
+  "message": "将对话发布为网页，或将回复中的代码发布为在线网站。"
+ },
+ "p_connect": {
+  "message": "连接"
+ },
+ "p_disconnect": {
+  "message": "断开连接"
+ },
+ "p_connected": {
+  "message": "已连接"
+ },
+ "p_not_connected": {
+  "message": "未连接"
+ },
+ "p_notion_desc": {
+  "message": "在 notion.so/my-integrations 创建内部集成，与它共享一个页面，然后粘贴它的令牌。 (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "保存到"
+ },
+ "p_choose_page": {
+  "message": "选择页面…"
+ },
+ "p_loading_pages": {
+  "message": "正在加载页面…"
+ },
+ "p_no_pages": {
+  "message": "没有与该集成共享的页面"
+ },
+ "p_paste_token": {
+  "message": "粘贴你的 Notion 集成令牌"
+ },
+ "p_token_rejected": {
+  "message": "Notion 拒绝了该令牌"
+ },
+ "p_no_pages_yet": {
+  "message": "已连接，但尚未有页面与该集成共享"
+ },
+ "p_wrong": {
+  "message": "出了点问题"
+ },
+ "p_show_menu": {
+  "message": "在导出菜单中显示"
+ },
+ "p_pub_web": {
+  "message": "发布网页"
+ },
+ "p_pub_code": {
+  "message": "发布代码"
+ },
+ "p_keep_one": {
+  "message": "菜单中至少保留一项"
+ },
+ "p_filename": {
+  "message": "文件名"
+ },
+ "p_filename_hint": {
+  "message": "可使用 {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "页面主题"
+ },
+ "p_light": {
+  "message": "浅色"
+ },
+ "p_dark": {
+  "message": "深色"
+ },
+ "p_auto": {
+  "message": "跟随系统"
+ },
+ "p_author": {
+  "message": "页面上显示的名字"
+ },
+ "p_optional": {
+  "message": "可选"
+ },
+ "p_privacy": {
+  "message": "所有内容都在你的浏览器中生成。除非你选择发布，否则不会上传任何内容。"
+ },
+ "pr_nothing": {
+  "message": "没有可打印的内容。请返回对话后重试。"
+ },
+ "g_title": {
+  "message": "欢迎使用 ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "已安装，可以使用了"
+ },
+ "g_h1": {
+  "message": "感谢安装 ChatSave"
+ },
+ "g_lead": {
+  "message": "一键将任意 AI 对话保存为 PDF、Word、Markdown 等格式。一切都在你的浏览器中完成。"
+ },
+ "g_open": {
+  "message": "打开 $1"
+ },
+ "g_pin_h": {
+  "message": "首先，将它固定到工具栏"
+ },
+ "g_pin_p": {
+  "message": "点击 Chrome 右上角的拼图图标，然后点击 ChatSave 旁边的图钉。"
+ },
+ "g_how": {
+  "message": "如何保存对话"
+ },
+ "g_s1_h": {
+  "message": "打开对话"
+ },
+ "g_s1_p": {
+  "message": "支持 ChatGPT、Claude、Gemini、Grok、DeepSeek、Perplexity、Copilot 等。"
+ },
+ "g_s2_h": {
+  "message": "整个对话：工具栏图标"
+ },
+ "g_s2_p": {
+  "message": "点击工具栏中的 ChatSave，在“导出”标签页中选择 PDF、Word、Markdown、网页、文本或 JSON。"
+ },
+ "g_s3_h": {
+  "message": "单条回复：导出图标"
+ },
+ "g_s3_p": {
+  "message": "在每条 AI 回复下方、“复制”旁边，导出图标可保存、复制该回复或将其发送到 Notion。"
+ },
+ "g_tip": {
+  "message": "PDF 会直接下载。如果打开的是打印窗口，请选择“另存为 PDF”。"
+ },
+ "g_more": {
+  "message": "更多功能"
+ },
+ "g_pub_h": {
+  "message": "发布到网上"
+ },
+ "g_pub_p": {
+  "message": "回复中的 HTML 代码会出现“发布”按钮。从同一对话再次发布会更新同一链接。"
+ },
+ "g_notion_h": {
+  "message": "同步到 Notion"
+ },
+ "g_notion_p": {
+  "message": "在“连接”标签页中粘贴 Notion 集成令牌，并选择保存对话的页面。"
+ },
+ "g_set_h": {
+  "message": "按你的喜好设置"
+ },
+ "g_set_p": {
+  "message": "在“设置”标签页中选择导出菜单显示的项目、文件名、页面主题以及页面上显示的名字。"
+ },
+ "g_clip": {
+  "message": "如果 Chrome 请求查看剪贴板，请点击“允许”。ChatSave 仅用它读取您要发布的代码并复制新链接。"
+ },
+ "g_private": {
+  "message": "隐私优先：除非你选择“发布”或 Notion，否则不会上传任何内容。"
+ },
+ "g_help": {
+  "message": "需要帮助？"
+ },
+ "g_privacy": {
+  "message": "隐私政策"
+ },
+ "pv_open": {
+  "message": "打开完整预览"
+ },
+ "pv_download": {
+  "message": "下载"
+ },
+ "pv_include": {
+  "message": "包含"
+ },
+ "pv_meta": {
+  "message": "标题和信息"
+ },
+ "pv_yours": {
+  "message": "你的消息"
+ },
+ "pv_ai": {
+  "message": "AI 消息"
+ },
+ "t_saved_pdf": {
+  "message": "已保存为 PDF"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "回复"
+ },
+ "m_s_whole": {
+  "message": "整个对话"
+ },
+ "m_s_copy": {
+  "message": "复制"
+ },
+ "m_s_preview": {
+  "message": "预览"
+ },
+ "m_s_chat": {
+  "message": "对话"
+ },
+ "m_s_code": {
+  "message": "代码"
+ },
+ "m_s_prompts": {
+  "message": "我的提问"
+ },
+ "m_s_update": {
+  "message": "更新"
+ },
+ "m_s_new": {
+  "message": "新网站"
+ },
+ "t_guest": {
+  "message": "有效至 $1 · 链接已复制"
+ },
+ "t_keep": {
+  "message": "保留"
+ },
+ "t_kept": {
+  "message": "已保存到您的账户"
+ },
+ "t_expired": {
+  "message": "此链接已过期，请重新发布。"
+ },
+ "p_guest": {
+  "message": "没有账户？您的链接可使用 30 分钟。连接 Fylo.Host 即可保留链接并在以后更新。"
+ },
+ "r_ask": {
+  "message": "您已使用 ChatSave $1 次。愿意给它评分吗？"
+ },
+ "r_rate": {
+  "message": "为 ChatSave 评分"
+ },
+ "r_later": {
+  "message": "以后再说"
+ },
+ "r_report": {
+  "message": "报告问题"
+ }
+}

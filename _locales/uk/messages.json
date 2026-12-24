@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: експорт чатів ШІ – ChatGPT, Claude, Gemini у PDF, MD тощо"
+ },
+ "extDesc": {
+  "message": "Експорт ChatGPT, Claude, Gemini, Grok, DeepSeek тощо в PDF, Word, Markdown, Notion. Безкоштовно, без акаунта."
+ },
+ "m_head_reply": {
+  "message": "Експортувати цю відповідь"
+ },
+ "m_md": {
+  "message": "Зберегти в Markdown"
+ },
+ "m_copy": {
+  "message": "Копіювати як Markdown"
+ },
+ "m_docx": {
+  "message": "Зберегти в Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Зберегти в PDF"
+ },
+ "m_html": {
+  "message": "Зберегти як вебсторінку (HTML)"
+ },
+ "m_txt": {
+  "message": "Зберегти як текст"
+ },
+ "m_json": {
+  "message": "Зберегти в JSON"
+ },
+ "m_notion": {
+  "message": "Синхронізувати з Notion"
+ },
+ "m_pubpage": {
+  "message": "Опублікувати як вебсторінку"
+ },
+ "m_pubcode": {
+  "message": "Опублікувати код як сайт"
+ },
+ "m_updcode": {
+  "message": "Оновити сайт"
+ },
+ "m_prompts": {
+  "message": "Додати мої запити"
+ },
+ "m_asnew": {
+  "message": "Опублікувати як новий сайт"
+ },
+ "b_publish": {
+  "message": "Опублікувати"
+ },
+ "b_publishing": {
+  "message": "Публікація…"
+ },
+ "b_pub_title": {
+  "message": "Опублікувати цей код як сайт на Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Цей код не є HTML-сторінкою, тож публікувати нічого."
+ },
+ "t_pubfail": {
+  "message": "Не вдалося опублікувати"
+ },
+ "t_empty": {
+  "message": "Поки нічого експортувати. Чат порожній."
+ },
+ "t_saved_md": {
+  "message": "Збережено в Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown скопійовано"
+ },
+ "t_saved_txt": {
+  "message": "Збережено як текст"
+ },
+ "t_saved_json": {
+  "message": "Збережено в JSON"
+ },
+ "t_saved_docx": {
+  "message": "Збережено в Word"
+ },
+ "t_saved_html": {
+  "message": "Збережено як вебсторінку"
+ },
+ "t_notion_sending": {
+  "message": "Надсилання в Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Не вдалося синхронізувати з Notion"
+ },
+ "t_notion_saved": {
+  "message": "Збережено в Notion (блоків: $1)"
+ },
+ "t_print_fail": {
+  "message": "Не вдалося відкрити вікно друку"
+ },
+ "t_pdf_hint": {
+  "message": "Виберіть «Зберегти як PDF» у вікні друку"
+ },
+ "t_export_fail": {
+  "message": "Не вдалося експортувати"
+ },
+ "t_publishing_site": {
+  "message": "Публікація сайту…"
+ },
+ "t_publishing_page": {
+  "message": "Публікація сторінки…"
+ },
+ "t_pending": {
+  "message": "Очікує вашого схвалення · Увімкнено AI Safe Mode, тому зміна ще не опублікована. Схваліть її в панелі Fylo, і вона з'явиться за цією адресою."
+ },
+ "t_open_preview": {
+  "message": "Відкрити попередній перегляд"
+ },
+ "t_approve": {
+  "message": "Схвалити у Fylo"
+ },
+ "t_updated": {
+  "message": "Сайт оновлено · Та сама адреса, нова версія · посилання скопійовано"
+ },
+ "t_published": {
+  "message": "Опубліковано · посилання скопійовано"
+ },
+ "t_open": {
+  "message": "Відкрити"
+ },
+ "t_close": {
+  "message": "Закрити"
+ },
+ "t_plans": {
+  "message": "Переглянути тарифи"
+ },
+ "t_loading": {
+  "message": "Завантаження всього чату… повідомлень: $1"
+ },
+ "e_not_connected": {
+  "message": "Немає підключення до Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Досягнуто ліміту вашого тарифу Fylo."
+ },
+ "e_rate": {
+  "message": "Забагато запитів. Спробуйте за хвилину."
+ },
+ "e_signin": {
+  "message": "Вхід перервано. Спробуйте ще раз."
+ },
+ "e_notion_nc": {
+  "message": "Немає підключення до Notion"
+ },
+ "e_notion_token": {
+  "message": "Спершу додайте токен Notion у вікні ChatSave."
+ },
+ "e_notion_parent": {
+  "message": "Виберіть сторінку для експорту в Notion у вікні ChatSave."
+ },
+ "p_tab_export": {
+  "message": "Експорт"
+ },
+ "p_tab_connect": {
+  "message": "Підключення"
+ },
+ "p_tab_settings": {
+  "message": "Налаштування"
+ },
+ "p_save_chat": {
+  "message": "Зберегти весь чат"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Вебсторінка"
+ },
+ "p_text": {
+  "message": "Текст"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Працює в"
+ },
+ "p_diag": {
+  "message": "Скопіювати діагностику сторінки"
+ },
+ "p_diag_done": {
+  "message": "Діагностику скопійовано"
+ },
+ "p_open_chat": {
+  "message": "Відкрийте чат із ШІ"
+ },
+ "p_reload": {
+  "message": "Перезавантажте вкладку чату"
+ },
+ "p_no_msgs": {
+  "message": "Повідомлень поки немає"
+ },
+ "p_msgs": {
+  "message": "Повідомлень: $1"
+ },
+ "p_fylo_desc": {
+  "message": "Публікуйте чат як вебсторінку або код із відповіді як робочий сайт."
+ },
+ "p_connect": {
+  "message": "Підключити"
+ },
+ "p_disconnect": {
+  "message": "Відключити"
+ },
+ "p_connected": {
+  "message": "Підключено"
+ },
+ "p_not_connected": {
+  "message": "Не підключено"
+ },
+ "p_notion_desc": {
+  "message": "Створіть внутрішню інтеграцію на notion.so/my-integrations, надайте їй доступ до сторінки й вставте її токен. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "Зберігати в"
+ },
+ "p_choose_page": {
+  "message": "Виберіть сторінку…"
+ },
+ "p_loading_pages": {
+  "message": "Завантаження сторінок…"
+ },
+ "p_no_pages": {
+  "message": "Немає сторінок, доступних інтеграції"
+ },
+ "p_paste_token": {
+  "message": "Вставте токен інтеграції Notion"
+ },
+ "p_token_rejected": {
+  "message": "Notion відхилив токен"
+ },
+ "p_no_pages_yet": {
+  "message": "Підключено, але інтеграція ще не має доступу до жодної сторінки"
+ },
+ "p_wrong": {
+  "message": "Щось пішло не так"
+ },
+ "p_show_menu": {
+  "message": "Показувати в меню експорту"
+ },
+ "p_pub_web": {
+  "message": "Публікація сторінки"
+ },
+ "p_pub_code": {
+  "message": "Публікація коду"
+ },
+ "p_keep_one": {
+  "message": "Залиште в меню хоча б один пункт"
+ },
+ "p_filename": {
+  "message": "Ім'я файлу"
+ },
+ "p_filename_hint": {
+  "message": "Використовуйте {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Тема сторінок"
+ },
+ "p_light": {
+  "message": "Світла"
+ },
+ "p_dark": {
+  "message": "Темна"
+ },
+ "p_auto": {
+  "message": "Як у системі"
+ },
+ "p_author": {
+  "message": "Ваше ім'я на сторінках"
+ },
+ "p_optional": {
+  "message": "необов'язково"
+ },
+ "p_privacy": {
+  "message": "Усе створюється у вашому браузері. Нічого не завантажується, доки ви не опублікуєте."
+ },
+ "pr_nothing": {
+  "message": "Нічого друкувати. Поверніться до чату й спробуйте ще раз."
+ },
+ "g_title": {
+  "message": "Вітаємо в ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Встановлено й готово"
+ },
+ "g_h1": {
+  "message": "Дякуємо, що встановили ChatSave"
+ },
+ "g_lead": {
+  "message": "Зберігайте будь-який чат із ШІ в PDF, Word, Markdown та інші формати одним кліком. Усе відбувається у вашому браузері."
+ },
+ "g_open": {
+  "message": "Відкрити $1"
+ },
+ "g_pin_h": {
+  "message": "Спершу закріпіть його на панелі"
+ },
+ "g_pin_p": {
+  "message": "Натисніть значок пазла у верхньому правому куті Chrome, а потім шпильку поруч із ChatSave."
+ },
+ "g_how": {
+  "message": "Як зберегти чат"
+ },
+ "g_s1_h": {
+  "message": "Відкрийте чат"
+ },
+ "g_s1_p": {
+  "message": "У ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot та інших."
+ },
+ "g_s2_h": {
+  "message": "Весь чат: значок на панелі"
+ },
+ "g_s2_p": {
+  "message": "Натисніть ChatSave на панелі інструментів. На вкладці «Експорт» виберіть PDF, Word, Markdown, Вебсторінка, Текст або JSON."
+ },
+ "g_s3_h": {
+  "message": "Одна відповідь: значок експорту"
+ },
+ "g_s3_p": {
+  "message": "Під кожною відповіддю ШІ, поруч із «Копіювати», значок експорту зберігає відповідь, копіює її або надсилає в Notion."
+ },
+ "g_tip": {
+  "message": "PDF завантажується одразу. Якщо натомість відкриється вікно друку, виберіть «Зберегти як PDF»."
+ },
+ "g_more": {
+  "message": "Що ще можна зробити"
+ },
+ "g_pub_h": {
+  "message": "Публікація в інтернеті"
+ },
+ "g_pub_p": {
+  "message": "HTML-код у відповіді отримує кнопку «Опублікувати». Повторна публікація з того самого чату оновлює те саме посилання."
+ },
+ "g_notion_h": {
+  "message": "Синхронізація з Notion"
+ },
+ "g_notion_p": {
+  "message": "На вкладці «Підключення» вставте токен інтеграції Notion і виберіть сторінку для збереження чатів."
+ },
+ "g_set_h": {
+  "message": "Налаштуйте під себе"
+ },
+ "g_set_p": {
+  "message": "На вкладці «Налаштування» виберіть пункти меню експорту, ім'я файлу, тему сторінок і ваше ім'я на сторінках."
+ },
+ "g_clip": {
+  "message": "Якщо Chrome запитає доступ до буфера обміну, натисніть «Дозволити». ChatSave використовує його лише для читання коду, який ви публікуєте, і копіювання нового посилання."
+ },
+ "g_private": {
+  "message": "Приватність за замовчуванням: нічого не завантажується, доки ви не виберете «Опублікувати» або Notion."
+ },
+ "g_help": {
+  "message": "Потрібна допомога?"
+ },
+ "g_privacy": {
+  "message": "Конфіденційність"
+ },
+ "pv_open": {
+  "message": "Відкрити повний перегляд"
+ },
+ "pv_download": {
+  "message": "Завантажити"
+ },
+ "pv_include": {
+  "message": "Включити"
+ },
+ "pv_meta": {
+  "message": "Заголовок і дані"
+ },
+ "pv_yours": {
+  "message": "Ваші повідомлення"
+ },
+ "pv_ai": {
+  "message": "Повідомлення ШІ"
+ },
+ "t_saved_pdf": {
+  "message": "Збережено в PDF"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "Відповідь"
+ },
+ "m_s_whole": {
+  "message": "Увесь чат"
+ },
+ "m_s_copy": {
+  "message": "Копіювати"
+ },
+ "m_s_preview": {
+  "message": "Перегляд"
+ },
+ "m_s_chat": {
+  "message": "Чат"
+ },
+ "m_s_code": {
+  "message": "Код"
+ },
+ "m_s_prompts": {
+  "message": "Мої запити"
+ },
+ "m_s_update": {
+  "message": "Оновити"
+ },
+ "m_s_new": {
+  "message": "Новий сайт"
+ },
+ "t_guest": {
+  "message": "Доступно до $1 · посилання скопійовано"
+ },
+ "t_keep": {
+  "message": "Зберегти"
+ },
+ "t_kept": {
+  "message": "Збережено у вашому акаунті"
+ },
+ "t_expired": {
+  "message": "Термін дії посилання минув. Опублікуйте знову."
+ },
+ "p_guest": {
+  "message": "Немає акаунта? Посилання працює 30 хвилин. Підключіть Fylo.Host, щоб зберегти його й оновлювати пізніше."
+ },
+ "r_ask": {
+  "message": "Кількість використань ChatSave: $1. Бажаєте оцінити його?"
+ },
+ "r_rate": {
+  "message": "Оцінити ChatSave"
+ },
+ "r_later": {
+  "message": "Не зараз"
+ },
+ "r_report": {
+  "message": "Повідомити про проблему"
+ }
+}

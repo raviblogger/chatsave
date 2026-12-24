@@ -15,7 +15,7 @@
  * Block =
  *   { type:'paragraph', inlines: Inline[] }
  * | { type:'heading', level: 1..6, inlines }
- * | { type:'list', ordered: bool, start?: number, items: Inline[][] } // flat items (nested lists flattened with indent)
+ * | { type:'list', ordered: bool, start?: number, items: { depth, n?: number, inlines }[] } // nested lists flattened; n is the item's number, absent on bullets
  * | { type:'code', lang: string, code: string, filename?: string }
  * | { type:'table', header: Inline[][], rows: Inline[][][] }
  * | { type:'quote', inlines }
@@ -26,6 +26,9 @@
  */
 (function (g) {
   const CX = (g.CX = g.CX || {});
+
+  /* UI text in the browser's language (_locales); falls back to the key so a gap is visible, not blank. */
+  CX.t = (k, subs) => chrome.i18n.getMessage(k, subs) || k;
 
   CX.model = {
     create(source, sourceName, title, url) {

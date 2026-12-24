@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: tehisaru vestluste eksport – ChatGPT, Claude, Gemini PDF-iks"
+ },
+ "extDesc": {
+  "message": "Ekspordi ChatGPT, Claude, Gemini, Grok, DeepSeek jt PDF-, Word-, Markdown- ja Notioni vormingusse. Tasuta, kontota."
+ },
+ "m_head_reply": {
+  "message": "Ekspordi see vastus"
+ },
+ "m_md": {
+  "message": "Salvesta Markdownina"
+ },
+ "m_copy": {
+  "message": "Kopeeri Markdownina"
+ },
+ "m_docx": {
+  "message": "Salvesta Wordina (.docx)"
+ },
+ "m_pdf": {
+  "message": "Salvesta PDF-ina"
+ },
+ "m_html": {
+  "message": "Salvesta veebilehena (HTML)"
+ },
+ "m_txt": {
+  "message": "Salvesta tekstina"
+ },
+ "m_json": {
+  "message": "Salvesta JSON-ina"
+ },
+ "m_notion": {
+  "message": "Sünkrooni Notioniga"
+ },
+ "m_pubpage": {
+  "message": "Avalda veebilehena"
+ },
+ "m_pubcode": {
+  "message": "Avalda kood töötava saidina"
+ },
+ "m_updcode": {
+  "message": "Uuenda saiti"
+ },
+ "m_prompts": {
+  "message": "Kaasa minu küsimused"
+ },
+ "m_asnew": {
+  "message": "Avalda uue saidina"
+ },
+ "b_publish": {
+  "message": "Avalda"
+ },
+ "b_publishing": {
+  "message": "Avaldamine…"
+ },
+ "b_pub_title": {
+  "message": "Avalda see kood töötava saidina Fylo.Hostis"
+ },
+ "t_notpage": {
+  "message": "See kood ei ole HTML-veebileht, seega pole midagi avaldada."
+ },
+ "t_pubfail": {
+  "message": "Avaldamine ebaõnnestus"
+ },
+ "t_empty": {
+  "message": "Veel pole midagi eksportida. Vestlus tundub tühi."
+ },
+ "t_saved_md": {
+  "message": "Salvestatud Markdownina"
+ },
+ "t_copied_md": {
+  "message": "Markdown kopeeritud"
+ },
+ "t_saved_txt": {
+  "message": "Salvestatud tekstina"
+ },
+ "t_saved_json": {
+  "message": "Salvestatud JSON-ina"
+ },
+ "t_saved_docx": {
+  "message": "Salvestatud Wordina"
+ },
+ "t_saved_html": {
+  "message": "Salvestatud veebilehena"
+ },
+ "t_notion_sending": {
+  "message": "Saatmine Notionisse…"
+ },
+ "t_notion_fail": {
+  "message": "Sünkroonimine Notioniga ebaõnnestus"
+ },
+ "t_notion_saved": {
+  "message": "Salvestatud Notionisse ($1 plokki)"
+ },
+ "t_print_fail": {
+  "message": "Printimisvaadet ei saanud avada"
+ },
+ "t_pdf_hint": {
+  "message": "Vali printimisaknas „Salvesta PDF-ina”"
+ },
+ "t_export_fail": {
+  "message": "Eksport ebaõnnestus"
+ },
+ "t_publishing_site": {
+  "message": "Saidi avaldamine…"
+ },
+ "t_publishing_page": {
+  "message": "Lehe avaldamine…"
+ },
+ "t_pending": {
+  "message": "Ootab sinu kinnitust · AI Safe Mode on sees, seega pole muudatus veel avalik. Kinnita see Fylo juhtpaneelil ja see avaldatakse sellel aadressil."
+ },
+ "t_open_preview": {
+  "message": "Ava eelvaade"
+ },
+ "t_approve": {
+  "message": "Kinnita Fylos"
+ },
+ "t_updated": {
+  "message": "Sinu sait on uuendatud · Sama aadress, uus versioon · link kopeeritud"
+ },
+ "t_published": {
+  "message": "Avaldatud · link kopeeritud"
+ },
+ "t_open": {
+  "message": "Ava"
+ },
+ "t_close": {
+  "message": "Sule"
+ },
+ "t_plans": {
+  "message": "Vaata pakette"
+ },
+ "t_loading": {
+  "message": "Kogu vestluse laadimine… $1 sõnumit"
+ },
+ "e_not_connected": {
+  "message": "Pole Fylo.Hostiga ühendatud"
+ },
+ "e_plan": {
+  "message": "Sinu Fylo paketi limiit on täis."
+ },
+ "e_rate": {
+  "message": "Liiga palju päringuid. Proovi minuti pärast uuesti."
+ },
+ "e_signin": {
+  "message": "Sisselogimine katkes. Proovi uuesti."
+ },
+ "e_notion_nc": {
+  "message": "Pole Notioniga ühendatud"
+ },
+ "e_notion_token": {
+  "message": "Lisa kõigepealt oma Notioni tõend ChatSave'i aknas."
+ },
+ "e_notion_parent": {
+  "message": "Vali ChatSave'i aknas leht Notioni ekspordi jaoks."
+ },
+ "p_tab_export": {
+  "message": "Eksport"
+ },
+ "p_tab_connect": {
+  "message": "Ühendused"
+ },
+ "p_tab_settings": {
+  "message": "Seaded"
+ },
+ "p_save_chat": {
+  "message": "Salvesta kogu vestlus"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Veebileht"
+ },
+ "p_text": {
+  "message": "Tekst"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Töötab teenustes"
+ },
+ "p_diag": {
+  "message": "Kopeeri lehe diagnostika"
+ },
+ "p_diag_done": {
+  "message": "Diagnostika kopeeritud"
+ },
+ "p_open_chat": {
+  "message": "Ava tehisaru vestlus"
+ },
+ "p_reload": {
+  "message": "Laadi vestluse vaheleht uuesti"
+ },
+ "p_no_msgs": {
+  "message": "Sõnumeid veel pole"
+ },
+ "p_msgs": {
+  "message": "$1 sõnumit"
+ },
+ "p_fylo_desc": {
+  "message": "Avalda vestlus veebilehena või vastuse kood töötava saidina."
+ },
+ "p_connect": {
+  "message": "Ühenda"
+ },
+ "p_disconnect": {
+  "message": "Katkesta ühendus"
+ },
+ "p_connected": {
+  "message": "Ühendatud"
+ },
+ "p_not_connected": {
+  "message": "Pole ühendatud"
+ },
+ "p_notion_desc": {
+  "message": "Loo sisemine integratsioon aadressil notion.so/my-integrations, jaga sellega lehte ja kleebi selle tõend. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "Salvesta asukohta"
+ },
+ "p_choose_page": {
+  "message": "Vali leht…"
+ },
+ "p_loading_pages": {
+  "message": "Lehtede laadimine…"
+ },
+ "p_no_pages": {
+  "message": "Integratsiooniga pole lehti jagatud"
+ },
+ "p_paste_token": {
+  "message": "Kleebi Notioni integratsiooni tõend"
+ },
+ "p_token_rejected": {
+  "message": "Notion lükkas tõendi tagasi"
+ },
+ "p_no_pages_yet": {
+  "message": "Ühendatud, kuid integratsiooniga pole veel lehti jagatud"
+ },
+ "p_wrong": {
+  "message": "Midagi läks valesti"
+ },
+ "p_show_menu": {
+  "message": "Näita ekspordimenüüs"
+ },
+ "p_pub_web": {
+  "message": "Avalda veebileht"
+ },
+ "p_pub_code": {
+  "message": "Avalda kood"
+ },
+ "p_keep_one": {
+  "message": "Jäta menüüsse vähemalt üks valik"
+ },
+ "p_filename": {
+  "message": "Failinimi"
+ },
+ "p_filename_hint": {
+  "message": "Kasuta {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Lehtede teema"
+ },
+ "p_light": {
+  "message": "Hele"
+ },
+ "p_dark": {
+  "message": "Tume"
+ },
+ "p_auto": {
+  "message": "Nagu süsteemis"
+ },
+ "p_author": {
+  "message": "Sinu nimi lehtedel"
+ },
+ "p_optional": {
+  "message": "valikuline"
+ },
+ "p_privacy": {
+  "message": "Kõik luuakse sinu brauseris. Midagi ei laadita üles, kui sa ei avalda."
+ },
+ "pr_nothing": {
+  "message": "Pole midagi printida. Mine tagasi vestlusesse ja proovi uuesti."
+ },
+ "g_title": {
+  "message": "Tere tulemast ChatSave'i"
+ },
+ "g_eyebrow": {
+  "message": "Paigaldatud ja valmis"
+ },
+ "g_h1": {
+  "message": "Aitäh, et paigaldasid ChatSave'i"
+ },
+ "g_lead": {
+  "message": "Salvesta iga tehisaru vestlus PDF-, Word-, Markdown- ja muus vormingus ühe klõpsuga. Kõik toimub sinu brauseris."
+ },
+ "g_open": {
+  "message": "Ava $1"
+ },
+ "g_pin_h": {
+  "message": "Esmalt kinnita see tööriistaribale"
+ },
+ "g_pin_p": {
+  "message": "Klõpsa Chrome'i paremas ülanurgas pusletüki ikooni ja seejärel ChatSave'i kõrval olevat nööpnõela."
+ },
+ "g_how": {
+  "message": "Kuidas vestlust salvestada"
+ },
+ "g_s1_h": {
+  "message": "Ava vestlus"
+ },
+ "g_s1_p": {
+  "message": "ChatGPT-s, Claude'is, Geminis, Grokis, DeepSeekis, Perplexitys, Copilotis ja mujal."
+ },
+ "g_s2_h": {
+  "message": "Kogu vestlus: tööriistariba ikoon"
+ },
+ "g_s2_p": {
+  "message": "Klõpsa tööriistaribal ChatSave'i. Vali vahekaardil Eksport PDF, Word, Markdown, Veebileht, Tekst või JSON."
+ },
+ "g_s3_h": {
+  "message": "Üks vastus: ekspordi ikoon"
+ },
+ "g_s3_p": {
+  "message": "Iga tehisaru vastuse all, nupu Kopeeri kõrval, salvestab ekspordi ikoon vastuse, kopeerib selle või saadab Notionisse."
+ },
+ "g_tip": {
+  "message": "PDF-id laaditakse kohe alla. Kui selle asemel avaneb printimisaken, vali „Salvesta PDF-ina”."
+ },
+ "g_more": {
+  "message": "Mida veel saad teha"
+ },
+ "g_pub_h": {
+  "message": "Avalda veebis"
+ },
+ "g_pub_p": {
+  "message": "Vastuses olev HTML-kood saab nupu Avalda. Uuesti avaldamine samast vestlusest uuendab sama linki."
+ },
+ "g_notion_h": {
+  "message": "Sünkrooni Notioniga"
+ },
+ "g_notion_p": {
+  "message": "Kleebi vahekaardil Ühendused Notioni integratsiooni tõend ja vali leht, mille alla vestlused salvestatakse."
+ },
+ "g_set_h": {
+  "message": "Tee see enda omaks"
+ },
+ "g_set_p": {
+  "message": "Vali vahekaardil Seaded, mida ekspordimenüü näitab, failinimi, lehtede teema ja sinu nimi lehtedel."
+ },
+ "g_clip": {
+  "message": "Kui Chrome küsib luba lõikelauda näha, klõpsake nupul Luba. ChatSave kasutab seda ainult avaldatava koodi lugemiseks ja uue lingi kopeerimiseks."
+ },
+ "g_private": {
+  "message": "Privaatne algusest peale: midagi ei laadita üles, kui sa ei vali Avalda või Notion."
+ },
+ "g_help": {
+  "message": "Vajad abi?"
+ },
+ "g_privacy": {
+  "message": "Privaatsus"
+ },
+ "pv_open": {
+  "message": "Ava täielik eelvaade"
+ },
+ "pv_download": {
+  "message": "Laadi alla"
+ },
+ "pv_include": {
+  "message": "Kaasa"
+ },
+ "pv_meta": {
+  "message": "Pealkiri ja metaandmed"
+ },
+ "pv_yours": {
+  "message": "Sinu sõnumid"
+ },
+ "pv_ai": {
+  "message": "Tehisaru sõnumid"
+ },
+ "t_saved_pdf": {
+  "message": "Salvestatud PDF-ina"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "Vastus"
+ },
+ "m_s_whole": {
+  "message": "Kogu vestlus"
+ },
+ "m_s_copy": {
+  "message": "Kopeeri"
+ },
+ "m_s_preview": {
+  "message": "Eelvaade"
+ },
+ "m_s_chat": {
+  "message": "Vestlus"
+ },
+ "m_s_code": {
+  "message": "Kood"
+ },
+ "m_s_prompts": {
+  "message": "Minu küsimused"
+ },
+ "m_s_update": {
+  "message": "Uuenda"
+ },
+ "m_s_new": {
+  "message": "Uus sait"
+ },
+ "t_guest": {
+  "message": "Töötab kuni $1 · link kopeeritud"
+ },
+ "t_keep": {
+  "message": "Jäta alles"
+ },
+ "t_kept": {
+  "message": "Salvestatud sinu kontole"
+ },
+ "t_expired": {
+  "message": "See link on aegunud. Avalda uuesti."
+ },
+ "p_guest": {
+  "message": "Kontot pole? Sinu link töötab 30 minutit. Ühenda Fylo.Host, et see alles jätta ja hiljem uuendada."
+ },
+ "r_ask": {
+  "message": "Oled ChatSave'i kasutanud $1 korda. Kas soovid seda hinnata?"
+ },
+ "r_rate": {
+  "message": "Hinda ChatSave'i"
+ },
+ "r_later": {
+  "message": "Mitte praegu"
+ },
+ "r_report": {
+  "message": "Teata probleemist"
+ }
+}

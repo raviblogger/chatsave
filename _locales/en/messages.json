@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: AI Chat Exporter – Save ChatGPT, Claude, Gemini to PDF, MD & More"
+ },
+ "extDesc": {
+  "message": "Export ChatGPT, Claude, Gemini, Grok, DeepSeek & more to PDF, Word, Markdown, Notion. Free, no account."
+ },
+ "m_head_reply": {
+  "message": "Export this reply"
+ },
+ "m_md": {
+  "message": "Save as Markdown"
+ },
+ "m_copy": {
+  "message": "Copy as Markdown"
+ },
+ "m_docx": {
+  "message": "Save as Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Save as PDF"
+ },
+ "m_html": {
+  "message": "Save as web page (HTML)"
+ },
+ "m_txt": {
+  "message": "Save as text"
+ },
+ "m_json": {
+  "message": "Save as JSON"
+ },
+ "m_notion": {
+  "message": "Sync to Notion"
+ },
+ "m_pubpage": {
+  "message": "Publish as web page"
+ },
+ "m_pubcode": {
+  "message": "Publish code as a live site"
+ },
+ "m_updcode": {
+  "message": "Update live site"
+ },
+ "m_prompts": {
+  "message": "Include my prompts"
+ },
+ "m_asnew": {
+  "message": "Publish as a new site"
+ },
+ "b_publish": {
+  "message": "Publish"
+ },
+ "b_publishing": {
+  "message": "Publishing…"
+ },
+ "b_pub_title": {
+  "message": "Publish this code as a live site on Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "This code isn't an HTML web page, so there's nothing to publish."
+ },
+ "t_pubfail": {
+  "message": "Publish failed"
+ },
+ "t_empty": {
+  "message": "Nothing to export yet. The chat looks empty."
+ },
+ "t_saved_md": {
+  "message": "Saved as Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown copied"
+ },
+ "t_saved_txt": {
+  "message": "Saved as text"
+ },
+ "t_saved_json": {
+  "message": "Saved as JSON"
+ },
+ "t_saved_docx": {
+  "message": "Saved as Word"
+ },
+ "t_saved_html": {
+  "message": "Saved as web page"
+ },
+ "t_notion_sending": {
+  "message": "Sending to Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Notion sync failed"
+ },
+ "t_notion_saved": {
+  "message": "Saved to Notion ($1 blocks)"
+ },
+ "t_print_fail": {
+  "message": "Could not open the print view"
+ },
+ "t_pdf_hint": {
+  "message": "Choose \"Save as PDF\" in the print window"
+ },
+ "t_export_fail": {
+  "message": "Export failed"
+ },
+ "t_publishing_site": {
+  "message": "Publishing site…"
+ },
+ "t_publishing_page": {
+  "message": "Publishing page…"
+ },
+ "t_pending": {
+  "message": "Waiting for your approval · AI Safe Mode is on, so this change is not live yet. Approve it in your Fylo dashboard and it goes live at this URL."
+ },
+ "t_open_preview": {
+  "message": "Open preview"
+ },
+ "t_approve": {
+  "message": "Approve in Fylo"
+ },
+ "t_updated": {
+  "message": "Your site is updated · Same URL, new version · link copied"
+ },
+ "t_published": {
+  "message": "Published · link copied"
+ },
+ "t_open": {
+  "message": "Open"
+ },
+ "t_close": {
+  "message": "Close"
+ },
+ "t_plans": {
+  "message": "See plans"
+ },
+ "t_loading": {
+  "message": "Loading full chat… $1 messages"
+ },
+ "e_not_connected": {
+  "message": "Not connected to Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Your Fylo plan limit was reached."
+ },
+ "e_rate": {
+  "message": "Too many requests. Try again in a minute."
+ },
+ "e_signin": {
+  "message": "Sign-in was interrupted. Try again."
+ },
+ "e_notion_nc": {
+  "message": "Not connected to Notion"
+ },
+ "e_notion_token": {
+  "message": "Add your Notion token in the ChatSave popup first."
+ },
+ "e_notion_parent": {
+  "message": "Pick a page for Notion exports in the ChatSave popup."
+ },
+ "p_tab_export": {
+  "message": "Export"
+ },
+ "p_tab_connect": {
+  "message": "Connect"
+ },
+ "p_tab_settings": {
+  "message": "Settings"
+ },
+ "p_save_chat": {
+  "message": "Save this whole chat"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Web page"
+ },
+ "p_text": {
+  "message": "Text"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Works on"
+ },
+ "p_diag": {
+  "message": "Copy page diagnostic"
+ },
+ "p_diag_done": {
+  "message": "Diagnostic copied"
+ },
+ "p_open_chat": {
+  "message": "Open an AI chat"
+ },
+ "p_reload": {
+  "message": "Reload the chat tab"
+ },
+ "p_no_msgs": {
+  "message": "No messages yet"
+ },
+ "p_msgs": {
+  "message": "$1 messages"
+ },
+ "p_fylo_desc": {
+  "message": "Publish a chat as a web page, or a reply's code as a live site."
+ },
+ "p_connect": {
+  "message": "Connect"
+ },
+ "p_disconnect": {
+  "message": "Disconnect"
+ },
+ "p_connected": {
+  "message": "Connected"
+ },
+ "p_not_connected": {
+  "message": "Not connected"
+ },
+ "p_notion_desc": {
+  "message": "Create a connection at notion.so/my-integrations, add it to a page (••• → More → Connections), then paste its API token."
+ },
+ "p_save_under": {
+  "message": "Save under"
+ },
+ "p_choose_page": {
+  "message": "Choose a page…"
+ },
+ "p_loading_pages": {
+  "message": "Loading pages…"
+ },
+ "p_no_pages": {
+  "message": "No pages shared with the connection"
+ },
+ "p_paste_token": {
+  "message": "Paste your Notion connection token"
+ },
+ "p_token_rejected": {
+  "message": "Notion rejected the token"
+ },
+ "p_no_pages_yet": {
+  "message": "Connected, but no pages are shared with the connection yet"
+ },
+ "p_wrong": {
+  "message": "Something went wrong"
+ },
+ "p_show_menu": {
+  "message": "Show in the Export menu"
+ },
+ "p_pub_web": {
+  "message": "Publish web page"
+ },
+ "p_pub_code": {
+  "message": "Publish code"
+ },
+ "p_keep_one": {
+  "message": "Keep at least one item in the menu"
+ },
+ "p_filename": {
+  "message": "File name"
+ },
+ "p_filename_hint": {
+  "message": "Use {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Page theme"
+ },
+ "p_light": {
+  "message": "Light"
+ },
+ "p_dark": {
+  "message": "Dark"
+ },
+ "p_auto": {
+  "message": "Match system"
+ },
+ "p_author": {
+  "message": "Your name on pages"
+ },
+ "p_optional": {
+  "message": "optional"
+ },
+ "p_privacy": {
+  "message": "Everything is made in your browser. Nothing is uploaded unless you publish."
+ },
+ "pr_nothing": {
+  "message": "Nothing to print. Go back to the chat and try again."
+ },
+ "g_title": {
+  "message": "Welcome to ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Installed and ready"
+ },
+ "g_h1": {
+  "message": "Thanks for installing ChatSave"
+ },
+ "g_lead": {
+  "message": "Save any AI chat as PDF, Word, Markdown and more, in one click. Everything happens in your browser."
+ },
+ "g_open": {
+  "message": "Open $1"
+ },
+ "g_pin_h": {
+  "message": "First, pin it to your toolbar"
+ },
+ "g_pin_p": {
+  "message": "Click the puzzle icon at the top right of Chrome, then the pin next to ChatSave."
+ },
+ "g_how": {
+  "message": "How to save a chat"
+ },
+ "g_s1_h": {
+  "message": "Open a chat"
+ },
+ "g_s1_p": {
+  "message": "On ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot and more."
+ },
+ "g_s2_h": {
+  "message": "Whole chat: the toolbar icon"
+ },
+ "g_s2_p": {
+  "message": "Click ChatSave in the toolbar. On the Export tab, pick PDF, Word, Markdown, Web page, Text or JSON."
+ },
+ "g_s3_h": {
+  "message": "One reply: the Export icon"
+ },
+ "g_s3_p": {
+  "message": "Under each AI reply, next to Copy, the Export icon saves that reply, copies it or sends it to Notion."
+ },
+ "g_tip": {
+  "message": "PDFs download right away. If the print window opens instead, choose \"Save as PDF\"."
+ },
+ "g_more": {
+  "message": "More you can do"
+ },
+ "g_pub_h": {
+  "message": "Publish to the web"
+ },
+ "g_pub_p": {
+  "message": "HTML code in a reply gets a Publish button. Publishing again from the same chat updates the same link."
+ },
+ "g_notion_h": {
+  "message": "Sync to Notion"
+ },
+ "g_notion_p": {
+  "message": "On the Connect tab, paste a Notion connection token and pick a page to save chats under."
+ },
+ "g_set_h": {
+  "message": "Make it yours"
+ },
+ "g_set_p": {
+  "message": "On the Settings tab, choose which items the Export menu shows, the file name, the page theme and your name on pages."
+ },
+ "g_clip": {
+  "message": "If Chrome asks to see your clipboard, click Allow. ChatSave uses it only to read the code you publish and to copy your new link."
+ },
+ "g_private": {
+  "message": "Private by design: nothing is uploaded unless you choose Publish or Notion."
+ },
+ "g_help": {
+  "message": "Need help?"
+ },
+ "g_privacy": {
+  "message": "Privacy"
+ },
+ "pv_open": {
+  "message": "Open full preview"
+ },
+ "pv_download": {
+  "message": "Download"
+ },
+ "pv_include": {
+  "message": "Include"
+ },
+ "pv_meta": {
+  "message": "Title & metadata"
+ },
+ "pv_yours": {
+  "message": "Your messages"
+ },
+ "pv_ai": {
+  "message": "AI messages"
+ },
+ "t_saved_pdf": {
+  "message": "Saved as PDF"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "Reply"
+ },
+ "m_s_whole": {
+  "message": "Whole chat"
+ },
+ "m_s_copy": {
+  "message": "Copy"
+ },
+ "m_s_preview": {
+  "message": "Preview"
+ },
+ "m_s_chat": {
+  "message": "Chat"
+ },
+ "m_s_code": {
+  "message": "Code"
+ },
+ "m_s_prompts": {
+  "message": "My prompts"
+ },
+ "m_s_update": {
+  "message": "Update"
+ },
+ "m_s_new": {
+  "message": "New site"
+ },
+ "t_guest": {
+  "message": "Live until $1 · link copied"
+ },
+ "t_keep": {
+  "message": "Keep it"
+ },
+ "t_kept": {
+  "message": "Saved to your account"
+ },
+ "t_expired": {
+  "message": "This link has expired. Publish again."
+ },
+ "p_guest": {
+  "message": "No account? Your link works for 30 minutes. Connect Fylo.Host to keep it and update it later."
+ },
+ "r_ask": {
+  "message": "You've used ChatSave $1 times. Would you rate it?"
+ },
+ "r_rate": {
+  "message": "Rate ChatSave"
+ },
+ "r_later": {
+  "message": "Not now"
+ },
+ "r_report": {
+  "message": "Report a problem"
+ }
+}

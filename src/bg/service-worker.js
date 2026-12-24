@@ -5,10 +5,14 @@
  */
 
 import { notion } from './notion.js';
+import '../shared/zip.js';
 
 const FYLO = 'https://fylo.host';
 const REDIRECT = chrome.identity.getRedirectURL(); // https://<ext-id>.chromiumapp.org/
 const CLIENT_NAME = 'ChatSave (browser extension)';
+const t = (k) => chrome.i18n.getMessage(k) || k;
+
+const REVIEWS = 'https://chromewebstore.google.com/detail/lgoepfbmaagccnbdbkgfgccienacnhma/reviews';
 
 /* ---------- storage ---------- */
 const store = {
@@ -76,7 +80,7 @@ async function connect() {
   }).toString();
   const back = await chrome.identity.launchWebAuthFlow({ url: u.toString(), interactive: true });
   const q = new URL(back).searchParams;
-  if (q.get('state') !== state) throw new Error('Sign-in was interrupted. Try again.');
+  if (q.get('state') !== state) throw new Error(t('e_signin'));
   if (q.get('error')) throw new Error(q.get('error_description') || q.get('error'));
   const code = q.get('code');
   const r = await fetch(meta.token_endpoint, {
@@ -126,11 +130,16 @@ class ApiError extends Error { constructor(msg, status, code) { super(msg); this
 
 async function api(method, path, body) {
   const token = await accessToken();
-  if (!token) throw new ApiError('Not connected to Fylo', 401, 'not_connected');
+  if (!token) throw new ApiError(t('e_not_connected'), 401, 'not_connected');
   const r = await fetch(FYLO + path, {
     method, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-Fylo-Source': 'extension:chatsave' },
     body: body ? JSON.stringify(body) : undefined
   });
+  return answer(r);
+}
+
+/* Fylo's JSON answer, or its error as an ApiError. */
+async function answer(r) {
   const text = await r.text();
   let j = {}; try { j = JSON.parse(text); } catch (_) {}
   if (!r.ok) {
@@ -138,16 +147,75 @@ async function api(method, path, body) {
     const e = j.error && typeof j.error === 'object' ? j.error : j;
     const code = e.code || j.code || (r.status === 402 ? 'plan_limit' : r.status === 429 ? 'rate_limit' : r.status === 401 ? 'not_connected' : 'error');
     let msg = (typeof j.error === 'string' && j.error) || e.message || e.detail || j.message || '';
-    if (!msg || typeof msg !== 'string') msg = code === 'plan_limit' ? 'Your Fylo plan limit was reached.' : code === 'rate_limit' ? 'Too many requests — try again in a minute.' : `Fylo returned ${r.status}`;
+    if (!msg || typeof msg !== 'string') msg = code === 'plan_limit' ? t('e_plan') : code === 'rate_limit' ? t('e_rate') : `Fylo returned ${r.status}`;
     throw new ApiError(msg, r.status, code);
   }
   return j;
 }
 
-/* Publish (or update) a site. `key` maps a chat to its site so re-publishing keeps the URL. */
-async function publish({ key, title, files }) {
+/* Chats are remembered as a SHA-256 of their address (origin + path, so ?query and
+   #hash don't matter) plus what was published, so no browsing history is stored. */
+async function siteKey(chatUrl, kind) {
+  const u = new URL(chatUrl);
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${u.origin}${u.pathname}#${kind}`));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/* v1.0.4 keyed sites by the raw chat URL ("<url>#page"); move those to hashed keys so they keep updating. */
+async function sites() {
   const map = await store.get('fylo.sites', {});
-  const existing = map[key];
+  const legacy = Object.keys(map).filter((k) => k.includes('://'));
+  if (!legacy.length) return map;
+  for (const k of legacy) {
+    const i = k.lastIndexOf('#'), s = map[k];
+    delete map[k];
+    try {
+      const nk = await siteKey(k.slice(0, i), k.slice(i + 1));
+      if (!map[nk] || map[nk].at < s.at) map[nk] = s; // two raw URLs of one chat → keep the newest site
+    } catch (_) {} // unparsable old key: drop it
+  }
+  await store.set({ 'fylo.sites': map });
+  return map;
+}
+
+/* No account: the same upload the Fylo homepage uses. The link works for 30 minutes; projectId is what lets an account claim it. */
+async function publishGuest(key, title, files) {
+  const slug = String(title || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').slice(0, 30).replace(/^-+|-+$/g, '');
+  const taken = /^(www|mail|ftp|admin|api|fylo|app|dev|test|staging|support|help|blog)$/; // names Fylo keeps for itself
+  const name = slug.length < 3 || taken.test(slug) ? 'my-ai-site' : slug; // the file name becomes the subdomain
+  const bytes = (f) => f.encoding === 'base64' ? Uint8Array.from(atob(f.content), (c) => c.charCodeAt(0)) : f.content;
+  const form = new FormData();
+  form.append('file', files.length === 1
+    ? new File([files[0].content], `${name}.html`, { type: 'text/html' })
+    : new File([CX.zip(files.map((f) => ({ name: f.path, data: bytes(f) })))], `${name}.zip`, { type: 'application/zip' }));
+  const j = await answer(await fetch(`${FYLO}/api/upload`, { method: 'POST', headers: { 'X-Fylo-Source': 'extension:chatsave' }, body: form }));
+  if (!j.url) throw new ApiError(typeof j.error === 'string' ? j.error : 'Published, but Fylo did not return a URL', 500, 'no_url');
+  const until = Date.parse(j.expiresAt) || Date.now() + 30 * 60_000;
+  const guests = Object.fromEntries(Object.entries(await store.get('fylo.guests', {})).filter(([, g]) => g.until > Date.now()));
+  guests[key] = { project: j.projectId || null, url: j.url, title, until };
+  await store.set({ 'fylo.guests': guests });
+  return { ok: true, url: j.url, until, keep: !!j.projectId };
+}
+
+/* Move this chat's 30-minute link into the connected account. Null if there is none. */
+async function claim(key) {
+  const guests = await store.get('fylo.guests', {}), g = guests[key];
+  if (!g?.project || g.until < Date.now()) return null;
+  const s = await api('POST', '/api/v1/sites/claim', { project_id: g.project });
+  if (!s.id) throw new ApiError(t('p_wrong'), 500, 'error');
+  const site = { id: s.id, url: s.url || g.url, title: g.title, at: Date.now() };
+  delete guests[key];
+  await store.set({ 'fylo.guests': guests, 'fylo.sites': { ...(await sites()), [key]: site } });
+  return site;
+}
+
+/* Publish (or update) a site. Re-publishing from the same chat keeps the URL unless `asNew`. */
+async function publish({ chat, kind, title, files, asNew }) {
+  const key = await siteKey(chat, kind);
+  const map = await sites();
+  if (!(await store.get('fylo.tokens'))) return publishGuest(key, title, files);
+  const existing = asNew ? null : map[key] || await claim(key).catch(() => null); // not claimable any more: a new site below
+  if (existing) map[key] = existing;
   let res, updated = false;
   if (existing?.id) {
     try { res = await api('PUT', `/api/v1/sites/${existing.id}`, { files }); updated = true; }
@@ -155,29 +223,36 @@ async function publish({ key, title, files }) {
   }
   if (!res) res = await api('POST', '/api/v1/sites', { name: title, files });
   const site = res.site || res.project || res;
-  const id = site.id || site.project_id || site.site_id;
+  const id = site.id || site.project_id || site.site_id || (updated ? existing.id : undefined);
   const sub = site.subdomain || site.slug;
-  const url = site.url || site.public_url || (sub ? `https://${sub}.fylo.dev` : null);
+  const url = site.url || site.public_url || (sub ? `https://${sub}.fylo.dev` : null) || (updated ? existing.url : null);
   if (!url) throw new ApiError('Published, but Fylo did not return a URL', 500, 'no_url');
   map[key] = { id, url, title, at: Date.now() };
   await store.set({ 'fylo.sites': map });
-  return { ok: true, url, id, updated };
+  /* AI Safe Mode (website part on): the PUT answers 202 {pending, preview_url}; the change waits for the owner's approval. */
+  const pending = !!(site.pending || res.pending);
+  return { ok: true, url, id, updated, pending, previewUrl: pending ? site.preview_url || res.preview_url || null : null };
 }
 
-/* ---------- print tab (PDF) ---------- */
-async function openPrint(html, title) {
+/* ---------- preview tab (full preview; PDF prints from it) ---------- */
+async function openPreview(conv, opts, print) {
   const id = `print-${Date.now()}`;
-  await chrome.storage.session.set({ [id]: { html, title } });
-  await chrome.tabs.create({ url: chrome.runtime.getURL(`src/print/print.html?id=${id}`), active: true });
+  await chrome.storage.session.set({ [id]: { conv, opts } });
+  await chrome.tabs.create({ url: chrome.runtime.getURL(`src/print/print.html?id=${id}${print ? '&print=1' : ''}`), active: true });
   return { ok: true };
 }
+
+/* Guide page, first install only (not on updates). */
+chrome.runtime.onInstalled.addListener((d) => {
+  if (d.reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL('src/welcome/welcome.html') });
+});
 
 /* ---------- messages ---------- */
 chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
   (async () => {
     try {
       switch (msg?.type) {
-        case 'print': return reply(await openPrint(msg.html, msg.title));
+        case 'preview': return reply(await openPreview(msg.conv, msg.opts, msg.print));
         case 'download': { await chrome.downloads.download({ url: msg.dataUrl, filename: msg.filename, saveAs: false }); return reply({ ok: true }); }
         case 'fylo.status': {
           const t = await store.get('fylo.tokens'); const me = await store.get('fylo.me');
@@ -186,16 +261,35 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
         case 'fylo.connect': { const me = await connect(); return reply({ ok: true, email: me?.email || me?.user?.email || null }); }
         case 'fylo.disconnect': { await disconnect(); return reply({ ok: true }); }
         case 'fylo.publish': return reply(await publish(msg));
-        case 'fylo.sites': return reply({ ok: true, sites: await store.get('fylo.sites', {}) });
+        case 'fylo.sites': return reply({ ok: true, sites: await sites() });
+        case 'fylo.site': { // the live site each publish item would update for this chat (accounts only: a guest link can't be updated)
+          const map = (await store.get('fylo.tokens')) ? await sites() : {};
+          const url = async (kind) => map[await siteKey(msg.chat, kind)]?.url || null;
+          return reply({ ok: true, update: { 'publish-page': await url('page'), 'publish-code': await url('code') } });
+        }
+        case 'fylo.keep': {
+          if (!(await store.get('fylo.tokens'))) await connect();
+          const site = await claim(await siteKey(msg.chat, msg.kind));
+          return reply(site ? { ok: true, url: site.url } : { ok: false, error: t('t_expired') });
+        }
+        case 'rate.saved': { // ask on the 5th save, once 3 days have passed since the first; again 20 saves later; then never
+          const r = { n: 0, at: 5, asked: 0, since: Date.now(), ...await store.get('rate', {}) };
+          r.n++;
+          const ask = r.asked < 2 && r.n >= r.at && Date.now() - r.since >= 3 * 86_400_000;
+          if (ask) { r.asked++; r.at = r.n + 20; }
+          await store.set({ rate: r });
+          return reply({ ok: true, ask, n: r.n, url: REVIEWS });
+        }
+        case 'rate.done': { await store.set({ rate: { ...await store.get('rate', {}), asked: 2 } }); return reply({ ok: true }); }
         case 'notion.status': { const n = await store.get('notion', null); return reply({ connected: !!n?.token, parent: n?.parent || null, name: n?.name || null }); }
         case 'notion.connect': { const v = await notion.verify(msg.token); const pages = await notion.pages(msg.token); await store.set({ notion: { token: msg.token, name: v.name, parent: null } }); return reply({ ok: true, name: v.name, pages }); }
-        case 'notion.pages': { const n = await store.get('notion'); if (!n?.token) throw new ApiError('Not connected to Notion', 401, 'not_connected'); return reply({ ok: true, pages: await notion.pages(n.token) }); }
+        case 'notion.pages': { const n = await store.get('notion'); if (!n?.token) throw new ApiError(t('e_notion_nc'), 401, 'not_connected'); return reply({ ok: true, pages: await notion.pages(n.token) }); }
         case 'notion.parent': { const n = await store.get('notion'); await store.set({ notion: { ...n, parent: msg.parent } }); return reply({ ok: true }); }
         case 'notion.disconnect': { await store.remove('notion'); return reply({ ok: true }); }
         case 'notion.export': {
           const n = await store.get('notion');
-          if (!n?.token) return reply({ ok: false, code: 'not_connected', error: 'Add your Notion token in the extension popup first.' });
-          if (!n.parent?.id) return reply({ ok: false, code: 'no_parent', error: 'Pick a parent page for Notion exports in the extension popup.' });
+          if (!n?.token) return reply({ ok: false, code: 'not_connected', error: t('e_notion_token') });
+          if (!n.parent?.id) return reply({ ok: false, code: 'no_parent', error: t('e_notion_parent') });
           const r = await notion.exportConversation(n.token, n.parent.id, msg.conv, msg.opts || {});
           return reply({ ok: true, ...r });
         }

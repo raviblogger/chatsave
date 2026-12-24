@@ -32,8 +32,14 @@ function block(b) {
     case 'heading': { const k = `heading_${Math.min(3, Math.max(1, b.level))}`; return [{ type: k, [k]: { rich_text: richText(b.inlines) } }]; }
     case 'quote': return [{ type: 'quote', quote: { rich_text: richText(b.inlines) } }];
     case 'list': {
-      const k = b.ordered ? 'numbered_list_item' : 'bulleted_list_item';
-      return b.items.map((it) => ({ type: k, [k]: { rich_text: richText(it.inlines || it) } }));
+      const out = [];
+      for (const it of b.items) {
+        const k = it.n ? 'numbered_list_item' : 'bulleted_list_item', item = { type: k, [k]: { rich_text: richText(it.inlines) } };
+        const parent = it.depth && out.at(-1), kids = parent && (parent[parent.type].children ??= []);
+        // shortcut: one level of nesting, deeper items join it; more needs extra requests per list
+        if (kids && kids.length < 100) kids.push(item); else out.push(item);
+      }
+      return out;
     }
     case 'code': {
       const lang = LANGS.has(b.lang) ? b.lang : (LANG_ALIAS[b.lang] || 'plain text');
@@ -79,7 +85,7 @@ export const notion = {
     const j = await call(token, 'POST', '/search', { filter: { property: 'object', value: 'page' }, page_size: 50, sort: { direction: 'descending', timestamp: 'last_edited_time' } });
     return j.results.map((p) => {
       const title = Object.values(p.properties || {}).find((v) => v.type === 'title')?.title?.map((t) => t.plain_text).join('') || 'Untitled';
-      return { id: p.id, title, url: p.url };
+      return { id: p.id, title, url: p.url, live: !!p.public_url };
     });
   },
   async verify(token) {

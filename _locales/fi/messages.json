@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: tekoälykeskustelujen vienti – ChatGPT, Claude, Gemini PDF:ksi"
+ },
+ "extDesc": {
+  "message": "Vie ChatGPT, Claude, Gemini, Grok, DeepSeek ym. PDF-, Word-, Markdown- ja Notion-muotoon. Ilmainen, ei tiliä."
+ },
+ "m_head_reply": {
+  "message": "Vie tämä vastaus"
+ },
+ "m_md": {
+  "message": "Tallenna Markdownina"
+ },
+ "m_copy": {
+  "message": "Kopioi Markdownina"
+ },
+ "m_docx": {
+  "message": "Tallenna Word-tiedostona (.docx)"
+ },
+ "m_pdf": {
+  "message": "Tallenna PDF:nä"
+ },
+ "m_html": {
+  "message": "Tallenna verkkosivuna (HTML)"
+ },
+ "m_txt": {
+  "message": "Tallenna tekstinä"
+ },
+ "m_json": {
+  "message": "Tallenna JSONina"
+ },
+ "m_notion": {
+  "message": "Synkronoi Notioniin"
+ },
+ "m_pubpage": {
+  "message": "Julkaise verkkosivuna"
+ },
+ "m_pubcode": {
+  "message": "Julkaise koodi toimivana sivustona"
+ },
+ "m_updcode": {
+  "message": "Päivitä sivusto"
+ },
+ "m_prompts": {
+  "message": "Sisällytä kysymykseni"
+ },
+ "m_asnew": {
+  "message": "Julkaise uutena sivustona"
+ },
+ "b_publish": {
+  "message": "Julkaise"
+ },
+ "b_publishing": {
+  "message": "Julkaistaan…"
+ },
+ "b_pub_title": {
+  "message": "Julkaise tämä koodi toimivana sivustona Fylo.Hostissa"
+ },
+ "t_notpage": {
+  "message": "Tämä koodi ei ole HTML-verkkosivu, joten julkaistavaa ei ole."
+ },
+ "t_pubfail": {
+  "message": "Julkaisu epäonnistui"
+ },
+ "t_empty": {
+  "message": "Ei vielä vietävää. Keskustelu näyttää tyhjältä."
+ },
+ "t_saved_md": {
+  "message": "Tallennettu Markdownina"
+ },
+ "t_copied_md": {
+  "message": "Markdown kopioitu"
+ },
+ "t_saved_txt": {
+  "message": "Tallennettu tekstinä"
+ },
+ "t_saved_json": {
+  "message": "Tallennettu JSONina"
+ },
+ "t_saved_docx": {
+  "message": "Tallennettu Word-tiedostona"
+ },
+ "t_saved_html": {
+  "message": "Tallennettu verkkosivuna"
+ },
+ "t_notion_sending": {
+  "message": "Lähetetään Notioniin…"
+ },
+ "t_notion_fail": {
+  "message": "Synkronointi Notioniin epäonnistui"
+ },
+ "t_notion_saved": {
+  "message": "Tallennettu Notioniin ($1 lohkoa)"
+ },
+ "t_print_fail": {
+  "message": "Tulostusnäkymää ei voitu avata"
+ },
+ "t_pdf_hint": {
+  "message": "Valitse tulostusikkunassa ”Tallenna PDF-muodossa”"
+ },
+ "t_export_fail": {
+  "message": "Vienti epäonnistui"
+ },
+ "t_publishing_site": {
+  "message": "Julkaistaan sivustoa…"
+ },
+ "t_publishing_page": {
+  "message": "Julkaistaan sivua…"
+ },
+ "t_pending": {
+  "message": "Odottaa hyväksyntääsi · AI Safe Mode on päällä, joten muutos ei ole vielä julkinen. Hyväksy se Fylo-hallintapaneelissa, niin se julkaistaan tässä osoitteessa."
+ },
+ "t_open_preview": {
+  "message": "Avaa esikatselu"
+ },
+ "t_approve": {
+  "message": "Hyväksy Fylossa"
+ },
+ "t_updated": {
+  "message": "Sivustosi on päivitetty · Sama osoite, uusi versio · linkki kopioitu"
+ },
+ "t_published": {
+  "message": "Julkaistu · linkki kopioitu"
+ },
+ "t_open": {
+  "message": "Avaa"
+ },
+ "t_close": {
+  "message": "Sulje"
+ },
+ "t_plans": {
+  "message": "Katso tilaukset"
+ },
+ "t_loading": {
+  "message": "Ladataan koko keskustelua… $1 viestiä"
+ },
+ "e_not_connected": {
+  "message": "Ei yhteyttä Fylo.Hostiin"
+ },
+ "e_plan": {
+  "message": "Fylo-tilauksesi raja on täynnä."
+ },
+ "e_rate": {
+  "message": "Liikaa pyyntöjä. Yritä uudelleen minuutin päästä."
+ },
+ "e_signin": {
+  "message": "Kirjautuminen keskeytyi. Yritä uudelleen."
+ },
+ "e_notion_nc": {
+  "message": "Ei yhteyttä Notioniin"
+ },
+ "e_notion_token": {
+  "message": "Lisää ensin Notion-tunnuksesi ChatSave-ikkunassa."
+ },
+ "e_notion_parent": {
+  "message": "Valitse sivu Notion-vientejä varten ChatSave-ikkunassa."
+ },
+ "p_tab_export": {
+  "message": "Vie"
+ },
+ "p_tab_connect": {
+  "message": "Yhteydet"
+ },
+ "p_tab_settings": {
+  "message": "Asetukset"
+ },
+ "p_save_chat": {
+  "message": "Tallenna koko keskustelu"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Verkkosivu"
+ },
+ "p_text": {
+  "message": "Teksti"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Toimii palveluissa"
+ },
+ "p_diag": {
+  "message": "Kopioi sivun diagnostiikka"
+ },
+ "p_diag_done": {
+  "message": "Diagnostiikka kopioitu"
+ },
+ "p_open_chat": {
+  "message": "Avaa tekoälykeskustelu"
+ },
+ "p_reload": {
+  "message": "Lataa keskusteluvälilehti uudelleen"
+ },
+ "p_no_msgs": {
+  "message": "Ei vielä viestejä"
+ },
+ "p_msgs": {
+  "message": "$1 viestiä"
+ },
+ "p_fylo_desc": {
+  "message": "Julkaise keskustelu verkkosivuna tai vastauksen koodi toimivana sivustona."
+ },
+ "p_connect": {
+  "message": "Yhdistä"
+ },
+ "p_disconnect": {
+  "message": "Katkaise yhteys"
+ },
+ "p_connected": {
+  "message": "Yhdistetty"
+ },
+ "p_not_connected": {
+  "message": "Ei yhdistetty"
+ },
+ "p_notion_desc": {
+  "message": "Luo sisäinen integraatio osoitteessa notion.so/my-integrations, jaa sille sivu ja liitä sen tunnus. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "Tallenna kohteeseen"
+ },
+ "p_choose_page": {
+  "message": "Valitse sivu…"
+ },
+ "p_loading_pages": {
+  "message": "Ladataan sivuja…"
+ },
+ "p_no_pages": {
+  "message": "Integraatiolle ei ole jaettu sivuja"
+ },
+ "p_paste_token": {
+  "message": "Liitä Notion-integraation tunnus"
+ },
+ "p_token_rejected": {
+  "message": "Notion hylkäsi tunnuksen"
+ },
+ "p_no_pages_yet": {
+  "message": "Yhdistetty, mutta integraatiolle ei ole vielä jaettu sivuja"
+ },
+ "p_wrong": {
+  "message": "Jokin meni vikaan"
+ },
+ "p_show_menu": {
+  "message": "Näytä Vie-valikossa"
+ },
+ "p_pub_web": {
+  "message": "Julkaise verkkosivu"
+ },
+ "p_pub_code": {
+  "message": "Julkaise koodi"
+ },
+ "p_keep_one": {
+  "message": "Jätä valikkoon vähintään yksi kohta"
+ },
+ "p_filename": {
+  "message": "Tiedostonimi"
+ },
+ "p_filename_hint": {
+  "message": "Käytä {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Sivujen teema"
+ },
+ "p_light": {
+  "message": "Vaalea"
+ },
+ "p_dark": {
+  "message": "Tumma"
+ },
+ "p_auto": {
+  "message": "Järjestelmän mukaan"
+ },
+ "p_author": {
+  "message": "Nimesi sivuilla"
+ },
+ "p_optional": {
+  "message": "valinnainen"
+ },
+ "p_privacy": {
+  "message": "Kaikki tehdään selaimessasi. Mitään ei ladata, ellet julkaise."
+ },
+ "pr_nothing": {
+  "message": "Ei tulostettavaa. Palaa keskusteluun ja yritä uudelleen."
+ },
+ "g_title": {
+  "message": "Tervetuloa ChatSaveen"
+ },
+ "g_eyebrow": {
+  "message": "Asennettu ja valmis"
+ },
+ "g_h1": {
+  "message": "Kiitos, että asensit ChatSaven"
+ },
+ "g_lead": {
+  "message": "Tallenna mikä tahansa tekoälykeskustelu PDF-, Word- tai Markdown-muotoon yhdellä napsautuksella. Kaikki tapahtuu selaimessasi."
+ },
+ "g_open": {
+  "message": "Avaa $1"
+ },
+ "g_pin_h": {
+  "message": "Kiinnitä se ensin työkalupalkkiin"
+ },
+ "g_pin_p": {
+  "message": "Napsauta Chromen oikeassa yläkulmassa palapelikuvaketta ja sitten ChatSaven vieressä olevaa nastaa."
+ },
+ "g_how": {
+  "message": "Näin tallennat keskustelun"
+ },
+ "g_s1_h": {
+  "message": "Avaa keskustelu"
+ },
+ "g_s1_p": {
+  "message": "ChatGPT:ssä, Claudessa, Geminissä, Grokissa, DeepSeekissä, Perplexityssä, Copilotissa ja muissa."
+ },
+ "g_s2_h": {
+  "message": "Koko keskustelu: työkalupalkin kuvake"
+ },
+ "g_s2_p": {
+  "message": "Napsauta ChatSavea työkalupalkissa. Valitse Vie-välilehdellä PDF, Word, Markdown, Verkkosivu, Teksti tai JSON."
+ },
+ "g_s3_h": {
+  "message": "Yksi vastaus: Vie-kuvake"
+ },
+ "g_s3_p": {
+  "message": "Jokaisen tekoälyvastauksen alla, Kopioi-painikkeen vieressä, Vie-kuvake tallentaa vastauksen, kopioi sen tai lähettää sen Notioniin."
+ },
+ "g_tip": {
+  "message": "PDF-tiedostot latautuvat heti. Jos sen sijaan avautuu tulostusikkuna, valitse ”Tallenna PDF-muodossa”."
+ },
+ "g_more": {
+  "message": "Mitä muuta voit tehdä"
+ },
+ "g_pub_h": {
+  "message": "Julkaise verkkoon"
+ },
+ "g_pub_p": {
+  "message": "Vastauksen HTML-koodi saa Julkaise-painikkeen. Uusi julkaisu samasta keskustelusta päivittää saman linkin."
+ },
+ "g_notion_h": {
+  "message": "Synkronoi Notioniin"
+ },
+ "g_notion_p": {
+  "message": "Liitä Yhteydet-välilehdellä Notion-integraation tunnus ja valitse sivu, jonka alle keskustelut tallennetaan."
+ },
+ "g_set_h": {
+  "message": "Tee siitä omasi"
+ },
+ "g_set_p": {
+  "message": "Valitse Asetukset-välilehdellä, mitä Vie-valikko näyttää, tiedostonimi, sivujen teema ja nimesi sivuilla."
+ },
+ "g_clip": {
+  "message": "Jos Chrome pyytää lupaa nähdä leikepöytäsi, valitse Salli. ChatSave käyttää sitä vain julkaisemasi koodin lukemiseen ja uuden linkkisi kopioimiseen."
+ },
+ "g_private": {
+  "message": "Yksityinen alusta asti: mitään ei ladata, ellet valitse Julkaise tai Notion."
+ },
+ "g_help": {
+  "message": "Tarvitsetko apua?"
+ },
+ "g_privacy": {
+  "message": "Tietosuoja"
+ },
+ "pv_open": {
+  "message": "Avaa koko esikatselu"
+ },
+ "pv_download": {
+  "message": "Lataa"
+ },
+ "pv_include": {
+  "message": "Sisällytä"
+ },
+ "pv_meta": {
+  "message": "Otsikko ja tiedot"
+ },
+ "pv_yours": {
+  "message": "Omat viestisi"
+ },
+ "pv_ai": {
+  "message": "Tekoälyn viestit"
+ },
+ "t_saved_pdf": {
+  "message": "Tallennettu PDF:nä"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "Vastaus"
+ },
+ "m_s_whole": {
+  "message": "Koko keskustelu"
+ },
+ "m_s_copy": {
+  "message": "Kopioi"
+ },
+ "m_s_preview": {
+  "message": "Esikatsele"
+ },
+ "m_s_chat": {
+  "message": "Keskustelu"
+ },
+ "m_s_code": {
+  "message": "Koodi"
+ },
+ "m_s_prompts": {
+  "message": "Kysymykseni"
+ },
+ "m_s_update": {
+  "message": "Päivitä"
+ },
+ "m_s_new": {
+  "message": "Uusi sivusto"
+ },
+ "t_guest": {
+  "message": "Toimii klo $1 asti · linkki kopioitu"
+ },
+ "t_keep": {
+  "message": "Säilytä"
+ },
+ "t_kept": {
+  "message": "Tallennettu tilillesi"
+ },
+ "t_expired": {
+  "message": "Linkki on vanhentunut. Julkaise uudelleen."
+ },
+ "p_guest": {
+  "message": "Ei tiliä? Linkkisi toimii 30 minuuttia. Yhdistä Fylo.Host, niin voit säilyttää sen ja päivittää sitä myöhemmin."
+ },
+ "r_ask": {
+  "message": "Olet käyttänyt ChatSavea $1 kertaa. Haluatko arvioida sen?"
+ },
+ "r_rate": {
+  "message": "Arvioi ChatSave"
+ },
+ "r_later": {
+  "message": "Ei nyt"
+ },
+ "r_report": {
+  "message": "Ilmoita ongelmasta"
+ }
+}

@@ -7,7 +7,7 @@
     switch (b.type) {
       case 'heading': return `${plain(b.inlines).toUpperCase()}\n`;
       case 'paragraph': case 'quote': return `${plain(b.inlines)}\n`;
-      case 'list': return b.items.map((it, i) => `${'  '.repeat(it.depth || 0)}${b.ordered && !it.depth ? `${(b.start || 1) + b.items.slice(0, i).filter((x) => !x.depth).length}.` : '•'} ${plain(it.inlines || it)}`).join('\n') + '\n';
+      case 'list': return b.items.map((it) => `${'   '.repeat(it.depth || 0)}${it.n ? `${it.n}.` : '•'} ${plain(it.inlines)}`).join('\n') + '\n';
       case 'code': return `${b.code.replace(/\n$/, '')}\n`;
       case 'table': return [b.header, ...b.rows].map((r) => r.map(plain).join('\t')).join('\n') + '\n';
       case 'image': return `[image${b.alt ? `: ${b.alt}` : ''}]\n`;

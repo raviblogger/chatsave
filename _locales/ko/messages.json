@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: AI 채팅 내보내기 – ChatGPT, Claude, Gemini를 PDF, MD로 저장"
+ },
+ "extDesc": {
+  "message": "ChatGPT, Claude, Gemini, Grok, DeepSeek 등을 PDF, Word, Markdown, Notion으로 내보내세요. 무료, 계정 불필요."
+ },
+ "m_head_reply": {
+  "message": "이 답변 내보내기"
+ },
+ "m_md": {
+  "message": "Markdown으로 저장"
+ },
+ "m_copy": {
+  "message": "Markdown으로 복사"
+ },
+ "m_docx": {
+  "message": "Word로 저장(.docx)"
+ },
+ "m_pdf": {
+  "message": "PDF로 저장"
+ },
+ "m_html": {
+  "message": "웹페이지로 저장(HTML)"
+ },
+ "m_txt": {
+  "message": "텍스트로 저장"
+ },
+ "m_json": {
+  "message": "JSON으로 저장"
+ },
+ "m_notion": {
+  "message": "Notion에 동기화"
+ },
+ "m_pubpage": {
+  "message": "웹페이지로 게시"
+ },
+ "m_pubcode": {
+  "message": "코드를 라이브 사이트로 게시"
+ },
+ "m_updcode": {
+  "message": "라이브 사이트 업데이트"
+ },
+ "m_prompts": {
+  "message": "내 질문 포함"
+ },
+ "m_asnew": {
+  "message": "새 사이트로 게시"
+ },
+ "b_publish": {
+  "message": "게시"
+ },
+ "b_publishing": {
+  "message": "게시 중…"
+ },
+ "b_pub_title": {
+  "message": "이 코드를 Fylo.Host에 라이브 사이트로 게시"
+ },
+ "t_notpage": {
+  "message": "이 코드는 HTML 웹페이지가 아니어서 게시할 내용이 없습니다."
+ },
+ "t_pubfail": {
+  "message": "게시하지 못했습니다"
+ },
+ "t_empty": {
+  "message": "아직 내보낼 내용이 없습니다. 채팅이 비어 있는 것 같습니다."
+ },
+ "t_saved_md": {
+  "message": "Markdown으로 저장했습니다"
+ },
+ "t_copied_md": {
+  "message": "Markdown을 복사했습니다"
+ },
+ "t_saved_txt": {
+  "message": "텍스트로 저장했습니다"
+ },
+ "t_saved_json": {
+  "message": "JSON으로 저장했습니다"
+ },
+ "t_saved_docx": {
+  "message": "Word로 저장했습니다"
+ },
+ "t_saved_html": {
+  "message": "웹페이지로 저장했습니다"
+ },
+ "t_notion_sending": {
+  "message": "Notion으로 보내는 중…"
+ },
+ "t_notion_fail": {
+  "message": "Notion 동기화에 실패했습니다"
+ },
+ "t_notion_saved": {
+  "message": "Notion에 저장했습니다(블록 $1개)"
+ },
+ "t_print_fail": {
+  "message": "인쇄 미리보기를 열 수 없습니다"
+ },
+ "t_pdf_hint": {
+  "message": "인쇄 창에서 'PDF로 저장'을 선택하세요"
+ },
+ "t_export_fail": {
+  "message": "내보내지 못했습니다"
+ },
+ "t_publishing_site": {
+  "message": "사이트 게시 중…"
+ },
+ "t_publishing_page": {
+  "message": "페이지 게시 중…"
+ },
+ "t_pending": {
+  "message": "승인 대기 중 · AI Safe Mode가 켜져 있어 이 변경 사항은 아직 공개되지 않았습니다. Fylo 대시보드에서 승인하면 이 URL에 공개됩니다."
+ },
+ "t_open_preview": {
+  "message": "미리보기 열기"
+ },
+ "t_approve": {
+  "message": "Fylo에서 승인"
+ },
+ "t_updated": {
+  "message": "사이트가 업데이트되었습니다 · 같은 URL, 새 버전 · 링크 복사됨"
+ },
+ "t_published": {
+  "message": "게시됨 · 링크 복사됨"
+ },
+ "t_open": {
+  "message": "열기"
+ },
+ "t_close": {
+  "message": "닫기"
+ },
+ "t_plans": {
+  "message": "요금제 보기"
+ },
+ "t_loading": {
+  "message": "채팅 전체를 불러오는 중… 메시지 $1개"
+ },
+ "e_not_connected": {
+  "message": "Fylo.Host에 연결되지 않음"
+ },
+ "e_plan": {
+  "message": "Fylo 요금제 한도에 도달했습니다."
+ },
+ "e_rate": {
+  "message": "요청이 너무 많습니다. 1분 후 다시 시도하세요."
+ },
+ "e_signin": {
+  "message": "로그인이 중단되었습니다. 다시 시도하세요."
+ },
+ "e_notion_nc": {
+  "message": "Notion에 연결되지 않음"
+ },
+ "e_notion_token": {
+  "message": "먼저 ChatSave 팝업에서 Notion 토큰을 추가하세요."
+ },
+ "e_notion_parent": {
+  "message": "ChatSave 팝업에서 Notion 내보내기용 페이지를 선택하세요."
+ },
+ "p_tab_export": {
+  "message": "내보내기"
+ },
+ "p_tab_connect": {
+  "message": "연결"
+ },
+ "p_tab_settings": {
+  "message": "설정"
+ },
+ "p_save_chat": {
+  "message": "채팅 전체 저장"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "웹페이지"
+ },
+ "p_text": {
+  "message": "텍스트"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "지원 서비스"
+ },
+ "p_diag": {
+  "message": "페이지 진단 복사"
+ },
+ "p_diag_done": {
+  "message": "진단을 복사했습니다"
+ },
+ "p_open_chat": {
+  "message": "AI 채팅을 여세요"
+ },
+ "p_reload": {
+  "message": "채팅 탭을 새로고침하세요"
+ },
+ "p_no_msgs": {
+  "message": "아직 메시지가 없습니다"
+ },
+ "p_msgs": {
+  "message": "메시지 $1개"
+ },
+ "p_fylo_desc": {
+  "message": "채팅을 웹페이지로, 답변의 코드를 라이브 사이트로 게시하세요."
+ },
+ "p_connect": {
+  "message": "연결"
+ },
+ "p_disconnect": {
+  "message": "연결 해제"
+ },
+ "p_connected": {
+  "message": "연결됨"
+ },
+ "p_not_connected": {
+  "message": "연결 안 됨"
+ },
+ "p_notion_desc": {
+  "message": "notion.so/my-integrations에서 내부 통합을 만들고 페이지를 공유한 다음 토큰을 붙여넣으세요. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "저장 위치"
+ },
+ "p_choose_page": {
+  "message": "페이지 선택…"
+ },
+ "p_loading_pages": {
+  "message": "페이지를 불러오는 중…"
+ },
+ "p_no_pages": {
+  "message": "통합과 공유된 페이지가 없습니다"
+ },
+ "p_paste_token": {
+  "message": "Notion 통합 토큰을 붙여넣으세요"
+ },
+ "p_token_rejected": {
+  "message": "Notion이 토큰을 거부했습니다"
+ },
+ "p_no_pages_yet": {
+  "message": "연결되었지만 아직 통합과 공유된 페이지가 없습니다"
+ },
+ "p_wrong": {
+  "message": "문제가 발생했습니다"
+ },
+ "p_show_menu": {
+  "message": "내보내기 메뉴에 표시"
+ },
+ "p_pub_web": {
+  "message": "웹페이지 게시"
+ },
+ "p_pub_code": {
+  "message": "코드 게시"
+ },
+ "p_keep_one": {
+  "message": "메뉴에 항목을 하나 이상 남겨 두세요"
+ },
+ "p_filename": {
+  "message": "파일 이름"
+ },
+ "p_filename_hint": {
+  "message": "{title} {date} {time} {source}를 사용하세요"
+ },
+ "p_theme": {
+  "message": "페이지 테마"
+ },
+ "p_light": {
+  "message": "라이트"
+ },
+ "p_dark": {
+  "message": "다크"
+ },
+ "p_auto": {
+  "message": "시스템 설정 따름"
+ },
+ "p_author": {
+  "message": "페이지에 표시할 이름"
+ },
+ "p_optional": {
+  "message": "선택 사항"
+ },
+ "p_privacy": {
+  "message": "모든 작업은 브라우저에서 이루어집니다. 게시하지 않으면 아무것도 업로드되지 않습니다."
+ },
+ "pr_nothing": {
+  "message": "인쇄할 내용이 없습니다. 채팅으로 돌아가 다시 시도하세요."
+ },
+ "g_title": {
+  "message": "ChatSave에 오신 것을 환영합니다"
+ },
+ "g_eyebrow": {
+  "message": "설치 완료"
+ },
+ "g_h1": {
+  "message": "ChatSave를 설치해 주셔서 감사합니다"
+ },
+ "g_lead": {
+  "message": "어떤 AI 채팅이든 클릭 한 번으로 PDF, Word, Markdown 등으로 저장하세요. 모든 작업은 브라우저에서 이루어집니다."
+ },
+ "g_open": {
+  "message": "$1 열기"
+ },
+ "g_pin_h": {
+  "message": "먼저 툴바에 고정하세요"
+ },
+ "g_pin_p": {
+  "message": "Chrome 오른쪽 위의 퍼즐 아이콘을 클릭한 다음 ChatSave 옆의 핀을 클릭하세요."
+ },
+ "g_how": {
+  "message": "채팅 저장 방법"
+ },
+ "g_s1_h": {
+  "message": "채팅 열기"
+ },
+ "g_s1_p": {
+  "message": "ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot 등에서 사용할 수 있습니다."
+ },
+ "g_s2_h": {
+  "message": "채팅 전체: 툴바 아이콘"
+ },
+ "g_s2_p": {
+  "message": "툴바에서 ChatSave를 클릭하세요. 내보내기 탭에서 PDF, Word, Markdown, 웹페이지, 텍스트, JSON 중 선택하세요."
+ },
+ "g_s3_h": {
+  "message": "답변 하나: 내보내기 아이콘"
+ },
+ "g_s3_p": {
+  "message": "각 AI 답변 아래 복사 버튼 옆의 내보내기 아이콘으로 답변을 저장하거나 복사하거나 Notion으로 보낼 수 있습니다."
+ },
+ "g_tip": {
+  "message": "PDF는 바로 다운로드됩니다. 대신 인쇄 창이 열리면 'PDF로 저장'을 선택하세요."
+ },
+ "g_more": {
+  "message": "더 할 수 있는 일"
+ },
+ "g_pub_h": {
+  "message": "웹에 게시"
+ },
+ "g_pub_p": {
+  "message": "답변 속 HTML 코드에는 게시 버튼이 생깁니다. 같은 채팅에서 다시 게시하면 같은 링크가 업데이트됩니다."
+ },
+ "g_notion_h": {
+  "message": "Notion에 동기화"
+ },
+ "g_notion_p": {
+  "message": "연결 탭에서 Notion 통합 토큰을 붙여넣고 채팅을 저장할 페이지를 선택하세요."
+ },
+ "g_set_h": {
+  "message": "나에게 맞게 설정"
+ },
+ "g_set_p": {
+  "message": "설정 탭에서 내보내기 메뉴에 표시할 항목, 파일 이름, 페이지 테마, 페이지에 표시할 이름을 선택하세요."
+ },
+ "g_clip": {
+  "message": "Chrome에서 클립보드를 보겠다고 요청하면 허용을 클릭하세요. ChatSave는 게시할 코드를 읽고 새 링크를 복사하는 데만 클립보드를 사용합니다."
+ },
+ "g_private": {
+  "message": "개인정보 보호 우선: 게시나 Notion을 선택하지 않으면 아무것도 업로드되지 않습니다."
+ },
+ "g_help": {
+  "message": "도움이 필요하세요?"
+ },
+ "g_privacy": {
+  "message": "개인정보처리방침"
+ },
+ "pv_open": {
+  "message": "전체 미리보기 열기"
+ },
+ "pv_download": {
+  "message": "다운로드"
+ },
+ "pv_include": {
+  "message": "포함 항목"
+ },
+ "pv_meta": {
+  "message": "제목 및 정보"
+ },
+ "pv_yours": {
+  "message": "내 메시지"
+ },
+ "pv_ai": {
+  "message": "AI 메시지"
+ },
+ "t_saved_pdf": {
+  "message": "PDF로 저장했습니다"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "답변"
+ },
+ "m_s_whole": {
+  "message": "전체 채팅"
+ },
+ "m_s_copy": {
+  "message": "복사"
+ },
+ "m_s_preview": {
+  "message": "미리보기"
+ },
+ "m_s_chat": {
+  "message": "채팅"
+ },
+ "m_s_code": {
+  "message": "코드"
+ },
+ "m_s_prompts": {
+  "message": "내 질문"
+ },
+ "m_s_update": {
+  "message": "업데이트"
+ },
+ "m_s_new": {
+  "message": "새 사이트"
+ },
+ "t_guest": {
+  "message": "$1까지 공개 · 링크 복사됨"
+ },
+ "t_keep": {
+  "message": "유지하기"
+ },
+ "t_kept": {
+  "message": "계정에 저장됨"
+ },
+ "t_expired": {
+  "message": "링크가 만료되었습니다. 다시 게시하세요."
+ },
+ "p_guest": {
+  "message": "계정이 없나요? 링크는 30분 동안 작동합니다. 링크를 유지하고 나중에 업데이트하려면 Fylo.Host를 연결하세요."
+ },
+ "r_ask": {
+  "message": "ChatSave를 $1번 사용하셨습니다. 평가해 주시겠어요?"
+ },
+ "r_rate": {
+  "message": "ChatSave 평가하기"
+ },
+ "r_later": {
+  "message": "나중에"
+ },
+ "r_report": {
+  "message": "문제 신고"
+ }
+}

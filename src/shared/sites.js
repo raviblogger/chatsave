@@ -1,0 +1,3 @@
+/* ChatSave — fills #sitesGrid (popup and guide) with the supported AI sites; icons are the sites' own favicons. */
+const SITES = [['ChatGPT','chatgpt.com'],['Claude','claude.ai'],['Gemini','gemini.google.com'],['Grok','grok.com'],['DeepSeek','chat.deepseek.com'],['Perplexity','perplexity.ai'],['Copilot','copilot.com'],['GitHub Copilot','github.com'],['Gemini Notebook','notebooklm.google.com'],['AI Studio','aistudio.google.com'],['Kimi','kimi.ai'],['Qwen','chat.qwen.ai']];
+document.querySelector('#sitesGrid').innerHTML = SITES.map(([n, h]) => `<a href="https://${h}" target="_blank" rel="noopener" title="${n}" aria-label="${n}"><img src="https://www.google.com/s2/favicons?domain=${h}&sz=64" alt="" width="18" height="18"><span>${n}</span></a>`).join('');

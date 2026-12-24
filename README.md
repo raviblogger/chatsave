@@ -2,7 +2,7 @@
 
 **Website:** [chatsave.app](https://chatsave.app) · **Privacy:** [chatsave.app/privacy](https://chatsave.app/privacy.html) · **License:** MIT
 
-Free, serverless Chrome extension (Manifest V3). Exports a chat from ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Kimi, Qwen or Copilot — or a single reply — to Markdown, Word (.docx), PDF, HTML, text or JSON entirely in the browser, and syncs to Notion. Optionally publishes a chat as a web page, or the HTML code in a reply as a live site, on Fylo.Host via OAuth.
+Free, serverless Chrome extension (Manifest V3). Exports a chat from ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot, GitHub Copilot, Gemini Notebook, AI Studio, Kimi or Qwen — or a single reply — to Markdown, Word (.docx), PDF, HTML, text or JSON entirely in the browser, and syncs to Notion. Optionally publishes a chat as a web page, or the HTML code in a reply as a live site, on Fylo.Host: a 30-minute link without an account, or a kept site via OAuth.
 
 No build step, no bundler, no server. Load the folder and go.
 
@@ -10,9 +10,9 @@ No build step, no bundler, no server. Load the folder and go.
 
 1. Chrome → `chrome://extensions` → turn on **Developer mode**.
 2. **Load unpacked** → pick this folder.
-3. Open any chat on `https://claude.ai`.
-   - Under each Claude reply, a new **Export** icon appears beside **Copy**.
-   - A floating **Export chat** pill appears bottom-right for the whole conversation.
+3. Open any chat on a supported site.
+   - Under each reply, a new **Export** icon appears beside **Copy**.
+   - HTML code in a reply gets a **Publish** button.
    - The toolbar popup exports the current chat, holds settings, and connects Fylo.
 
 Works in Edge and Brave the same way.
@@ -22,20 +22,26 @@ Works in Edge and Brave the same way.
 ```
 manifest.json
 src/shared/model.js         Conversation / Message / Block data model (platform-neutral)
-src/shared/selectors.js     Every claude.ai DOM selector, in one place
+src/shared/selectors.js     Every site's DOM selectors, in one place
+src/shared/{i18n,sites,zip}.js   Translations, the supported-site list, ZIP writer
 src/content/parser.js       DOM → model, driven by the platform entry from selectors.js
 src/content/ui.js           Injected button, menu, toasts
 src/content/content.css
 src/content/main.js         Wiring: observe DOM, run exports, call background
-src/export/{inline,markdown,text,json,html,docx,download}.js   docx.js = OOXML + tiny ZIP writer, no library
+src/content/{grok,copilot}.js        Site-specific code and file capture (copilot.js also covers Kimi)
+src/content/{gemini,qwen}-page.js    Page-side helpers for Gemini and Qwen
+src/export/{inline,markdown,text,json,html,docx,pdf,download}.js   docx.js = OOXML + tiny ZIP writer, no library
 src/bg/notion.js            Notion sync (model → Notion blocks, batched appends)
 src/bg/service-worker.js    Fylo OAuth 2.1 (PKCE + dynamic registration), publish API, print tab
-src/print/print.{html,js}   Renders the HTML export and opens Print → Save as PDF
+src/print/print.{html,css,js}   Preview page; also prints text the PDF fonts can't draw
 src/popup/popup.{html,css,js}
+src/welcome/                Guide shown after install
+lib/                        pdfmake and the PDF fonts
+_locales/                   52 languages
 icons/
 ```
 
-Exporters consume the model, never the DOM, so adding ChatGPT or Gemini later means one new `parser-<platform>.js` plus a `selectors` entry and a `content_scripts` match. Nothing else changes.
+Exporters consume the model, never the DOM, so a new site needs a `selectors` entry and a `content_scripts` match.
 
 ## Formats
 
@@ -44,14 +50,14 @@ Exporters consume the model, never the DOM, so adding ChatGPT or Gemini later me
 | Markdown | client | GFM tables, fenced code with language, nested lists |
 | Copy as Markdown | client | clipboard |
 | Word | client | Real `.docx` (OOXML written in JS, store-only ZIP). Title, headings, lists with restart numbering, code with shading, tables, hyperlinks. Verified with python-docx and LibreOffice. |
-| Sync to Notion | Notion API | Internal-integration token pasted in the popup; pick a parent page. Headings, lists, code (with language), quotes, tables, images (external), dividers. Batched 100 blocks per request. |
-| PDF | client | Opens a print tab with print CSS; user picks "Save as PDF". No server. |
+| Sync to Notion | Notion API | Connection token pasted in the popup; pick a parent page. Headings, lists, code (with language), quotes, tables, images (external), dividers. Batched 100 blocks per request. |
+| PDF | client | Downloads directly (pdfmake). Text the bundled fonts can't draw (CJK, Arabic, Indic) opens the print page instead. No server. |
 | HTML | client | Self-contained share page (same design as the Fylo publish). |
 | Text / JSON | client | JSON includes the full block model. |
 | Publish as web page | Fylo | Chat → `index.html` → `POST /api/v1/sites`. Re-publishing the same chat does `PUT /api/v1/sites/:id` so the URL stays. |
 | Publish code as a live site | Fylo | Shown only when the reply contains an HTML code block or artifact code. |
 
-Tool-use chips, thinking summaries, artifact cards and file cards are skipped (parsing is limited to Claude's Markdown roots), and any text Claude renders in stacked duplicate layers is collapsed. For whole-chat exports the extension first scrolls to the top until no more turns load, since Claude lazy-loads older messages. Artifact cards are captured as title + kind (the artifact's code isn't in the chat DOM; see roadmap).
+Tool-use chips and thinking summaries are skipped, and any text Claude renders in stacked duplicate layers is collapsed. For whole-chat exports the extension first scrolls to the top until no more turns load, since Claude lazy-loads older messages.
 
 ## Fylo side — things to confirm before shipping
 
@@ -78,7 +84,7 @@ That copies the last three message elements (text trimmed) to the clipboard. Pas
 
 ## Platform support
 
-Claude is tested live. The other entries in `src/shared/selectors.js` are written from memory of each site's markup and are **unverified**: open the site, and if no Export buttons appear or the export is junk, run the console snippet above, paste the result, and fix that platform's entry. Nothing else changes per platform.
+The 12 sites are ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot, GitHub Copilot, Gemini Notebook, AI Studio, Kimi and Qwen. If the buttons disappear on one of them, run the console snippet above and fix that site's entry in `src/shared/selectors.js`.
 
 ## When a site changes its DOM
 
@@ -91,13 +97,9 @@ Open DevTools on a chat, inspect a reply, and add the new stable attribute (`dat
 
 ## Privacy copy for the store listing
 
-> All exports are generated in your browser; nothing is sent anywhere. The only network call is when you choose **Publish**, which sends that page to your own Fylo account over an OAuth connection you can revoke at any time.
+> All files are made in your browser. A chat is sent somewhere only when you choose **Publish** (to Fylo.Host) or **Sync to Notion**.
 
-## Roadmap (suggested order)
+## Roadmap
 
-1. Tune selectors against live claude.ai (first live test done 7 Oct; the fixes for tool chips, cards and lazy-loading are in v0.2.0 and need re-checking).
-2. Artifact code capture: open the artifact's code view or hook its Copy button to include the real source.
-3. Message selection UI (checkboxes + Shift-click range) for partial exports.
-4. ChatGPT parser, then Gemini — each as its own store listing sharing this codebase.
-5. Optional server-rendered PDF later if the print-dialog step proves to be friction; page numbers need that too (Chrome ignores `@page` counters).
-6. Firefox build (MV3 with `browser_specific_settings`), Edge Add-ons listing.
+1. Message selection UI (checkboxes + Shift-click range) for partial exports.
+2. Firefox build (MV3 with `browser_specific_settings`), Edge Add-ons listing.

@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: تصدير محادثات الذكاء الاصطناعي – ChatGPT وClaude وGemini إلى PDF"
+ },
+ "extDesc": {
+  "message": "صدّر ChatGPT وClaude وGemini وGrok وDeepSeek وغيرها إلى PDF وWord وMarkdown وNotion. مجاني، بلا حساب."
+ },
+ "m_head_reply": {
+  "message": "تصدير هذا الرد"
+ },
+ "m_md": {
+  "message": "حفظ بتنسيق Markdown"
+ },
+ "m_copy": {
+  "message": "نسخ بتنسيق Markdown"
+ },
+ "m_docx": {
+  "message": "حفظ بتنسيق Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "حفظ بتنسيق PDF"
+ },
+ "m_html": {
+  "message": "حفظ كصفحة ويب (HTML)"
+ },
+ "m_txt": {
+  "message": "حفظ كنص"
+ },
+ "m_json": {
+  "message": "حفظ بتنسيق JSON"
+ },
+ "m_notion": {
+  "message": "مزامنة مع Notion"
+ },
+ "m_pubpage": {
+  "message": "نشر كصفحة ويب"
+ },
+ "m_pubcode": {
+  "message": "نشر الرمز كموقع مباشر"
+ },
+ "m_updcode": {
+  "message": "تحديث الموقع المباشر"
+ },
+ "m_prompts": {
+  "message": "تضمين أسئلتي"
+ },
+ "m_asnew": {
+  "message": "نشر كموقع جديد"
+ },
+ "b_publish": {
+  "message": "نشر"
+ },
+ "b_publishing": {
+  "message": "جارٍ النشر…"
+ },
+ "b_pub_title": {
+  "message": "نشر هذا الرمز كموقع مباشر على Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "هذا الرمز ليس صفحة ويب HTML، لذا لا يوجد ما يُنشر."
+ },
+ "t_pubfail": {
+  "message": "تعذّر النشر"
+ },
+ "t_empty": {
+  "message": "لا يوجد ما يُصدَّر بعد. تبدو المحادثة فارغة."
+ },
+ "t_saved_md": {
+  "message": "تم الحفظ بتنسيق Markdown"
+ },
+ "t_copied_md": {
+  "message": "تم نسخ Markdown"
+ },
+ "t_saved_txt": {
+  "message": "تم الحفظ كنص"
+ },
+ "t_saved_json": {
+  "message": "تم الحفظ بتنسيق JSON"
+ },
+ "t_saved_docx": {
+  "message": "تم الحفظ بتنسيق Word"
+ },
+ "t_saved_html": {
+  "message": "تم الحفظ كصفحة ويب"
+ },
+ "t_notion_sending": {
+  "message": "جارٍ الإرسال إلى Notion…"
+ },
+ "t_notion_fail": {
+  "message": "تعذّرت المزامنة مع Notion"
+ },
+ "t_notion_saved": {
+  "message": "تم الحفظ في Notion (عدد الكتل: $1)"
+ },
+ "t_print_fail": {
+  "message": "تعذّر فتح معاينة الطباعة"
+ },
+ "t_pdf_hint": {
+  "message": "اختر «حفظ بتنسيق PDF» في نافذة الطباعة"
+ },
+ "t_export_fail": {
+  "message": "تعذّر التصدير"
+ },
+ "t_publishing_site": {
+  "message": "جارٍ نشر الموقع…"
+ },
+ "t_publishing_page": {
+  "message": "جارٍ نشر الصفحة…"
+ },
+ "t_pending": {
+  "message": "بانتظار موافقتك · وضع AI Safe Mode مفعّل، لذا لم يُنشر هذا التغيير بعد. وافق عليه في لوحة تحكم Fylo وسيظهر على هذا العنوان."
+ },
+ "t_open_preview": {
+  "message": "فتح المعاينة"
+ },
+ "t_approve": {
+  "message": "الموافقة في Fylo"
+ },
+ "t_updated": {
+  "message": "تم تحديث موقعك · العنوان نفسه، إصدار جديد · تم نسخ الرابط"
+ },
+ "t_published": {
+  "message": "تم النشر · تم نسخ الرابط"
+ },
+ "t_open": {
+  "message": "فتح"
+ },
+ "t_close": {
+  "message": "إغلاق"
+ },
+ "t_plans": {
+  "message": "عرض الخطط"
+ },
+ "t_loading": {
+  "message": "جارٍ تحميل المحادثة كاملة… عدد الرسائل: $1"
+ },
+ "e_not_connected": {
+  "message": "غير متصل بـ Fylo.Host"
+ },
+ "e_plan": {
+  "message": "بلغت حد خطتك في Fylo."
+ },
+ "e_rate": {
+  "message": "طلبات كثيرة جدًا. حاول مرة أخرى بعد دقيقة."
+ },
+ "e_signin": {
+  "message": "انقطع تسجيل الدخول. حاول مرة أخرى."
+ },
+ "e_notion_nc": {
+  "message": "غير متصل بـ Notion"
+ },
+ "e_notion_token": {
+  "message": "أضف رمز Notion أولًا في نافذة ChatSave."
+ },
+ "e_notion_parent": {
+  "message": "اختر صفحة لعمليات التصدير إلى Notion في نافذة ChatSave."
+ },
+ "p_tab_export": {
+  "message": "تصدير"
+ },
+ "p_tab_connect": {
+  "message": "ربط"
+ },
+ "p_tab_settings": {
+  "message": "الإعدادات"
+ },
+ "p_save_chat": {
+  "message": "حفظ المحادثة كاملة"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "صفحة ويب"
+ },
+ "p_text": {
+  "message": "نص"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "يعمل على"
+ },
+ "p_diag": {
+  "message": "نسخ تشخيص الصفحة"
+ },
+ "p_diag_done": {
+  "message": "تم نسخ التشخيص"
+ },
+ "p_open_chat": {
+  "message": "افتح محادثة ذكاء اصطناعي"
+ },
+ "p_reload": {
+  "message": "أعد تحميل علامة تبويب المحادثة"
+ },
+ "p_no_msgs": {
+  "message": "لا توجد رسائل بعد"
+ },
+ "p_msgs": {
+  "message": "عدد الرسائل: $1"
+ },
+ "p_fylo_desc": {
+  "message": "انشر محادثة كصفحة ويب، أو الرمز في رد كموقع مباشر."
+ },
+ "p_connect": {
+  "message": "ربط"
+ },
+ "p_disconnect": {
+  "message": "قطع الاتصال"
+ },
+ "p_connected": {
+  "message": "متصل"
+ },
+ "p_not_connected": {
+  "message": "غير متصل"
+ },
+ "p_notion_desc": {
+  "message": "أنشئ تكاملًا داخليًا على notion.so/my-integrations، وشارك صفحة معه، ثم الصق رمزه. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "الحفظ ضمن"
+ },
+ "p_choose_page": {
+  "message": "اختر صفحة…"
+ },
+ "p_loading_pages": {
+  "message": "جارٍ تحميل الصفحات…"
+ },
+ "p_no_pages": {
+  "message": "لا توجد صفحات مشتركة مع التكامل"
+ },
+ "p_paste_token": {
+  "message": "الصق رمز تكامل Notion"
+ },
+ "p_token_rejected": {
+  "message": "رفض Notion الرمز"
+ },
+ "p_no_pages_yet": {
+  "message": "تم الاتصال، لكن لا توجد صفحات مشتركة مع التكامل بعد"
+ },
+ "p_wrong": {
+  "message": "حدث خطأ ما"
+ },
+ "p_show_menu": {
+  "message": "الإظهار في قائمة التصدير"
+ },
+ "p_pub_web": {
+  "message": "نشر صفحة ويب"
+ },
+ "p_pub_code": {
+  "message": "نشر الرمز"
+ },
+ "p_keep_one": {
+  "message": "أبقِ عنصرًا واحدًا على الأقل في القائمة"
+ },
+ "p_filename": {
+  "message": "اسم الملف"
+ },
+ "p_filename_hint": {
+  "message": "استخدم {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "سمة الصفحات"
+ },
+ "p_light": {
+  "message": "فاتحة"
+ },
+ "p_dark": {
+  "message": "داكنة"
+ },
+ "p_auto": {
+  "message": "مثل النظام"
+ },
+ "p_author": {
+  "message": "اسمك على الصفحات"
+ },
+ "p_optional": {
+  "message": "اختياري"
+ },
+ "p_privacy": {
+  "message": "يُنشأ كل شيء داخل متصفحك. لا يُرفع أي شيء إلا إذا نشرت."
+ },
+ "pr_nothing": {
+  "message": "لا يوجد ما يُطبع. عد إلى المحادثة وحاول مرة أخرى."
+ },
+ "g_title": {
+  "message": "مرحبًا بك في ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "تم التثبيت وأصبح جاهزًا"
+ },
+ "g_h1": {
+  "message": "شكرًا لتثبيت ChatSave"
+ },
+ "g_lead": {
+  "message": "احفظ أي محادثة ذكاء اصطناعي بتنسيق PDF أو Word أو Markdown وغيرها بنقرة واحدة. كل شيء يحدث داخل متصفحك."
+ },
+ "g_open": {
+  "message": "فتح $1"
+ },
+ "g_pin_h": {
+  "message": "أولًا، ثبّته في شريط الأدوات"
+ },
+ "g_pin_p": {
+  "message": "انقر على أيقونة قطعة الأحجية أعلى Chrome، ثم على الدبوس بجوار ChatSave."
+ },
+ "g_how": {
+  "message": "كيف تحفظ محادثة"
+ },
+ "g_s1_h": {
+  "message": "افتح محادثة"
+ },
+ "g_s1_p": {
+  "message": "على ChatGPT وClaude وGemini وGrok وDeepSeek وPerplexity وCopilot وغيرها."
+ },
+ "g_s2_h": {
+  "message": "المحادثة كاملة: أيقونة شريط الأدوات"
+ },
+ "g_s2_p": {
+  "message": "انقر على ChatSave في شريط الأدوات. في علامة تبويب «تصدير»، اختر PDF أو Word أو Markdown أو صفحة ويب أو نص أو JSON."
+ },
+ "g_s3_h": {
+  "message": "رد واحد: أيقونة التصدير"
+ },
+ "g_s3_p": {
+  "message": "أسفل كل رد من الذكاء الاصطناعي، بجوار «نسخ»، تحفظ أيقونة التصدير الرد أو تنسخه أو ترسله إلى Notion."
+ },
+ "g_tip": {
+  "message": "يتم تنزيل ملفات PDF مباشرةً. إذا فُتحت نافذة الطباعة بدلًا من ذلك، فاختر «حفظ بتنسيق PDF»."
+ },
+ "g_more": {
+  "message": "ما يمكنك فعله أيضًا"
+ },
+ "g_pub_h": {
+  "message": "النشر على الويب"
+ },
+ "g_pub_p": {
+  "message": "يحصل رمز HTML في الرد على زر «نشر». إعادة النشر من المحادثة نفسها تحدّث الرابط نفسه."
+ },
+ "g_notion_h": {
+  "message": "المزامنة مع Notion"
+ },
+ "g_notion_p": {
+  "message": "في علامة تبويب «ربط»، الصق رمز تكامل Notion واختر الصفحة التي تُحفظ فيها المحادثات."
+ },
+ "g_set_h": {
+  "message": "اجعله يناسبك"
+ },
+ "g_set_p": {
+  "message": "في علامة تبويب «الإعدادات»، اختر ما تعرضه قائمة التصدير، واسم الملف، وسمة الصفحات، واسمك على الصفحات."
+ },
+ "g_clip": {
+  "message": "إذا طلب Chrome الاطلاع على الحافظة، فانقر على «سماح». يستخدمها ChatSave فقط لقراءة الرمز الذي تنشره ولنسخ رابطك الجديد."
+ },
+ "g_private": {
+  "message": "الخصوصية أولًا: لا يُرفع أي شيء إلا إذا اخترت «نشر» أو Notion."
+ },
+ "g_help": {
+  "message": "هل تحتاج إلى مساعدة؟"
+ },
+ "g_privacy": {
+  "message": "الخصوصية"
+ },
+ "pv_open": {
+  "message": "فتح المعاينة الكاملة"
+ },
+ "pv_download": {
+  "message": "تنزيل"
+ },
+ "pv_include": {
+  "message": "تضمين"
+ },
+ "pv_meta": {
+  "message": "العنوان والبيانات"
+ },
+ "pv_yours": {
+  "message": "رسائلك"
+ },
+ "pv_ai": {
+  "message": "رسائل الذكاء الاصطناعي"
+ },
+ "t_saved_pdf": {
+  "message": "تم الحفظ بتنسيق PDF"
+ },
+ "dir": {
+  "message": "rtl"
+ },
+ "m_s_reply": {
+  "message": "الرد"
+ },
+ "m_s_whole": {
+  "message": "المحادثة كاملة"
+ },
+ "m_s_copy": {
+  "message": "نسخ"
+ },
+ "m_s_preview": {
+  "message": "معاينة"
+ },
+ "m_s_chat": {
+  "message": "محادثة"
+ },
+ "m_s_code": {
+  "message": "رمز"
+ },
+ "m_s_prompts": {
+  "message": "أسئلتي"
+ },
+ "m_s_update": {
+  "message": "تحديث"
+ },
+ "m_s_new": {
+  "message": "موقع جديد"
+ },
+ "t_guest": {
+  "message": "متاح حتى $1 · تم نسخ الرابط"
+ },
+ "t_keep": {
+  "message": "احتفظ به"
+ },
+ "t_kept": {
+  "message": "تم الحفظ في حسابك"
+ },
+ "t_expired": {
+  "message": "انتهت صلاحية هذا الرابط. انشر مرة أخرى."
+ },
+ "p_guest": {
+  "message": "ليس لديك حساب؟ يعمل رابطك لمدة 30 دقيقة. اربط Fylo.Host للاحتفاظ به وتحديثه لاحقًا."
+ },
+ "r_ask": {
+  "message": "لقد استخدمت ChatSave‏ $1 مرة. هل تود تقييمه؟"
+ },
+ "r_rate": {
+  "message": "قيّم ChatSave"
+ },
+ "r_later": {
+  "message": "ليس الآن"
+ },
+ "r_report": {
+  "message": "الإبلاغ عن مشكلة"
+ }
+}

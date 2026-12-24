@@ -6,6 +6,7 @@
     const messages = conv.messages
       .filter((m) => includePrompts || m.role !== 'user')
       .map((m) => ({ id: m.id, role: m.role, text: m.blocks.map(CX.model.blockToPlain).join('\n\n'), blocks: m.blocks }));
-    return JSON.stringify({ ...conv, messages }, null, 2);
+    const { icon, ...rest } = conv; // the favicon is for the page/PDF exports, not data
+    return JSON.stringify({ ...rest, messages }, null, 2);
   };
 })(globalThis);

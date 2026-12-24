@@ -6,26 +6,6 @@
 (function (g) {
   const CX = (g.CX = g.CX || {});
 
-  /* ---------- tiny ZIP (store only) ---------- */
-  const CRC = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[i] = c >>> 0; } return t; })();
-  const crc32 = (u8) => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
-  function zip(files) { // [{name, data:string}]
-    const enc = new TextEncoder(), parts = [], central = [];
-    let offset = 0;
-    const d = new Date(), dosTime = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF, dosDate = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
-    const u16 = (n) => [n & 0xFF, (n >> 8) & 0xFF], u32 = (n) => [n & 0xFF, (n >> 8) & 0xFF, (n >> 16) & 0xFF, (n >>> 24) & 0xFF];
-    for (const f of files) {
-      const name = enc.encode(f.name), data = enc.encode(f.data), crc = crc32(data);
-      const local = new Uint8Array([0x50, 0x4B, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(dosTime), ...u16(dosDate), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), ...u16(0), ...name]);
-      parts.push(local, data);
-      central.push(new Uint8Array([0x50, 0x4B, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(dosTime), ...u16(dosDate), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset), ...name]));
-      offset += local.length + data.length;
-    }
-    const cdSize = central.reduce((n, c) => n + c.length, 0);
-    const eocd = new Uint8Array([0x50, 0x4B, 5, 6, ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cdSize), ...u32(offset), ...u16(0)]);
-    return new Blob([...parts, ...central, eocd], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-  }
-
   /* ---------- OOXML ---------- */
   const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
   const T = (s) => `<w:t xml:space="preserve">${x(s)}</w:t>`;
@@ -56,9 +36,18 @@
         case 'paragraph': return para(b.inlines);
         case 'quote': return styled('Quote', b.inlines);
         case 'list': {
-          let numId = 1;
-          if (b.ordered) { nums.push(b.start || 1); numId = nums.length + 1; }
-          return b.items.map((it) => para(it.inlines || it, `<w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="${Math.min(8, it.depth || 0)}"/><w:numId w:val="${numId}"/></w:numPr>`)).join('');
+          const open = []; // the numbered list running at each depth
+          return b.items.map((it) => {
+            const d = Math.min(8, it.depth || 0);
+            open.length = d + 1; // back at this depth: deeper lists are over
+            let numId = 1; // bullets
+            if (it.n) {
+              if (open[d]?.next !== it.n) open[d] = { id: nums.push({ level: d, start: it.n }) + 1 };
+              open[d].next = it.n + 1;
+              numId = open[d].id;
+            }
+            return para(it.inlines, `<w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="${d}"/><w:numId w:val="${numId}"/></w:numPr>`);
+          }).join('');
         }
         case 'code': {
           const lines = b.code.replace(/\n$/, '').split('\n');
@@ -85,7 +74,7 @@
     const date = new Date(conv.exportedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
     const srcName = conv.sourceName || conv.source;
     let body = `<w:p><w:pPr><w:pStyle w:val="Title"/></w:pPr><w:r>${T(conv.title)}</w:r></w:p>`;
-    body += `<w:p><w:pPr><w:pStyle w:val="Meta"/></w:pPr><w:r>${T(`Exported from ${srcName} · ${date}`)}</w:r>${conv.url ? `<w:r>${T('  ·  ')}</w:r><w:hyperlink r:id="${relId(conv.url)}"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr>${T('Original chat')}</w:r></w:hyperlink>` : ''}</w:p>`;
+    if (opts.includeMeta !== false) body += `<w:p><w:pPr><w:pStyle w:val="Meta"/></w:pPr><w:r>${T(`Exported from ${srcName} · ${date}`)}</w:r>${conv.url ? `<w:r>${T('  ·  ')}</w:r><w:hyperlink r:id="${relId(conv.url)}"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr>${T('Original chat')}</w:r></w:hyperlink>` : ''}</w:p>`;
     for (const m of conv.messages) {
       if (m.role === 'user' && !opts.includePrompts) continue;
       body += `<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r>${T(m.role === 'user' ? 'You' : srcName)}</w:r></w:p>`;
@@ -102,13 +91,13 @@
 ${rels.map((u, i) => `<Relationship Id="rId${i + 11}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${x(u)}" TargetMode="External"/>`).join('\n')}
 </Relationships>`;
 
-    const lvl = (ilvl, fmt, text) => `<w:lvl w:ilvl="${ilvl}"><w:start w:val="1"/><w:numFmt w:val="${fmt}"/><w:lvlText w:val="${text}"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="${720 + ilvl * 360}" w:hanging="360"/></w:pPr>${fmt === 'bullet' ? '<w:rPr><w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:hint="default"/></w:rPr>' : ''}</w:lvl>`;
+    const lvl = (ilvl, fmt, text) => `<w:lvl w:ilvl="${ilvl}"><w:start w:val="1"/><w:numFmt w:val="${fmt}"/><w:lvlText w:val="${text}"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="${720 + ilvl * 360}" w:hanging="360"/></w:pPr></w:lvl>`;
     const numbering = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-<w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => lvl(i, 'bullet', i % 2 ? 'o' : '')).join('')}</w:abstractNum>
-<w:abstractNum w:abstractNumId="1"><w:multiLevelType w:val="hybridMultilevel"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => lvl(i, i % 3 === 0 ? 'decimal' : i % 3 === 1 ? 'lowerLetter' : 'lowerRoman', `%${i + 1}.`)).join('')}</w:abstractNum>
+<w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => lvl(i, 'bullet', i % 2 ? '◦' : '•')).join('')}</w:abstractNum>
+<w:abstractNum w:abstractNumId="1"><w:multiLevelType w:val="hybridMultilevel"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => lvl(i, 'decimal', `%${i + 1}.`)).join('')}</w:abstractNum>
 <w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>
-${nums.map((start, i) => `<w:num w:numId="${i + 2}"><w:abstractNumId w:val="1"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="${start}"/></w:lvlOverride></w:num>`).join('\n')}
+${nums.map(({ level, start }, i) => `<w:num w:numId="${i + 2}"><w:abstractNumId w:val="1"/><w:lvlOverride w:ilvl="${level}"><w:startOverride w:val="${start}"/></w:lvlOverride></w:num>`).join('\n')}
 </w:numbering>`;
 
     const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -147,7 +136,7 @@ ${nums.map((start, i) => `<w:num w:numId="${i + 2}"><w:abstractNumId w:val="1"/>
     const core = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${x(conv.title)}</dc:title><dc:creator>ChatSave</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${conv.exportedAt}</dcterms:created></cp:coreProperties>`;
 
-    return zip([
+    return CX.zip([
       { name: '[Content_Types].xml', data: contentTypes },
       { name: '_rels/.rels', data: pkgRels },
       { name: 'docProps/core.xml', data: core },
@@ -155,7 +144,7 @@ ${nums.map((start, i) => `<w:num w:numId="${i + 2}"><w:abstractNumId w:val="1"/>
       { name: 'word/_rels/document.xml.rels', data: docRels },
       { name: 'word/styles.xml', data: styles },
       { name: 'word/numbering.xml', data: numbering }
-    ]);
+    ], 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
   }
 
   /* Returns a Blob. */

@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: Xuất chat AI – Lưu ChatGPT, Claude, Gemini ra PDF, MD và hơn"
+ },
+ "extDesc": {
+  "message": "Xuất ChatGPT, Claude, Gemini, Grok, DeepSeek… ra PDF, Word, Markdown, Notion. Miễn phí, không cần tài khoản."
+ },
+ "m_head_reply": {
+  "message": "Xuất câu trả lời này"
+ },
+ "m_md": {
+  "message": "Lưu dạng Markdown"
+ },
+ "m_copy": {
+  "message": "Sao chép dạng Markdown"
+ },
+ "m_docx": {
+  "message": "Lưu dạng Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Lưu dạng PDF"
+ },
+ "m_html": {
+  "message": "Lưu dạng trang web (HTML)"
+ },
+ "m_txt": {
+  "message": "Lưu dạng văn bản"
+ },
+ "m_json": {
+  "message": "Lưu dạng JSON"
+ },
+ "m_notion": {
+  "message": "Đồng bộ với Notion"
+ },
+ "m_pubpage": {
+  "message": "Xuất bản dưới dạng trang web"
+ },
+ "m_pubcode": {
+  "message": "Xuất bản mã thành trang web trực tuyến"
+ },
+ "m_updcode": {
+  "message": "Cập nhật trang trực tuyến"
+ },
+ "m_prompts": {
+  "message": "Kèm câu hỏi của tôi"
+ },
+ "m_asnew": {
+  "message": "Xuất bản thành trang mới"
+ },
+ "b_publish": {
+  "message": "Xuất bản"
+ },
+ "b_publishing": {
+  "message": "Đang xuất bản…"
+ },
+ "b_pub_title": {
+  "message": "Xuất bản mã này thành trang web trực tuyến trên Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Mã này không phải trang web HTML nên không có gì để xuất bản."
+ },
+ "t_pubfail": {
+  "message": "Xuất bản không thành công"
+ },
+ "t_empty": {
+  "message": "Chưa có gì để xuất. Cuộc trò chuyện có vẻ trống."
+ },
+ "t_saved_md": {
+  "message": "Đã lưu dạng Markdown"
+ },
+ "t_copied_md": {
+  "message": "Đã sao chép Markdown"
+ },
+ "t_saved_txt": {
+  "message": "Đã lưu dạng văn bản"
+ },
+ "t_saved_json": {
+  "message": "Đã lưu dạng JSON"
+ },
+ "t_saved_docx": {
+  "message": "Đã lưu dạng Word"
+ },
+ "t_saved_html": {
+  "message": "Đã lưu dạng trang web"
+ },
+ "t_notion_sending": {
+  "message": "Đang gửi tới Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Đồng bộ Notion không thành công"
+ },
+ "t_notion_saved": {
+  "message": "Đã lưu vào Notion ($1 khối)"
+ },
+ "t_print_fail": {
+  "message": "Không mở được bản xem trước khi in"
+ },
+ "t_pdf_hint": {
+  "message": "Chọn \"Lưu dưới dạng PDF\" trong cửa sổ in"
+ },
+ "t_export_fail": {
+  "message": "Xuất không thành công"
+ },
+ "t_publishing_site": {
+  "message": "Đang xuất bản trang…"
+ },
+ "t_publishing_page": {
+  "message": "Đang xuất bản trang…"
+ },
+ "t_pending": {
+  "message": "Đang chờ bạn duyệt · AI Safe Mode đang bật nên thay đổi này chưa được công khai. Hãy duyệt trong bảng điều khiển Fylo để thay đổi xuất hiện tại URL này."
+ },
+ "t_open_preview": {
+  "message": "Mở bản xem trước"
+ },
+ "t_approve": {
+  "message": "Duyệt trong Fylo"
+ },
+ "t_updated": {
+  "message": "Trang của bạn đã được cập nhật · Cùng URL, phiên bản mới · đã sao chép liên kết"
+ },
+ "t_published": {
+  "message": "Đã xuất bản · đã sao chép liên kết"
+ },
+ "t_open": {
+  "message": "Mở"
+ },
+ "t_close": {
+  "message": "Đóng"
+ },
+ "t_plans": {
+  "message": "Xem các gói"
+ },
+ "t_loading": {
+  "message": "Đang tải toàn bộ cuộc trò chuyện… $1 tin nhắn"
+ },
+ "e_not_connected": {
+  "message": "Chưa kết nối với Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Đã đạt giới hạn gói Fylo của bạn."
+ },
+ "e_rate": {
+  "message": "Quá nhiều yêu cầu. Hãy thử lại sau một phút."
+ },
+ "e_signin": {
+  "message": "Quá trình đăng nhập bị gián đoạn. Hãy thử lại."
+ },
+ "e_notion_nc": {
+  "message": "Chưa kết nối với Notion"
+ },
+ "e_notion_token": {
+  "message": "Hãy thêm token Notion trong cửa sổ ChatSave trước."
+ },
+ "e_notion_parent": {
+  "message": "Hãy chọn trang để xuất sang Notion trong cửa sổ ChatSave."
+ },
+ "p_tab_export": {
+  "message": "Xuất"
+ },
+ "p_tab_connect": {
+  "message": "Kết nối"
+ },
+ "p_tab_settings": {
+  "message": "Cài đặt"
+ },
+ "p_save_chat": {
+  "message": "Lưu toàn bộ cuộc trò chuyện"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Trang web"
+ },
+ "p_text": {
+  "message": "Văn bản"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Hoạt động trên"
+ },
+ "p_diag": {
+  "message": "Sao chép thông tin chẩn đoán trang"
+ },
+ "p_diag_done": {
+  "message": "Đã sao chép thông tin chẩn đoán"
+ },
+ "p_open_chat": {
+  "message": "Hãy mở một cuộc trò chuyện AI"
+ },
+ "p_reload": {
+  "message": "Tải lại thẻ trò chuyện"
+ },
+ "p_no_msgs": {
+  "message": "Chưa có tin nhắn"
+ },
+ "p_msgs": {
+  "message": "$1 tin nhắn"
+ },
+ "p_fylo_desc": {
+  "message": "Xuất bản cuộc trò chuyện thành trang web, hoặc mã trong câu trả lời thành trang trực tuyến."
+ },
+ "p_connect": {
+  "message": "Kết nối"
+ },
+ "p_disconnect": {
+  "message": "Ngắt kết nối"
+ },
+ "p_connected": {
+  "message": "Đã kết nối"
+ },
+ "p_not_connected": {
+  "message": "Chưa kết nối"
+ },
+ "p_notion_desc": {
+  "message": "Tạo một tích hợp nội bộ tại notion.so/my-integrations, chia sẻ một trang với nó rồi dán token của nó. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "Lưu vào"
+ },
+ "p_choose_page": {
+  "message": "Chọn một trang…"
+ },
+ "p_loading_pages": {
+  "message": "Đang tải các trang…"
+ },
+ "p_no_pages": {
+  "message": "Không có trang nào được chia sẻ với tích hợp"
+ },
+ "p_paste_token": {
+  "message": "Dán token tích hợp Notion của bạn"
+ },
+ "p_token_rejected": {
+  "message": "Notion đã từ chối token"
+ },
+ "p_no_pages_yet": {
+  "message": "Đã kết nối nhưng chưa có trang nào được chia sẻ với tích hợp"
+ },
+ "p_wrong": {
+  "message": "Đã xảy ra lỗi"
+ },
+ "p_show_menu": {
+  "message": "Hiển thị trong menu Xuất"
+ },
+ "p_pub_web": {
+  "message": "Xuất bản trang web"
+ },
+ "p_pub_code": {
+  "message": "Xuất bản mã"
+ },
+ "p_keep_one": {
+  "message": "Hãy giữ ít nhất một mục trong menu"
+ },
+ "p_filename": {
+  "message": "Tên tệp"
+ },
+ "p_filename_hint": {
+  "message": "Dùng {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Giao diện trang"
+ },
+ "p_light": {
+  "message": "Sáng"
+ },
+ "p_dark": {
+  "message": "Tối"
+ },
+ "p_auto": {
+  "message": "Theo hệ thống"
+ },
+ "p_author": {
+  "message": "Tên của bạn trên trang"
+ },
+ "p_optional": {
+  "message": "không bắt buộc"
+ },
+ "p_privacy": {
+  "message": "Mọi thứ được tạo trong trình duyệt của bạn. Không có gì được tải lên trừ khi bạn xuất bản."
+ },
+ "pr_nothing": {
+  "message": "Không có gì để in. Hãy quay lại cuộc trò chuyện và thử lại."
+ },
+ "g_title": {
+  "message": "Chào mừng bạn đến với ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Đã cài đặt và sẵn sàng"
+ },
+ "g_h1": {
+  "message": "Cảm ơn bạn đã cài đặt ChatSave"
+ },
+ "g_lead": {
+  "message": "Lưu mọi cuộc trò chuyện AI dưới dạng PDF, Word, Markdown và hơn thế nữa, chỉ với một cú nhấp. Mọi thứ diễn ra trong trình duyệt của bạn."
+ },
+ "g_open": {
+  "message": "Mở $1"
+ },
+ "g_pin_h": {
+  "message": "Trước tiên, hãy ghim vào thanh công cụ"
+ },
+ "g_pin_p": {
+  "message": "Nhấp vào biểu tượng mảnh ghép ở góc trên bên phải Chrome, rồi nhấp vào ghim bên cạnh ChatSave."
+ },
+ "g_how": {
+  "message": "Cách lưu một cuộc trò chuyện"
+ },
+ "g_s1_h": {
+  "message": "Mở một cuộc trò chuyện"
+ },
+ "g_s1_p": {
+  "message": "Trên ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot và hơn nữa."
+ },
+ "g_s2_h": {
+  "message": "Toàn bộ cuộc trò chuyện: biểu tượng trên thanh công cụ"
+ },
+ "g_s2_p": {
+  "message": "Nhấp vào ChatSave trên thanh công cụ. Trong thẻ Xuất, chọn PDF, Word, Markdown, Trang web, Văn bản hoặc JSON."
+ },
+ "g_s3_h": {
+  "message": "Một câu trả lời: biểu tượng Xuất"
+ },
+ "g_s3_p": {
+  "message": "Bên dưới mỗi câu trả lời của AI, cạnh nút Sao chép, biểu tượng Xuất sẽ lưu, sao chép hoặc gửi câu trả lời đó tới Notion."
+ },
+ "g_tip": {
+  "message": "PDF được tải xuống ngay. Nếu cửa sổ in mở ra thay vào đó, hãy chọn \"Lưu dưới dạng PDF\"."
+ },
+ "g_more": {
+  "message": "Bạn còn có thể"
+ },
+ "g_pub_h": {
+  "message": "Xuất bản lên web"
+ },
+ "g_pub_p": {
+  "message": "Mã HTML trong câu trả lời có nút Xuất bản. Xuất bản lại từ cùng cuộc trò chuyện sẽ cập nhật cùng một liên kết."
+ },
+ "g_notion_h": {
+  "message": "Đồng bộ với Notion"
+ },
+ "g_notion_p": {
+  "message": "Trong thẻ Kết nối, dán token tích hợp Notion và chọn trang để lưu các cuộc trò chuyện."
+ },
+ "g_set_h": {
+  "message": "Tùy chỉnh theo ý bạn"
+ },
+ "g_set_p": {
+  "message": "Trong thẻ Cài đặt, chọn những mục menu Xuất hiển thị, tên tệp, giao diện trang và tên của bạn trên trang."
+ },
+ "g_clip": {
+  "message": "Nếu Chrome yêu cầu xem bảng nhớ tạm, hãy nhấp vào Cho phép. ChatSave chỉ dùng để đọc mã bạn xuất bản và sao chép liên kết mới của bạn."
+ },
+ "g_private": {
+  "message": "Riêng tư từ đầu: không có gì được tải lên trừ khi bạn chọn Xuất bản hoặc Notion."
+ },
+ "g_help": {
+  "message": "Cần trợ giúp?"
+ },
+ "g_privacy": {
+  "message": "Quyền riêng tư"
+ },
+ "pv_open": {
+  "message": "Mở bản xem trước đầy đủ"
+ },
+ "pv_download": {
+  "message": "Tải xuống"
+ },
+ "pv_include": {
+  "message": "Bao gồm"
+ },
+ "pv_meta": {
+  "message": "Tiêu đề và thông tin"
+ },
+ "pv_yours": {
+  "message": "Tin nhắn của bạn"
+ },
+ "pv_ai": {
+  "message": "Tin nhắn AI"
+ },
+ "t_saved_pdf": {
+  "message": "Đã lưu dạng PDF"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "Trả lời"
+ },
+ "m_s_whole": {
+  "message": "Cả cuộc trò chuyện"
+ },
+ "m_s_copy": {
+  "message": "Sao chép"
+ },
+ "m_s_preview": {
+  "message": "Xem trước"
+ },
+ "m_s_chat": {
+  "message": "Trò chuyện"
+ },
+ "m_s_code": {
+  "message": "Mã"
+ },
+ "m_s_prompts": {
+  "message": "Câu hỏi của tôi"
+ },
+ "m_s_update": {
+  "message": "Cập nhật"
+ },
+ "m_s_new": {
+  "message": "Trang mới"
+ },
+ "t_guest": {
+  "message": "Hoạt động đến $1 · đã sao chép liên kết"
+ },
+ "t_keep": {
+  "message": "Giữ lại"
+ },
+ "t_kept": {
+  "message": "Đã lưu vào tài khoản của bạn"
+ },
+ "t_expired": {
+  "message": "Liên kết này đã hết hạn. Hãy xuất bản lại."
+ },
+ "p_guest": {
+  "message": "Chưa có tài khoản? Liên kết của bạn hoạt động trong 30 phút. Kết nối Fylo.Host để giữ và cập nhật sau."
+ },
+ "r_ask": {
+  "message": "Bạn đã dùng ChatSave $1 lần. Bạn có muốn đánh giá không?"
+ },
+ "r_rate": {
+  "message": "Đánh giá ChatSave"
+ },
+ "r_later": {
+  "message": "Để sau"
+ },
+ "r_report": {
+  "message": "Báo cáo sự cố"
+ }
+}

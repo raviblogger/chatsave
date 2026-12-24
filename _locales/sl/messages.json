@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: izvoz klepetov z UI – ChatGPT, Claude, Gemini v PDF, MD itd."
+ },
+ "extDesc": {
+  "message": "Izvozite ChatGPT, Claude, Gemini, Grok, DeepSeek in druge v PDF, Word, Markdown, Notion. Brezplačno, brez računa."
+ },
+ "m_head_reply": {
+  "message": "Izvozi ta odgovor"
+ },
+ "m_md": {
+  "message": "Shrani kot Markdown"
+ },
+ "m_copy": {
+  "message": "Kopiraj kot Markdown"
+ },
+ "m_docx": {
+  "message": "Shrani kot Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Shrani kot PDF"
+ },
+ "m_html": {
+  "message": "Shrani kot spletno stran (HTML)"
+ },
+ "m_txt": {
+  "message": "Shrani kot besedilo"
+ },
+ "m_json": {
+  "message": "Shrani kot JSON"
+ },
+ "m_notion": {
+  "message": "Sinhroniziraj z Notion"
+ },
+ "m_pubpage": {
+  "message": "Objavi kot spletno stran"
+ },
+ "m_pubcode": {
+  "message": "Objavi kodo kot spletno mesto"
+ },
+ "m_updcode": {
+  "message": "Posodobi spletno mesto"
+ },
+ "m_prompts": {
+  "message": "Vključi moje pozive"
+ },
+ "m_asnew": {
+  "message": "Objavi kot novo spletno mesto"
+ },
+ "b_publish": {
+  "message": "Objavi"
+ },
+ "b_publishing": {
+  "message": "Objavljanje…"
+ },
+ "b_pub_title": {
+  "message": "Objavi to kodo kot spletno mesto na Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Ta koda ni spletna stran HTML, zato ni ničesar za objavo."
+ },
+ "t_pubfail": {
+  "message": "Objava ni uspela"
+ },
+ "t_empty": {
+  "message": "Ni še ničesar za izvoz. Klepet je videti prazen."
+ },
+ "t_saved_md": {
+  "message": "Shranjeno kot Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown kopiran"
+ },
+ "t_saved_txt": {
+  "message": "Shranjeno kot besedilo"
+ },
+ "t_saved_json": {
+  "message": "Shranjeno kot JSON"
+ },
+ "t_saved_docx": {
+  "message": "Shranjeno kot Word"
+ },
+ "t_saved_html": {
+  "message": "Shranjeno kot spletna stran"
+ },
+ "t_notion_sending": {
+  "message": "Pošiljanje v Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Sinhronizacija z Notion ni uspela"
+ },
+ "t_notion_saved": {
+  "message": "Shranjeno v Notion (blokov: $1)"
+ },
+ "t_print_fail": {
+  "message": "Predogleda tiskanja ni bilo mogoče odpreti"
+ },
+ "t_pdf_hint": {
+  "message": "V oknu za tiskanje izberite »Shrani kot PDF«"
+ },
+ "t_export_fail": {
+  "message": "Izvoz ni uspel"
+ },
+ "t_publishing_site": {
+  "message": "Objavljanje spletnega mesta…"
+ },
+ "t_publishing_page": {
+  "message": "Objavljanje strani…"
+ },
+ "t_pending": {
+  "message": "Čaka na vašo odobritev · AI Safe Mode je vklopljen, zato sprememba še ni objavljena. Odobrite jo na nadzorni plošči Fylo in prikazala se bo na tem naslovu."
+ },
+ "t_open_preview": {
+  "message": "Odpri predogled"
+ },
+ "t_approve": {
+  "message": "Odobri v Fylo"
+ },
+ "t_updated": {
+  "message": "Spletno mesto je posodobljeno · Isti naslov, nova različica · povezava kopirana"
+ },
+ "t_published": {
+  "message": "Objavljeno · povezava kopirana"
+ },
+ "t_open": {
+  "message": "Odpri"
+ },
+ "t_close": {
+  "message": "Zapri"
+ },
+ "t_plans": {
+  "message": "Oglejte si pakete"
+ },
+ "t_loading": {
+  "message": "Nalaganje celotnega klepeta… sporočil: $1"
+ },
+ "e_not_connected": {
+  "message": "Ni povezave s Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Dosežena je omejitev vašega paketa Fylo."
+ },
+ "e_rate": {
+  "message": "Preveč zahtev. Poskusite znova čez minuto."
+ },
+ "e_signin": {
+  "message": "Prijava je bila prekinjena. Poskusite znova."
+ },
+ "e_notion_nc": {
+  "message": "Ni povezave z Notion"
+ },
+ "e_notion_token": {
+  "message": "Najprej dodajte žeton Notion v oknu ChatSave."
+ },
+ "e_notion_parent": {
+  "message": "V oknu ChatSave izberite stran za izvoz v Notion."
+ },
+ "p_tab_export": {
+  "message": "Izvoz"
+ },
+ "p_tab_connect": {
+  "message": "Povezave"
+ },
+ "p_tab_settings": {
+  "message": "Nastavitve"
+ },
+ "p_save_chat": {
+  "message": "Shrani celoten klepet"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Spletna stran"
+ },
+ "p_text": {
+  "message": "Besedilo"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Deluje na"
+ },
+ "p_diag": {
+  "message": "Kopiraj diagnostiko strani"
+ },
+ "p_diag_done": {
+  "message": "Diagnostika kopirana"
+ },
+ "p_open_chat": {
+  "message": "Odprite klepet z UI"
+ },
+ "p_reload": {
+  "message": "Znova naložite zavihek klepeta"
+ },
+ "p_no_msgs": {
+  "message": "Še ni sporočil"
+ },
+ "p_msgs": {
+  "message": "Sporočil: $1"
+ },
+ "p_fylo_desc": {
+  "message": "Objavite klepet kot spletno stran ali kodo iz odgovora kot spletno mesto."
+ },
+ "p_connect": {
+  "message": "Poveži"
+ },
+ "p_disconnect": {
+  "message": "Prekini povezavo"
+ },
+ "p_connected": {
+  "message": "Povezano"
+ },
+ "p_not_connected": {
+  "message": "Ni povezano"
+ },
+ "p_notion_desc": {
+  "message": "Ustvarite notranjo integracijo na notion.so/my-integrations, z njo delite stran in prilepite njen žeton. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "Shranjuj v"
+ },
+ "p_choose_page": {
+  "message": "Izberite stran…"
+ },
+ "p_loading_pages": {
+  "message": "Nalaganje strani…"
+ },
+ "p_no_pages": {
+  "message": "Z integracijo ni deljena nobena stran"
+ },
+ "p_paste_token": {
+  "message": "Prilepite žeton integracije Notion"
+ },
+ "p_token_rejected": {
+  "message": "Notion je zavrnil žeton"
+ },
+ "p_no_pages_yet": {
+  "message": "Povezano, vendar z integracijo še ni deljena nobena stran"
+ },
+ "p_wrong": {
+  "message": "Prišlo je do napake"
+ },
+ "p_show_menu": {
+  "message": "Prikaži v meniju za izvoz"
+ },
+ "p_pub_web": {
+  "message": "Objavi stran"
+ },
+ "p_pub_code": {
+  "message": "Objavi kodo"
+ },
+ "p_keep_one": {
+  "message": "V meniju pustite vsaj en element"
+ },
+ "p_filename": {
+  "message": "Ime datoteke"
+ },
+ "p_filename_hint": {
+  "message": "Uporabite {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Tema strani"
+ },
+ "p_light": {
+  "message": "Svetla"
+ },
+ "p_dark": {
+  "message": "Temna"
+ },
+ "p_auto": {
+  "message": "Kot sistem"
+ },
+ "p_author": {
+  "message": "Vaše ime na straneh"
+ },
+ "p_optional": {
+  "message": "neobvezno"
+ },
+ "p_privacy": {
+  "message": "Vse nastane v vašem brskalniku. Nič se ne naloži, razen če objavite."
+ },
+ "pr_nothing": {
+  "message": "Ni ničesar za tiskanje. Vrnite se v klepet in poskusite znova."
+ },
+ "g_title": {
+  "message": "Dobrodošli v ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Nameščeno in pripravljeno"
+ },
+ "g_h1": {
+  "message": "Hvala, ker ste namestili ChatSave"
+ },
+ "g_lead": {
+  "message": "Shranite kateri koli klepet z UI kot PDF, Word, Markdown in drugo z enim klikom. Vse poteka v vašem brskalniku."
+ },
+ "g_open": {
+  "message": "Odpri $1"
+ },
+ "g_pin_h": {
+  "message": "Najprej ga pripnite v orodno vrstico"
+ },
+ "g_pin_p": {
+  "message": "Kliknite ikono sestavljanke zgoraj desno v Chromu, nato žebljiček poleg ChatSave."
+ },
+ "g_how": {
+  "message": "Kako shraniti klepet"
+ },
+ "g_s1_h": {
+  "message": "Odprite klepet"
+ },
+ "g_s1_p": {
+  "message": "V ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot in drugih."
+ },
+ "g_s2_h": {
+  "message": "Celoten klepet: ikona v vrstici"
+ },
+ "g_s2_p": {
+  "message": "Kliknite ChatSave v orodni vrstici. Na zavihku Izvoz izberite PDF, Word, Markdown, Spletna stran, Besedilo ali JSON."
+ },
+ "g_s3_h": {
+  "message": "En odgovor: ikona za izvoz"
+ },
+ "g_s3_p": {
+  "message": "Pod vsakim odgovorom UI, poleg Kopiraj, ikona za izvoz odgovor shrani, kopira ali pošlje v Notion."
+ },
+ "g_tip": {
+  "message": "PDF se prenese takoj. Če se namesto tega odpre okno za tiskanje, izberite »Shrani kot PDF«."
+ },
+ "g_more": {
+  "message": "Kaj še lahko naredite"
+ },
+ "g_pub_h": {
+  "message": "Objava na spletu"
+ },
+ "g_pub_p": {
+  "message": "Koda HTML v odgovoru dobi gumb Objavi. Ponovna objava iz istega klepeta posodobi isto povezavo."
+ },
+ "g_notion_h": {
+  "message": "Sinhronizacija z Notion"
+ },
+ "g_notion_p": {
+  "message": "Na zavihku Povezave prilepite žeton integracije Notion in izberite stran, v katero se bodo shranjevali klepeti."
+ },
+ "g_set_h": {
+  "message": "Prilagodite ga"
+ },
+ "g_set_p": {
+  "message": "Na zavihku Nastavitve izberite, kaj prikazuje meni za izvoz, ime datoteke, temo strani in svoje ime na straneh."
+ },
+ "g_clip": {
+  "message": "Če Chrome želi videti vaše odložišče, kliknite Dovoli. ChatSave ga uporablja samo za branje kode, ki jo objavite, in kopiranje nove povezave."
+ },
+ "g_private": {
+  "message": "Zasebno po zasnovi: nič se ne naloži, razen če izberete Objavi ali Notion."
+ },
+ "g_help": {
+  "message": "Potrebujete pomoč?"
+ },
+ "g_privacy": {
+  "message": "Zasebnost"
+ },
+ "pv_open": {
+  "message": "Odpri celoten predogled"
+ },
+ "pv_download": {
+  "message": "Prenesi"
+ },
+ "pv_include": {
+  "message": "Vključi"
+ },
+ "pv_meta": {
+  "message": "Naslov in metapodatki"
+ },
+ "pv_yours": {
+  "message": "Vaša sporočila"
+ },
+ "pv_ai": {
+  "message": "Sporočila UI"
+ },
+ "t_saved_pdf": {
+  "message": "Shranjeno kot PDF"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "Odgovor"
+ },
+ "m_s_whole": {
+  "message": "Celoten klepet"
+ },
+ "m_s_copy": {
+  "message": "Kopiraj"
+ },
+ "m_s_preview": {
+  "message": "Predogled"
+ },
+ "m_s_chat": {
+  "message": "Klepet"
+ },
+ "m_s_code": {
+  "message": "Koda"
+ },
+ "m_s_prompts": {
+  "message": "Moji pozivi"
+ },
+ "m_s_update": {
+  "message": "Posodobi"
+ },
+ "m_s_new": {
+  "message": "Novo mesto"
+ },
+ "t_guest": {
+  "message": "Aktivno do $1 · povezava kopirana"
+ },
+ "t_keep": {
+  "message": "Obdrži"
+ },
+ "t_kept": {
+  "message": "Shranjeno v vaš račun"
+ },
+ "t_expired": {
+  "message": "Povezava je potekla. Objavite znova."
+ },
+ "p_guest": {
+  "message": "Nimate računa? Povezava deluje 30 minut. Povežite Fylo.Host, da jo obdržite in pozneje posodobite."
+ },
+ "r_ask": {
+  "message": "Število uporab ChatSave: $1. Ga želite oceniti?"
+ },
+ "r_rate": {
+  "message": "Oceni ChatSave"
+ },
+ "r_later": {
+  "message": "Ne zdaj"
+ },
+ "r_report": {
+  "message": "Prijavi težavo"
+ }
+}

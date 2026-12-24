@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: izvoz AI razgovora – ChatGPT, Claude, Gemini u PDF, MD i dr."
+ },
+ "extDesc": {
+  "message": "Izvezite ChatGPT, Claude, Gemini, Grok, DeepSeek i dr. u PDF, Word, Markdown, Notion. Besplatno, bez računa."
+ },
+ "m_head_reply": {
+  "message": "Izvezi ovaj odgovor"
+ },
+ "m_md": {
+  "message": "Spremi kao Markdown"
+ },
+ "m_copy": {
+  "message": "Kopiraj kao Markdown"
+ },
+ "m_docx": {
+  "message": "Spremi kao Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Spremi kao PDF"
+ },
+ "m_html": {
+  "message": "Spremi kao web-stranicu (HTML)"
+ },
+ "m_txt": {
+  "message": "Spremi kao tekst"
+ },
+ "m_json": {
+  "message": "Spremi kao JSON"
+ },
+ "m_notion": {
+  "message": "Sinkroniziraj s Notionom"
+ },
+ "m_pubpage": {
+  "message": "Objavi kao web-stranicu"
+ },
+ "m_pubcode": {
+  "message": "Objavi kôd kao web-mjesto"
+ },
+ "m_updcode": {
+  "message": "Ažuriraj web-mjesto"
+ },
+ "m_prompts": {
+  "message": "Uključi moje upite"
+ },
+ "m_asnew": {
+  "message": "Objavi kao novo web-mjesto"
+ },
+ "b_publish": {
+  "message": "Objavi"
+ },
+ "b_publishing": {
+  "message": "Objavljivanje…"
+ },
+ "b_pub_title": {
+  "message": "Objavi ovaj kôd kao web-mjesto na Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Ovaj kôd nije HTML web-stranica pa nema što objaviti."
+ },
+ "t_pubfail": {
+  "message": "Objava nije uspjela"
+ },
+ "t_empty": {
+  "message": "Još nema što izvesti. Razgovor izgleda prazno."
+ },
+ "t_saved_md": {
+  "message": "Spremljeno kao Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown kopiran"
+ },
+ "t_saved_txt": {
+  "message": "Spremljeno kao tekst"
+ },
+ "t_saved_json": {
+  "message": "Spremljeno kao JSON"
+ },
+ "t_saved_docx": {
+  "message": "Spremljeno kao Word"
+ },
+ "t_saved_html": {
+  "message": "Spremljeno kao web-stranica"
+ },
+ "t_notion_sending": {
+  "message": "Slanje u Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Sinkronizacija s Notionom nije uspjela"
+ },
+ "t_notion_saved": {
+  "message": "Spremljeno u Notion (blokova: $1)"
+ },
+ "t_print_fail": {
+  "message": "Prikaz za ispis nije moguće otvoriti"
+ },
+ "t_pdf_hint": {
+  "message": "U prozoru za ispis odaberite „Spremi kao PDF”"
+ },
+ "t_export_fail": {
+  "message": "Izvoz nije uspio"
+ },
+ "t_publishing_site": {
+  "message": "Objavljivanje web-mjesta…"
+ },
+ "t_publishing_page": {
+  "message": "Objavljivanje stranice…"
+ },
+ "t_pending": {
+  "message": "Čeka vaše odobrenje · AI Safe Mode je uključen pa ova promjena još nije objavljena. Odobrite je na Fylo nadzornoj ploči i pojavit će se na ovoj adresi."
+ },
+ "t_open_preview": {
+  "message": "Otvori pregled"
+ },
+ "t_approve": {
+  "message": "Odobri u Fylo"
+ },
+ "t_updated": {
+  "message": "Web-mjesto je ažurirano · Ista adresa, nova verzija · poveznica kopirana"
+ },
+ "t_published": {
+  "message": "Objavljeno · poveznica kopirana"
+ },
+ "t_open": {
+  "message": "Otvori"
+ },
+ "t_close": {
+  "message": "Zatvori"
+ },
+ "t_plans": {
+  "message": "Pogledaj pakete"
+ },
+ "t_loading": {
+  "message": "Učitavanje cijelog razgovora… poruka: $1"
+ },
+ "e_not_connected": {
+  "message": "Nije povezano s Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Dosegnuto je ograničenje vašeg Fylo paketa."
+ },
+ "e_rate": {
+  "message": "Previše zahtjeva. Pokušajte ponovno za minutu."
+ },
+ "e_signin": {
+  "message": "Prijava je prekinuta. Pokušajte ponovno."
+ },
+ "e_notion_nc": {
+  "message": "Nije povezano s Notionom"
+ },
+ "e_notion_token": {
+  "message": "Najprije dodajte Notion token u ChatSave prozoru."
+ },
+ "e_notion_parent": {
+  "message": "Odaberite stranicu za izvoz u Notion u ChatSave prozoru."
+ },
+ "p_tab_export": {
+  "message": "Izvoz"
+ },
+ "p_tab_connect": {
+  "message": "Povezivanje"
+ },
+ "p_tab_settings": {
+  "message": "Postavke"
+ },
+ "p_save_chat": {
+  "message": "Spremi cijeli razgovor"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Web-stranica"
+ },
+ "p_text": {
+  "message": "Tekst"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Radi na"
+ },
+ "p_diag": {
+  "message": "Kopiraj dijagnostiku stranice"
+ },
+ "p_diag_done": {
+  "message": "Dijagnostika kopirana"
+ },
+ "p_open_chat": {
+  "message": "Otvorite AI razgovor"
+ },
+ "p_reload": {
+  "message": "Ponovno učitajte karticu razgovora"
+ },
+ "p_no_msgs": {
+  "message": "Još nema poruka"
+ },
+ "p_msgs": {
+  "message": "Poruka: $1"
+ },
+ "p_fylo_desc": {
+  "message": "Objavite razgovor kao web-stranicu ili kôd iz odgovora kao web-mjesto."
+ },
+ "p_connect": {
+  "message": "Poveži"
+ },
+ "p_disconnect": {
+  "message": "Prekini vezu"
+ },
+ "p_connected": {
+  "message": "Povezano"
+ },
+ "p_not_connected": {
+  "message": "Nije povezano"
+ },
+ "p_notion_desc": {
+  "message": "Napravite internu integraciju na notion.so/my-integrations, podijelite stranicu s njom i zalijepite njezin token. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "Spremaj u"
+ },
+ "p_choose_page": {
+  "message": "Odaberite stranicu…"
+ },
+ "p_loading_pages": {
+  "message": "Učitavanje stranica…"
+ },
+ "p_no_pages": {
+  "message": "Nema stranica podijeljenih s integracijom"
+ },
+ "p_paste_token": {
+  "message": "Zalijepite token Notion integracije"
+ },
+ "p_token_rejected": {
+  "message": "Notion je odbio token"
+ },
+ "p_no_pages_yet": {
+  "message": "Povezano, ali još nema stranica podijeljenih s integracijom"
+ },
+ "p_wrong": {
+  "message": "Nešto nije u redu"
+ },
+ "p_show_menu": {
+  "message": "Prikaži u izborniku izvoza"
+ },
+ "p_pub_web": {
+  "message": "Objavi stranicu"
+ },
+ "p_pub_code": {
+  "message": "Objavi kôd"
+ },
+ "p_keep_one": {
+  "message": "Ostavite barem jednu stavku u izborniku"
+ },
+ "p_filename": {
+  "message": "Naziv datoteke"
+ },
+ "p_filename_hint": {
+  "message": "Upotrijebite {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Tema stranica"
+ },
+ "p_light": {
+  "message": "Svijetla"
+ },
+ "p_dark": {
+  "message": "Tamna"
+ },
+ "p_auto": {
+  "message": "Kao sustav"
+ },
+ "p_author": {
+  "message": "Vaše ime na stranicama"
+ },
+ "p_optional": {
+  "message": "neobavezno"
+ },
+ "p_privacy": {
+  "message": "Sve nastaje u vašem pregledniku. Ništa se ne učitava osim ako ne objavite."
+ },
+ "pr_nothing": {
+  "message": "Nema ništa za ispis. Vratite se u razgovor i pokušajte ponovno."
+ },
+ "g_title": {
+  "message": "Dobro došli u ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Instalirano i spremno"
+ },
+ "g_h1": {
+  "message": "Hvala što ste instalirali ChatSave"
+ },
+ "g_lead": {
+  "message": "Spremite bilo koji AI razgovor kao PDF, Word, Markdown i drugo, jednim klikom. Sve se odvija u vašem pregledniku."
+ },
+ "g_open": {
+  "message": "Otvori $1"
+ },
+ "g_pin_h": {
+  "message": "Najprije ga prikvačite na alatnu traku"
+ },
+ "g_pin_p": {
+  "message": "Kliknite ikonu slagalice gore desno u Chromeu, zatim pribadaču pokraj ChatSave."
+ },
+ "g_how": {
+  "message": "Kako spremiti razgovor"
+ },
+ "g_s1_h": {
+  "message": "Otvorite razgovor"
+ },
+ "g_s1_p": {
+  "message": "Na ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot i drugima."
+ },
+ "g_s2_h": {
+  "message": "Cijeli razgovor: ikona na traci"
+ },
+ "g_s2_p": {
+  "message": "Kliknite ChatSave na alatnoj traci. Na kartici Izvoz odaberite PDF, Word, Markdown, Web-stranica, Tekst ili JSON."
+ },
+ "g_s3_h": {
+  "message": "Jedan odgovor: ikona izvoza"
+ },
+ "g_s3_p": {
+  "message": "Ispod svakog AI odgovora, pokraj Kopiraj, ikona izvoza sprema odgovor, kopira ga ili šalje u Notion."
+ },
+ "g_tip": {
+  "message": "PDF se preuzima odmah. Ako se umjesto toga otvori prozor za ispis, odaberite „Spremi kao PDF”."
+ },
+ "g_more": {
+  "message": "Što još možete"
+ },
+ "g_pub_h": {
+  "message": "Objava na webu"
+ },
+ "g_pub_p": {
+  "message": "HTML kôd u odgovoru dobiva gumb Objavi. Ponovna objava iz istog razgovora ažurira istu poveznicu."
+ },
+ "g_notion_h": {
+  "message": "Sinkronizacija s Notionom"
+ },
+ "g_notion_p": {
+  "message": "Na kartici Povezivanje zalijepite token Notion integracije i odaberite stranicu u koju će se spremati razgovori."
+ },
+ "g_set_h": {
+  "message": "Prilagodite ga"
+ },
+ "g_set_p": {
+  "message": "Na kartici Postavke odaberite što izbornik izvoza prikazuje, naziv datoteke, temu stranica i svoje ime na stranicama."
+ },
+ "g_clip": {
+  "message": "Ako Chrome zatraži pristup međuspremniku, kliknite Dopusti. ChatSave ga koristi samo za čitanje koda koji objavljujete i kopiranje vaše nove veze."
+ },
+ "g_private": {
+  "message": "Privatno po zamisli: ništa se ne učitava osim ako ne odaberete Objavi ili Notion."
+ },
+ "g_help": {
+  "message": "Trebate pomoć?"
+ },
+ "g_privacy": {
+  "message": "Privatnost"
+ },
+ "pv_open": {
+  "message": "Otvori cijeli pregled"
+ },
+ "pv_download": {
+  "message": "Preuzmi"
+ },
+ "pv_include": {
+  "message": "Uključi"
+ },
+ "pv_meta": {
+  "message": "Naslov i metapodaci"
+ },
+ "pv_yours": {
+  "message": "Vaše poruke"
+ },
+ "pv_ai": {
+  "message": "AI poruke"
+ },
+ "t_saved_pdf": {
+  "message": "Spremljeno kao PDF"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "Odgovor"
+ },
+ "m_s_whole": {
+  "message": "Cijeli razgovor"
+ },
+ "m_s_copy": {
+  "message": "Kopiraj"
+ },
+ "m_s_preview": {
+  "message": "Pregled"
+ },
+ "m_s_chat": {
+  "message": "Razgovor"
+ },
+ "m_s_code": {
+  "message": "Kôd"
+ },
+ "m_s_prompts": {
+  "message": "Moji upiti"
+ },
+ "m_s_update": {
+  "message": "Ažuriraj"
+ },
+ "m_s_new": {
+  "message": "Novo mjesto"
+ },
+ "t_guest": {
+  "message": "Aktivno do $1 · poveznica kopirana"
+ },
+ "t_keep": {
+  "message": "Zadrži"
+ },
+ "t_kept": {
+  "message": "Spremljeno na vaš račun"
+ },
+ "t_expired": {
+  "message": "Poveznica je istekla. Objavite ponovno."
+ },
+ "p_guest": {
+  "message": "Nemate račun? Poveznica radi 30 minuta. Povežite Fylo.Host da biste je zadržali i kasnije ažurirali."
+ },
+ "r_ask": {
+  "message": "Broj korištenja ChatSavea: $1. Želite li ga ocijeniti?"
+ },
+ "r_rate": {
+  "message": "Ocijeni ChatSave"
+ },
+ "r_later": {
+  "message": "Ne sada"
+ },
+ "r_report": {
+  "message": "Prijavi problem"
+ }
+}

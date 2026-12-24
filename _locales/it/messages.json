@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: esporta chat IA – ChatGPT, Claude, Gemini in PDF, MD e altro"
+ },
+ "extDesc": {
+  "message": "Esporta ChatGPT, Claude, Gemini, Grok, DeepSeek e altri in PDF, Word, Markdown, Notion. Gratis, senza account."
+ },
+ "m_head_reply": {
+  "message": "Esporta questa risposta"
+ },
+ "m_md": {
+  "message": "Salva come Markdown"
+ },
+ "m_copy": {
+  "message": "Copia come Markdown"
+ },
+ "m_docx": {
+  "message": "Salva come Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Salva come PDF"
+ },
+ "m_html": {
+  "message": "Salva come pagina web (HTML)"
+ },
+ "m_txt": {
+  "message": "Salva come testo"
+ },
+ "m_json": {
+  "message": "Salva come JSON"
+ },
+ "m_notion": {
+  "message": "Sincronizza con Notion"
+ },
+ "m_pubpage": {
+  "message": "Pubblica come pagina web"
+ },
+ "m_pubcode": {
+  "message": "Pubblica il codice come sito online"
+ },
+ "m_updcode": {
+  "message": "Aggiorna sito online"
+ },
+ "m_prompts": {
+  "message": "Includi i miei prompt"
+ },
+ "m_asnew": {
+  "message": "Pubblica come nuovo sito"
+ },
+ "b_publish": {
+  "message": "Pubblica"
+ },
+ "b_publishing": {
+  "message": "Pubblicazione…"
+ },
+ "b_pub_title": {
+  "message": "Pubblica questo codice come sito online su Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Questo codice non è una pagina web HTML, quindi non c'è nulla da pubblicare."
+ },
+ "t_pubfail": {
+  "message": "Pubblicazione non riuscita"
+ },
+ "t_empty": {
+  "message": "Ancora niente da esportare. La chat sembra vuota."
+ },
+ "t_saved_md": {
+  "message": "Salvato come Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown copiato"
+ },
+ "t_saved_txt": {
+  "message": "Salvato come testo"
+ },
+ "t_saved_json": {
+  "message": "Salvato come JSON"
+ },
+ "t_saved_docx": {
+  "message": "Salvato come Word"
+ },
+ "t_saved_html": {
+  "message": "Salvato come pagina web"
+ },
+ "t_notion_sending": {
+  "message": "Invio a Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Sincronizzazione con Notion non riuscita"
+ },
+ "t_notion_saved": {
+  "message": "Salvato in Notion ($1 blocchi)"
+ },
+ "t_print_fail": {
+  "message": "Impossibile aprire l'anteprima di stampa"
+ },
+ "t_pdf_hint": {
+  "message": "Scegli \"Salva come PDF\" nella finestra di stampa"
+ },
+ "t_export_fail": {
+  "message": "Esportazione non riuscita"
+ },
+ "t_publishing_site": {
+  "message": "Pubblicazione del sito…"
+ },
+ "t_publishing_page": {
+  "message": "Pubblicazione della pagina…"
+ },
+ "t_pending": {
+  "message": "In attesa della tua approvazione · AI Safe Mode è attivo, quindi questa modifica non è ancora online. Approvala nella dashboard di Fylo e andrà online a questo URL."
+ },
+ "t_open_preview": {
+  "message": "Apri anteprima"
+ },
+ "t_approve": {
+  "message": "Approva in Fylo"
+ },
+ "t_updated": {
+  "message": "Il tuo sito è aggiornato · Stesso URL, nuova versione · link copiato"
+ },
+ "t_published": {
+  "message": "Pubblicato · link copiato"
+ },
+ "t_open": {
+  "message": "Apri"
+ },
+ "t_close": {
+  "message": "Chiudi"
+ },
+ "t_plans": {
+  "message": "Vedi i piani"
+ },
+ "t_loading": {
+  "message": "Caricamento della chat completa… $1 messaggi"
+ },
+ "e_not_connected": {
+  "message": "Non connesso a Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Hai raggiunto il limite del tuo piano Fylo."
+ },
+ "e_rate": {
+  "message": "Troppe richieste. Riprova tra un minuto."
+ },
+ "e_signin": {
+  "message": "L'accesso è stato interrotto. Riprova."
+ },
+ "e_notion_nc": {
+  "message": "Non connesso a Notion"
+ },
+ "e_notion_token": {
+  "message": "Prima aggiungi il tuo token Notion nel popup di ChatSave."
+ },
+ "e_notion_parent": {
+  "message": "Scegli una pagina per le esportazioni Notion nel popup di ChatSave."
+ },
+ "p_tab_export": {
+  "message": "Esporta"
+ },
+ "p_tab_connect": {
+  "message": "Collega"
+ },
+ "p_tab_settings": {
+  "message": "Impostazioni"
+ },
+ "p_save_chat": {
+  "message": "Salva tutta la chat"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Pagina web"
+ },
+ "p_text": {
+  "message": "Testo"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Funziona su"
+ },
+ "p_diag": {
+  "message": "Copia diagnostica della pagina"
+ },
+ "p_diag_done": {
+  "message": "Diagnostica copiata"
+ },
+ "p_open_chat": {
+  "message": "Apri una chat IA"
+ },
+ "p_reload": {
+  "message": "Ricarica la scheda della chat"
+ },
+ "p_no_msgs": {
+  "message": "Ancora nessun messaggio"
+ },
+ "p_msgs": {
+  "message": "$1 messaggi"
+ },
+ "p_fylo_desc": {
+  "message": "Pubblica una chat come pagina web o il codice di una risposta come sito online."
+ },
+ "p_connect": {
+  "message": "Collega"
+ },
+ "p_disconnect": {
+  "message": "Scollega"
+ },
+ "p_connected": {
+  "message": "Connesso"
+ },
+ "p_not_connected": {
+  "message": "Non connesso"
+ },
+ "p_notion_desc": {
+  "message": "Crea un'integrazione interna su notion.so/my-integrations, condividi una pagina con essa e incolla il suo token. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "Salva in"
+ },
+ "p_choose_page": {
+  "message": "Scegli una pagina…"
+ },
+ "p_loading_pages": {
+  "message": "Caricamento pagine…"
+ },
+ "p_no_pages": {
+  "message": "Nessuna pagina condivisa con l'integrazione"
+ },
+ "p_paste_token": {
+  "message": "Incolla il token di integrazione Notion"
+ },
+ "p_token_rejected": {
+  "message": "Notion ha rifiutato il token"
+ },
+ "p_no_pages_yet": {
+  "message": "Connesso, ma nessuna pagina è ancora condivisa con l'integrazione"
+ },
+ "p_wrong": {
+  "message": "Qualcosa è andato storto"
+ },
+ "p_show_menu": {
+  "message": "Mostra nel menu Esporta"
+ },
+ "p_pub_web": {
+  "message": "Pubblica pagina web"
+ },
+ "p_pub_code": {
+  "message": "Pubblica codice"
+ },
+ "p_keep_one": {
+  "message": "Lascia almeno una voce nel menu"
+ },
+ "p_filename": {
+  "message": "Nome file"
+ },
+ "p_filename_hint": {
+  "message": "Usa {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Tema delle pagine"
+ },
+ "p_light": {
+  "message": "Chiaro"
+ },
+ "p_dark": {
+  "message": "Scuro"
+ },
+ "p_auto": {
+  "message": "Come il sistema"
+ },
+ "p_author": {
+  "message": "Il tuo nome sulle pagine"
+ },
+ "p_optional": {
+  "message": "facoltativo"
+ },
+ "p_privacy": {
+  "message": "Tutto viene creato nel tuo browser. Nulla viene caricato, a meno che tu non pubblichi."
+ },
+ "pr_nothing": {
+  "message": "Niente da stampare. Torna alla chat e riprova."
+ },
+ "g_title": {
+  "message": "Benvenuto in ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Installato e pronto"
+ },
+ "g_h1": {
+  "message": "Grazie per aver installato ChatSave"
+ },
+ "g_lead": {
+  "message": "Salva qualsiasi chat IA in PDF, Word, Markdown e altro, con un clic. Tutto avviene nel tuo browser."
+ },
+ "g_open": {
+  "message": "Apri $1"
+ },
+ "g_pin_h": {
+  "message": "Per prima cosa, fissalo sulla barra degli strumenti"
+ },
+ "g_pin_p": {
+  "message": "Fai clic sull'icona del puzzle in alto a destra in Chrome, poi sulla puntina accanto a ChatSave."
+ },
+ "g_how": {
+  "message": "Come salvare una chat"
+ },
+ "g_s1_h": {
+  "message": "Apri una chat"
+ },
+ "g_s1_p": {
+  "message": "Su ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot e altri."
+ },
+ "g_s2_h": {
+  "message": "Tutta la chat: l'icona nella barra"
+ },
+ "g_s2_p": {
+  "message": "Fai clic su ChatSave nella barra degli strumenti. Nella scheda Esporta, scegli PDF, Word, Markdown, Pagina web, Testo o JSON."
+ },
+ "g_s3_h": {
+  "message": "Una risposta: l'icona Esporta"
+ },
+ "g_s3_p": {
+  "message": "Sotto ogni risposta dell'IA, accanto a Copia, l'icona Esporta salva la risposta, la copia o la invia a Notion."
+ },
+ "g_tip": {
+  "message": "I PDF si scaricano subito. Se invece si apre la finestra di stampa, scegli \"Salva come PDF\"."
+ },
+ "g_more": {
+  "message": "Cos'altro puoi fare"
+ },
+ "g_pub_h": {
+  "message": "Pubblica sul web"
+ },
+ "g_pub_p": {
+  "message": "Il codice HTML in una risposta ha un pulsante Pubblica. Pubblicare di nuovo dalla stessa chat aggiorna lo stesso link."
+ },
+ "g_notion_h": {
+  "message": "Sincronizza con Notion"
+ },
+ "g_notion_p": {
+  "message": "Nella scheda Collega, incolla un token di integrazione Notion e scegli la pagina in cui salvare le chat."
+ },
+ "g_set_h": {
+  "message": "Rendilo tuo"
+ },
+ "g_set_p": {
+  "message": "Nella scheda Impostazioni, scegli le voci del menu Esporta, il nome del file, il tema delle pagine e il tuo nome sulle pagine."
+ },
+ "g_clip": {
+  "message": "Se Chrome chiede di vedere gli appunti, fai clic su Consenti. ChatSave li usa solo per leggere il codice che pubblichi e copiare il tuo nuovo link."
+ },
+ "g_private": {
+  "message": "Privato per scelta: nulla viene caricato, a meno che tu non scelga Pubblica o Notion."
+ },
+ "g_help": {
+  "message": "Serve aiuto?"
+ },
+ "g_privacy": {
+  "message": "Privacy"
+ },
+ "pv_open": {
+  "message": "Apri l'anteprima completa"
+ },
+ "pv_download": {
+  "message": "Scarica"
+ },
+ "pv_include": {
+  "message": "Includi"
+ },
+ "pv_meta": {
+  "message": "Titolo e metadati"
+ },
+ "pv_yours": {
+  "message": "I tuoi messaggi"
+ },
+ "pv_ai": {
+  "message": "Messaggi dell'IA"
+ },
+ "t_saved_pdf": {
+  "message": "Salvato come PDF"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "Risposta"
+ },
+ "m_s_whole": {
+  "message": "Tutta la chat"
+ },
+ "m_s_copy": {
+  "message": "Copia"
+ },
+ "m_s_preview": {
+  "message": "Anteprima"
+ },
+ "m_s_chat": {
+  "message": "Chat"
+ },
+ "m_s_code": {
+  "message": "Codice"
+ },
+ "m_s_prompts": {
+  "message": "I miei prompt"
+ },
+ "m_s_update": {
+  "message": "Aggiorna"
+ },
+ "m_s_new": {
+  "message": "Nuovo sito"
+ },
+ "t_guest": {
+  "message": "Online fino alle $1 · link copiato"
+ },
+ "t_keep": {
+  "message": "Conserva"
+ },
+ "t_kept": {
+  "message": "Salvato nel tuo account"
+ },
+ "t_expired": {
+  "message": "Questo link è scaduto. Pubblica di nuovo."
+ },
+ "p_guest": {
+  "message": "Non hai un account? Il link funziona per 30 minuti. Collega Fylo.Host per conservarlo e aggiornarlo in seguito."
+ },
+ "r_ask": {
+  "message": "Hai usato ChatSave $1 volte. Vuoi valutarlo?"
+ },
+ "r_rate": {
+  "message": "Valuta ChatSave"
+ },
+ "r_later": {
+  "message": "Non ora"
+ },
+ "r_report": {
+  "message": "Segnala un problema"
+ }
+}

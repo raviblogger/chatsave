@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: MI tērzēšanu eksports – ChatGPT, Claude, Gemini uz PDF, MD"
+ },
+ "extDesc": {
+  "message": "Eksportējiet ChatGPT, Claude, Gemini, Grok, DeepSeek u.c. uz PDF, Word, Markdown, Notion. Bez maksas, bez konta."
+ },
+ "m_head_reply": {
+  "message": "Eksportēt šo atbildi"
+ },
+ "m_md": {
+  "message": "Saglabāt kā Markdown"
+ },
+ "m_copy": {
+  "message": "Kopēt kā Markdown"
+ },
+ "m_docx": {
+  "message": "Saglabāt kā Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Saglabāt kā PDF"
+ },
+ "m_html": {
+  "message": "Saglabāt kā tīmekļa lapu (HTML)"
+ },
+ "m_txt": {
+  "message": "Saglabāt kā tekstu"
+ },
+ "m_json": {
+  "message": "Saglabāt kā JSON"
+ },
+ "m_notion": {
+  "message": "Sinhronizēt ar Notion"
+ },
+ "m_pubpage": {
+  "message": "Publicēt kā tīmekļa lapu"
+ },
+ "m_pubcode": {
+  "message": "Publicēt kodu kā vietni"
+ },
+ "m_updcode": {
+  "message": "Atjaunināt vietni"
+ },
+ "m_prompts": {
+  "message": "Iekļaut manus jautājumus"
+ },
+ "m_asnew": {
+  "message": "Publicēt kā jaunu vietni"
+ },
+ "b_publish": {
+  "message": "Publicēt"
+ },
+ "b_publishing": {
+  "message": "Publicē…"
+ },
+ "b_pub_title": {
+  "message": "Publicēt šo kodu kā vietni Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Šis kods nav HTML tīmekļa lapa, tāpēc nav ko publicēt."
+ },
+ "t_pubfail": {
+  "message": "Neizdevās publicēt"
+ },
+ "t_empty": {
+  "message": "Vēl nav ko eksportēt. Tērzēšana šķiet tukša."
+ },
+ "t_saved_md": {
+  "message": "Saglabāts kā Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown nokopēts"
+ },
+ "t_saved_txt": {
+  "message": "Saglabāts kā teksts"
+ },
+ "t_saved_json": {
+  "message": "Saglabāts kā JSON"
+ },
+ "t_saved_docx": {
+  "message": "Saglabāts kā Word"
+ },
+ "t_saved_html": {
+  "message": "Saglabāts kā tīmekļa lapa"
+ },
+ "t_notion_sending": {
+  "message": "Sūta uz Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Neizdevās sinhronizēt ar Notion"
+ },
+ "t_notion_saved": {
+  "message": "Saglabāts Notion (bloki: $1)"
+ },
+ "t_print_fail": {
+  "message": "Neizdevās atvērt drukas skatu"
+ },
+ "t_pdf_hint": {
+  "message": "Drukas logā izvēlieties “Saglabāt kā PDF”"
+ },
+ "t_export_fail": {
+  "message": "Neizdevās eksportēt"
+ },
+ "t_publishing_site": {
+  "message": "Publicē vietni…"
+ },
+ "t_publishing_page": {
+  "message": "Publicē lapu…"
+ },
+ "t_pending": {
+  "message": "Gaida jūsu apstiprinājumu · AI Safe Mode ir ieslēgts, tāpēc izmaiņas vēl nav publiskas. Apstipriniet tās Fylo informācijas panelī, un tās parādīsies šajā adresē."
+ },
+ "t_open_preview": {
+  "message": "Atvērt priekšskatījumu"
+ },
+ "t_approve": {
+  "message": "Apstiprināt Fylo"
+ },
+ "t_updated": {
+  "message": "Vietne atjaunināta · Tā pati adrese, jauna versija · saite nokopēta"
+ },
+ "t_published": {
+  "message": "Publicēts · saite nokopēta"
+ },
+ "t_open": {
+  "message": "Atvērt"
+ },
+ "t_close": {
+  "message": "Aizvērt"
+ },
+ "t_plans": {
+  "message": "Skatīt plānus"
+ },
+ "t_loading": {
+  "message": "Ielādē visu tērzēšanu… ziņojumi: $1"
+ },
+ "e_not_connected": {
+  "message": "Nav savienojuma ar Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Sasniegts jūsu Fylo plāna limits."
+ },
+ "e_rate": {
+  "message": "Pārāk daudz pieprasījumu. Mēģiniet vēlreiz pēc minūtes."
+ },
+ "e_signin": {
+  "message": "Pieteikšanās tika pārtraukta. Mēģiniet vēlreiz."
+ },
+ "e_notion_nc": {
+  "message": "Nav savienojuma ar Notion"
+ },
+ "e_notion_token": {
+  "message": "Vispirms ChatSave logā pievienojiet savu Notion pilnvaru."
+ },
+ "e_notion_parent": {
+  "message": "ChatSave logā izvēlieties lapu Notion eksportam."
+ },
+ "p_tab_export": {
+  "message": "Eksports"
+ },
+ "p_tab_connect": {
+  "message": "Savienojumi"
+ },
+ "p_tab_settings": {
+  "message": "Iestatījumi"
+ },
+ "p_save_chat": {
+  "message": "Saglabāt visu tērzēšanu"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Tīmekļa lapa"
+ },
+ "p_text": {
+  "message": "Teksts"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Darbojas"
+ },
+ "p_diag": {
+  "message": "Kopēt lapas diagnostiku"
+ },
+ "p_diag_done": {
+  "message": "Diagnostika nokopēta"
+ },
+ "p_open_chat": {
+  "message": "Atveriet MI tērzēšanu"
+ },
+ "p_reload": {
+  "message": "Pārlādējiet tērzēšanas cilni"
+ },
+ "p_no_msgs": {
+  "message": "Vēl nav ziņojumu"
+ },
+ "p_msgs": {
+  "message": "Ziņojumi: $1"
+ },
+ "p_fylo_desc": {
+  "message": "Publicējiet tērzēšanu kā tīmekļa lapu vai atbildes kodu kā vietni."
+ },
+ "p_connect": {
+  "message": "Pievienot"
+ },
+ "p_disconnect": {
+  "message": "Atvienot"
+ },
+ "p_connected": {
+  "message": "Pievienots"
+ },
+ "p_not_connected": {
+  "message": "Nav pievienots"
+ },
+ "p_notion_desc": {
+  "message": "Izveidojiet iekšēju integrāciju vietnē notion.so/my-integrations, kopīgojiet ar to lapu un ielīmējiet tās pilnvaru. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "Saglabāt zem"
+ },
+ "p_choose_page": {
+  "message": "Izvēlieties lapu…"
+ },
+ "p_loading_pages": {
+  "message": "Ielādē lapas…"
+ },
+ "p_no_pages": {
+  "message": "Ar integrāciju nav kopīgota neviena lapa"
+ },
+ "p_paste_token": {
+  "message": "Ielīmējiet Notion integrācijas pilnvaru"
+ },
+ "p_token_rejected": {
+  "message": "Notion noraidīja pilnvaru"
+ },
+ "p_no_pages_yet": {
+  "message": "Pievienots, bet ar integrāciju vēl nav kopīgota neviena lapa"
+ },
+ "p_wrong": {
+  "message": "Radās kļūda"
+ },
+ "p_show_menu": {
+  "message": "Rādīt eksporta izvēlnē"
+ },
+ "p_pub_web": {
+  "message": "Publicēt lapu"
+ },
+ "p_pub_code": {
+  "message": "Publicēt kodu"
+ },
+ "p_keep_one": {
+  "message": "Izvēlnē atstājiet vismaz vienu vienumu"
+ },
+ "p_filename": {
+  "message": "Faila nosaukums"
+ },
+ "p_filename_hint": {
+  "message": "Izmantojiet {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Lapu motīvs"
+ },
+ "p_light": {
+  "message": "Gaišs"
+ },
+ "p_dark": {
+  "message": "Tumšs"
+ },
+ "p_auto": {
+  "message": "Kā sistēmā"
+ },
+ "p_author": {
+  "message": "Jūsu vārds lapās"
+ },
+ "p_optional": {
+  "message": "nav obligāts"
+ },
+ "p_privacy": {
+  "message": "Viss tiek veidots jūsu pārlūkā. Nekas netiek augšupielādēts, ja vien nepublicējat."
+ },
+ "pr_nothing": {
+  "message": "Nav ko drukāt. Atgriezieties tērzēšanā un mēģiniet vēlreiz."
+ },
+ "g_title": {
+  "message": "Laipni lūdzam ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Instalēts un gatavs"
+ },
+ "g_h1": {
+  "message": "Paldies, ka instalējāt ChatSave"
+ },
+ "g_lead": {
+  "message": "Saglabājiet jebkuru MI tērzēšanu kā PDF, Word, Markdown un citos formātos ar vienu klikšķi. Viss notiek jūsu pārlūkā."
+ },
+ "g_open": {
+  "message": "Atvērt $1"
+ },
+ "g_pin_h": {
+  "message": "Vispirms piespraudiet to rīkjoslai"
+ },
+ "g_pin_p": {
+  "message": "Noklikšķiniet uz puzles ikonas Chrome augšējā labajā stūrī un pēc tam uz spraudītes blakus ChatSave."
+ },
+ "g_how": {
+  "message": "Kā saglabāt tērzēšanu"
+ },
+ "g_s1_h": {
+  "message": "Atveriet tērzēšanu"
+ },
+ "g_s1_p": {
+  "message": "ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot un citos."
+ },
+ "g_s2_h": {
+  "message": "Visa tērzēšana: rīkjoslas ikona"
+ },
+ "g_s2_p": {
+  "message": "Rīkjoslā noklikšķiniet uz ChatSave. Cilnē Eksports izvēlieties PDF, Word, Markdown, Tīmekļa lapa, Teksts vai JSON."
+ },
+ "g_s3_h": {
+  "message": "Viena atbilde: eksporta ikona"
+ },
+ "g_s3_p": {
+  "message": "Zem katras MI atbildes, blakus Kopēt, eksporta ikona saglabā atbildi, nokopē to vai nosūta uz Notion."
+ },
+ "g_tip": {
+  "message": "PDF faili tiek lejupielādēti uzreiz. Ja tā vietā atveras drukas logs, izvēlieties “Saglabāt kā PDF”."
+ },
+ "g_more": {
+  "message": "Ko vēl varat darīt"
+ },
+ "g_pub_h": {
+  "message": "Publicēšana tīmeklī"
+ },
+ "g_pub_p": {
+  "message": "HTML kods atbildē saņem pogu Publicēt. Atkārtota publicēšana no tās pašas tērzēšanas atjaunina to pašu saiti."
+ },
+ "g_notion_h": {
+  "message": "Sinhronizēšana ar Notion"
+ },
+ "g_notion_p": {
+  "message": "Cilnē Savienojumi ielīmējiet Notion integrācijas pilnvaru un izvēlieties lapu, zem kuras saglabāt tērzēšanas."
+ },
+ "g_set_h": {
+  "message": "Pielāgojiet to sev"
+ },
+ "g_set_p": {
+  "message": "Cilnē Iestatījumi izvēlieties, ko rāda eksporta izvēlne, faila nosaukumu, lapu motīvu un savu vārdu lapās."
+ },
+ "g_clip": {
+  "message": "Ja Chrome lūdz atļauju skatīt starpliktuvi, noklikšķiniet uz Atļaut. ChatSave to izmanto tikai, lai nolasītu publicējamo kodu un nokopētu jauno saiti."
+ },
+ "g_private": {
+  "message": "Privāts pēc būtības: nekas netiek augšupielādēts, ja vien neizvēlaties Publicēt vai Notion."
+ },
+ "g_help": {
+  "message": "Vajadzīga palīdzība?"
+ },
+ "g_privacy": {
+  "message": "Privātums"
+ },
+ "pv_open": {
+  "message": "Atvērt pilnu priekšskatījumu"
+ },
+ "pv_download": {
+  "message": "Lejupielādēt"
+ },
+ "pv_include": {
+  "message": "Iekļaut"
+ },
+ "pv_meta": {
+  "message": "Nosaukums un metadati"
+ },
+ "pv_yours": {
+  "message": "Jūsu ziņojumi"
+ },
+ "pv_ai": {
+  "message": "MI ziņojumi"
+ },
+ "t_saved_pdf": {
+  "message": "Saglabāts kā PDF"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "Atbilde"
+ },
+ "m_s_whole": {
+  "message": "Visa tērzēšana"
+ },
+ "m_s_copy": {
+  "message": "Kopēt"
+ },
+ "m_s_preview": {
+  "message": "Skatīt"
+ },
+ "m_s_chat": {
+  "message": "Tērzēšana"
+ },
+ "m_s_code": {
+  "message": "Kods"
+ },
+ "m_s_prompts": {
+  "message": "Mani jautājumi"
+ },
+ "m_s_update": {
+  "message": "Atjaunināt"
+ },
+ "m_s_new": {
+  "message": "Jauna vietne"
+ },
+ "t_guest": {
+  "message": "Darbojas līdz $1 · saite nokopēta"
+ },
+ "t_keep": {
+  "message": "Paturēt"
+ },
+ "t_kept": {
+  "message": "Saglabāts jūsu kontā"
+ },
+ "t_expired": {
+  "message": "Saites derīgums beidzies. Publicējiet vēlreiz."
+ },
+ "p_guest": {
+  "message": "Nav konta? Saite darbojas 30 minūtes. Pievienojiet Fylo.Host, lai to paturētu un vēlāk atjauninātu."
+ },
+ "r_ask": {
+  "message": "ChatSave lietošanas reizes: $1. Vai vēlaties to novērtēt?"
+ },
+ "r_rate": {
+  "message": "Novērtēt ChatSave"
+ },
+ "r_later": {
+  "message": "Ne tagad"
+ },
+ "r_report": {
+  "message": "Ziņot par problēmu"
+ }
+}

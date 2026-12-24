@@ -7,65 +7,81 @@
 </head>
 <body>
 <header>
-  <span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+  <span class="mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
   <h1>ChatSave</h1>
-  <span id="state" class="state">Checking…</span>
+  <span id="state" class="chip"></span>
 </header>
+<nav class="tabs" role="tablist">
+  <button type="button" role="tab" data-tab="export" aria-selected="true" data-i18n="p_tab_export">Export</button>
+  <button type="button" role="tab" data-tab="connect" aria-selected="false" data-i18n="p_tab_connect">Connect</button>
+  <button type="button" role="tab" data-tab="settings" aria-selected="false" data-i18n="p_tab_settings">Settings</button>
+</nav>
 
-<section id="export">
-  <h2>Export this chat</h2>
+<section id="export" class="panel" role="tabpanel">
+  <h2 data-i18n="p_save_chat">Save this whole chat</h2>
   <div class="grid">
-    <button type="button" data-id="md">Markdown</button>
-    <button type="button" data-id="docx">Word</button>
-    <button type="button" data-id="pdf">PDF</button>
-    <button type="button" data-id="html">Web page</button>
-    <button type="button" data-id="txt">Text</button>
-    <button type="button" data-id="json">JSON</button>
+    <button type="button" data-id="pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span data-i18n="p_pdf"></span></button>
+    <button type="button" data-id="docx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13l1.5 5 2-4 2 4 1.5-5"/></svg><span data-i18n="p_word"></span></button>
+    <button type="button" data-id="md"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15V9l2.5 3L12 9v6M16 9v6m0 0l-2-2m2 2l2-2"/></svg><span data-i18n="p_md"></span></button>
+    <button type="button" data-id="html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span data-i18n="p_web"></span></button>
+    <button type="button" data-id="txt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i18n="p_text"></span></button>
+    <button type="button" data-id="json"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg><span data-i18n="p_json"></span></button>
   </div>
-  <label class="row"><input type="checkbox" id="includePrompts"> Include my prompts</label>
-  <button type="button" id="diag" class="small" hidden>Copy page diagnostic</button>
+  <button type="button" id="preview" class="wide" data-id="preview"><span data-i18n="pv_open">Open full preview</span> <span aria-hidden="true">→</span></button>
+  <label class="row"><span data-i18n="m_prompts">Include my prompts</span><input type="checkbox" id="includePrompts" class="tog"></label>
+  <hr>
+  <h2 data-i18n="p_works">Works on</h2>
+  <div id="sitesGrid" class="sites"></div>
+  <button type="button" id="diag" class="small" hidden data-i18n="p_diag">Copy page diagnostic</button>
 </section>
 
-<section id="supported">
-  <h2>Works on</h2>
-  <div id="sitesGrid" class="sites-grid"></div>
+<section id="connect" class="panel" role="tabpanel" hidden>
+  <div class="card" id="fylo">
+    <div class="card-h"><span class="ico fylo" aria-hidden="true"><svg width="28" height="28" viewBox="8 8 48 48" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="11" fill="#4F46E5"/><path transform="translate(19.1 42.95) scale(0.3)" d="M7.4 0.0V-73.0H26.0V0.0ZM24.0 -28.3V-43.5H51.1V-28.3ZM24.0 -57.8V-73.0H52.2V-57.8Z" fill="#FFFFFF" opacity="0.2"/><path transform="translate(23.6 42.95) scale(0.3)" d="M7.4 0.0V-73.0H26.0V0.0ZM24.0 -28.3V-43.5H51.1V-28.3ZM24.0 -57.8V-73.0H52.2V-57.8Z" fill="#FFFFFF" opacity="0.42"/><path transform="translate(28.1 42.95) scale(0.3)" d="M7.4 0.0V-73.0H26.0V0.0ZM24.0 -28.3V-43.5H51.1V-28.3ZM24.0 -57.8V-73.0H52.2V-57.8Z" fill="#FFFFFF"/></svg></span><b>Fylo.Host</b><span id="fyloChip" class="chip ok" hidden data-i18n="p_connected"></span></div>
+    <p class="muted" data-i18n="p_fylo_desc"></p>
+    <p id="fyloGuest" class="muted" hidden data-i18n="p_guest"></p>
+    <div class="row"><span id="fyloWho" class="muted"></span><button type="button" id="fyloBtn" class="primary"></button></div>
+    <ul id="sites" class="links"></ul>
+  </div>
+  <div class="card" id="notion">
+    <div class="card-h"><span class="ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8v8M8 8l8 8M16 8v8" stroke-linecap="round"/></svg></span><b>Notion</b><span id="notionChip" class="chip ok" hidden data-i18n="p_connected"></span></div>
+    <div id="notionOff">
+      <p class="muted" data-i18n="p_notion_desc"></p>
+      <div class="row"><input type="password" id="notionToken" placeholder="ntn_… / secret_…" spellcheck="false"><button type="button" id="notionConnect" class="primary" data-i18n="p_connect"></button></div>
+    </div>
+    <div id="notionOn" hidden>
+      <div class="row"><span id="notionWho" class="muted"></span><button type="button" id="notionDisconnect" data-i18n="p_disconnect"></button></div>
+      <label class="field"><span data-i18n="p_save_under"></span><select id="notionParent"></select></label>
+    </div>
+  </div>
 </section>
 
-<section id="notion">
-  <h2>Notion</h2>
-  <div id="notionOff">
-    <p class="muted small">Create an internal integration at notion.so/my-integrations, share a page with it, then paste the token.</p>
-    <div class="row"><input type="password" id="notionToken" placeholder="ntn_… or secret_…" spellcheck="false"><button type="button" id="notionConnect" class="primary">Connect</button></div>
+<section id="settings" class="panel" role="tabpanel" hidden>
+  <h2 data-i18n="p_show_menu">Show in the Export menu</h2>
+  <div id="menuItems" class="picks">
+    <label><input type="checkbox" value="md"><span data-i18n="m_md"></span></label>
+    <label><input type="checkbox" value="copy-md"><span data-i18n="m_copy"></span></label>
+    <label><input type="checkbox" value="docx"><span data-i18n="p_word"></span></label>
+    <label><input type="checkbox" value="pdf"><span data-i18n="p_pdf"></span></label>
+    <label><input type="checkbox" value="html"><span data-i18n="p_web"></span></label>
+    <label><input type="checkbox" value="txt"><span data-i18n="p_text"></span></label>
+    <label><input type="checkbox" value="json"><span data-i18n="p_json"></span></label>
+    <label><input type="checkbox" value="notion"><span data-i18n="m_notion"></span></label>
+    <label><input type="checkbox" value="publish-page"><span data-i18n="p_pub_web"></span></label>
+    <label><input type="checkbox" value="publish-code"><span data-i18n="p_pub_code"></span></label>
   </div>
-  <div id="notionOn" hidden>
-    <div class="row between"><span id="notionWho" class="muted"></span><button type="button" id="notionDisconnect">Disconnect</button></div>
-    <label class="row">Save under <select id="notionParent"></select></label>
-  </div>
-</section>
-
-<section id="fylo">
-  <h2>Publish to the web</h2>
-  <p class="muted" id="fyloHint">Turn a chat, or the code in a reply, into a live page on Fylo. Free account, one click.</p>
-  <div class="row between">
-    <span id="fyloWho" class="muted"></span>
-    <button type="button" id="fyloBtn" class="primary">Connect Fylo</button>
-  </div>
-  <ul id="sites" class="sites"></ul>
-</section>
-
-<section id="settings">
-  <h2>Settings</h2>
-  <label class="row">File name <input type="text" id="filenamePattern" spellcheck="false"></label>
-  <p class="muted small">Use {title} {date} {time} {source}.</p>
-  <label class="row">Page theme
-    <select id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="auto">Match system</option></select>
+  <hr>
+  <label class="field"><span data-i18n="p_filename"></span><input type="text" id="filenamePattern" spellcheck="false"></label>
+  <p class="hint" data-i18n="p_filename_hint"></p>
+  <label class="field"><span data-i18n="p_theme"></span>
+    <select id="theme"><option value="light" data-i18n="p_light"></option><option value="dark" data-i18n="p_dark"></option><option value="auto" data-i18n="p_auto"></option></select>
   </label>
-  <label class="row">Your name on pages <input type="text" id="author" placeholder="optional"></label>
+  <label class="field"><span data-i18n="p_author"></span><input type="text" id="author" data-i18n-ph="p_optional"></label>
 </section>
 
-<footer>
-  <span>All exports happen in your browser. Nothing is uploaded unless you publish.</span>
-</footer>
+<footer><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="p_privacy"></span><nav><a id="rate" href="https://chromewebstore.google.com/detail/lgoepfbmaagccnbdbkgfgccienacnhma/reviews" target="_blank" rel="noopener" data-i18n="r_rate"></a><a id="report" href="https://chatsave.app/report-a-problem" target="_blank" rel="noopener" data-i18n="r_report"></a></nav></footer>
+<script src="../shared/i18n.js"></script>
+<script src="../shared/sites.js"></script>
 <script src="popup.js"></script>
 </body>
 </html>

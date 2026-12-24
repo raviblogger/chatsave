@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: Eksport Sembang AI – ChatGPT, Claude, Gemini ke PDF, MD"
+ },
+ "extDesc": {
+  "message": "Eksport ChatGPT, Claude, Gemini, Grok, DeepSeek dan lain-lain ke PDF, Word, Markdown, Notion. Percuma, tanpa akaun."
+ },
+ "m_head_reply": {
+  "message": "Eksport balasan ini"
+ },
+ "m_md": {
+  "message": "Simpan sebagai Markdown"
+ },
+ "m_copy": {
+  "message": "Salin sebagai Markdown"
+ },
+ "m_docx": {
+  "message": "Simpan sebagai Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Simpan sebagai PDF"
+ },
+ "m_html": {
+  "message": "Simpan sebagai halaman web (HTML)"
+ },
+ "m_txt": {
+  "message": "Simpan sebagai teks"
+ },
+ "m_json": {
+  "message": "Simpan sebagai JSON"
+ },
+ "m_notion": {
+  "message": "Segerakkan ke Notion"
+ },
+ "m_pubpage": {
+  "message": "Terbitkan sebagai halaman web"
+ },
+ "m_pubcode": {
+  "message": "Terbitkan kod sebagai situs live"
+ },
+ "m_updcode": {
+  "message": "Kemas kini situs live"
+ },
+ "m_prompts": {
+  "message": "Sertakan prompt saya"
+ },
+ "m_asnew": {
+  "message": "Terbitkan sebagai situs baru"
+ },
+ "b_publish": {
+  "message": "Terbitkan"
+ },
+ "b_publishing": {
+  "message": "Menerbitkan…"
+ },
+ "b_pub_title": {
+  "message": "Terbitkan kod ini sebagai situs live di Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Kod ini bukan halaman web HTML, jadi tidak ada yang boleh diterbitkan."
+ },
+ "t_pubfail": {
+  "message": "Gagal menerbitkan"
+ },
+ "t_empty": {
+  "message": "Belum ada apa-apa yang boleh dieksport. Sembang kelihatan kosong."
+ },
+ "t_saved_md": {
+  "message": "Disimpan sebagai Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown disalin"
+ },
+ "t_saved_txt": {
+  "message": "Disimpan sebagai teks"
+ },
+ "t_saved_json": {
+  "message": "Disimpan sebagai JSON"
+ },
+ "t_saved_docx": {
+  "message": "Disimpan sebagai Word"
+ },
+ "t_saved_html": {
+  "message": "Disimpan sebagai halaman web"
+ },
+ "t_notion_sending": {
+  "message": "Menghantar ke Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Penyegerakan Notion gagal"
+ },
+ "t_notion_saved": {
+  "message": "Disimpan ke Notion ($1 blok)"
+ },
+ "t_print_fail": {
+  "message": "Tidak dapat membuka paparan cetak"
+ },
+ "t_pdf_hint": {
+  "message": "Pilih \"Simpan sebagai PDF\" di jendela cetak"
+ },
+ "t_export_fail": {
+  "message": "Eksport gagal"
+ },
+ "t_publishing_site": {
+  "message": "Menerbitkan situs…"
+ },
+ "t_publishing_page": {
+  "message": "Menerbitkan halaman…"
+ },
+ "t_pending": {
+  "message": "Menunggu persetujuan anda · AI Safe Mode aktif, jadi perubahan ini belum disiarkan. Luluskan di papan pemuka Fylo anda dan perubahan akan disiarkan di URL ini."
+ },
+ "t_open_preview": {
+  "message": "Buka pratinjau"
+ },
+ "t_approve": {
+  "message": "Luluskan di Fylo"
+ },
+ "t_updated": {
+  "message": "Situs anda dikemas kini · URL sama, versi baru · pautan disalin"
+ },
+ "t_published": {
+  "message": "Diterbitkan · pautan disalin"
+ },
+ "t_open": {
+  "message": "Buka"
+ },
+ "t_close": {
+  "message": "Tutup"
+ },
+ "t_plans": {
+  "message": "Lihat pelan"
+ },
+ "t_loading": {
+  "message": "Memuatkan seluruh sembang… $1 mesej"
+ },
+ "e_not_connected": {
+  "message": "Tidak disambungkan ke Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Had pelan Fylo anda telah dicapai."
+ },
+ "e_rate": {
+  "message": "Terlalu banyak permintaan. Cuba lagi dalam satu menit."
+ },
+ "e_signin": {
+  "message": "Log masuk terganggu. Cuba lagi."
+ },
+ "e_notion_nc": {
+  "message": "Tidak disambungkan ke Notion"
+ },
+ "e_notion_token": {
+  "message": "Tambahkan token Notion anda di popup ChatSave terlebih dahulu."
+ },
+ "e_notion_parent": {
+  "message": "Pilih halaman untuk eksport Notion di popup ChatSave."
+ },
+ "p_tab_export": {
+  "message": "Eksport"
+ },
+ "p_tab_connect": {
+  "message": "Sambung"
+ },
+ "p_tab_settings": {
+  "message": "Tetapan"
+ },
+ "p_save_chat": {
+  "message": "Simpan seluruh sembang"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Halaman web"
+ },
+ "p_text": {
+  "message": "Teks"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Berfungsi di"
+ },
+ "p_diag": {
+  "message": "Salin diagnostik halaman"
+ },
+ "p_diag_done": {
+  "message": "Diagnostik disalin"
+ },
+ "p_open_chat": {
+  "message": "Buka sembang AI"
+ },
+ "p_reload": {
+  "message": "Muat semula tab chat"
+ },
+ "p_no_msgs": {
+  "message": "Belum ada mesej"
+ },
+ "p_msgs": {
+  "message": "$1 mesej"
+ },
+ "p_fylo_desc": {
+  "message": "Terbitkan chat sebagai halaman web, atau kod dari balasan sebagai situs live."
+ },
+ "p_connect": {
+  "message": "Sambung"
+ },
+ "p_disconnect": {
+  "message": "Putuskan sambungan"
+ },
+ "p_connected": {
+  "message": "Disambungkan"
+ },
+ "p_not_connected": {
+  "message": "Tidak disambungkan"
+ },
+ "p_notion_desc": {
+  "message": "Buat integrasi internal di notion.so/my-integrations, bagikan halaman dengannya, kemudian tampal tokennya. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "Simpan di"
+ },
+ "p_choose_page": {
+  "message": "Pilih halaman…"
+ },
+ "p_loading_pages": {
+  "message": "Memuatkan halaman…"
+ },
+ "p_no_pages": {
+  "message": "Tiada halaman yang dibagikan dengan integrasi"
+ },
+ "p_paste_token": {
+  "message": "Tampal token integrasi Notion anda"
+ },
+ "p_token_rejected": {
+  "message": "Notion menolak token"
+ },
+ "p_no_pages_yet": {
+  "message": "Disambungkan, tetapi belum ada halaman yang dibagikan dengan integrasi"
+ },
+ "p_wrong": {
+  "message": "Sesuatu tidak kena"
+ },
+ "p_show_menu": {
+  "message": "Tunjukkan dalam menu Eksport"
+ },
+ "p_pub_web": {
+  "message": "Terbitkan halaman web"
+ },
+ "p_pub_code": {
+  "message": "Terbitkan kod"
+ },
+ "p_keep_one": {
+  "message": "Tinggalkan sekurang-kurangnya satu item di menu"
+ },
+ "p_filename": {
+  "message": "Nama fail"
+ },
+ "p_filename_hint": {
+  "message": "Gunakan {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Tema halaman"
+ },
+ "p_light": {
+  "message": "Terang"
+ },
+ "p_dark": {
+  "message": "Gelap"
+ },
+ "p_auto": {
+  "message": "Ikut sistem"
+ },
+ "p_author": {
+  "message": "Nama anda di halaman"
+ },
+ "p_optional": {
+  "message": "opsional"
+ },
+ "p_privacy": {
+  "message": "Semuanya dibuat dalam pelayar anda. Tiada apa-apa yang dimuat naik melainkan anda menerbitkannya."
+ },
+ "pr_nothing": {
+  "message": "Tiada apa-apa yang boleh dicetak. Kembali ke chat dan cuba lagi."
+ },
+ "g_title": {
+  "message": "Selamat datang ke ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Dipasang dan sedia"
+ },
+ "g_h1": {
+  "message": "Terima kasih kerana memasang ChatSave"
+ },
+ "g_lead": {
+  "message": "Simpan sembang AI apa sahaja sebagai PDF, Word, Markdown, dan lain-lain, dengan satu klik. Semuanya berlaku dalam pelayar anda."
+ },
+ "g_open": {
+  "message": "Buka $1"
+ },
+ "g_pin_h": {
+  "message": "Pertama, sematkan pada bar alat"
+ },
+ "g_pin_p": {
+  "message": "Klik ikon teka-teki di kanan atas Chrome, kemudian pin di sebelah ChatSave."
+ },
+ "g_how": {
+  "message": "Cara menyimpan sembang"
+ },
+ "g_s1_h": {
+  "message": "Buka sembang"
+ },
+ "g_s1_p": {
+  "message": "Di ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot, dan lain-lain."
+ },
+ "g_s2_h": {
+  "message": "Seluruh sembang: ikon di bar alat"
+ },
+ "g_s2_p": {
+  "message": "Klik ChatSave di bar alat. Di tab Eksport, pilih PDF, Word, Markdown, Halaman web, Teks, atau JSON."
+ },
+ "g_s3_h": {
+  "message": "Satu balasan: ikon Eksport"
+ },
+ "g_s3_p": {
+  "message": "Di bawah setiap balasan AI, di sebelah Salin, ikon Eksport menyimpan balasan, menyalinnya, atau menghantarnya ke Notion."
+ },
+ "g_tip": {
+  "message": "PDF dimuat turun serta-merta. Jika tetingkap cetak dibuka sebaliknya, pilih \"Simpan sebagai PDF\"."
+ },
+ "g_more": {
+  "message": "Perkara lain yang boleh anda lakukan"
+ },
+ "g_pub_h": {
+  "message": "Terbitkan ke web"
+ },
+ "g_pub_p": {
+  "message": "Kod HTML di balasan mendapat butang Terbitkan. Menerbitkan lagi dari sembang yang sama mengemas kini pautan yang sama."
+ },
+ "g_notion_h": {
+  "message": "Segerakkan ke Notion"
+ },
+ "g_notion_p": {
+  "message": "Di tab Sambung, tampal token integrasi Notion dan pilih halaman tempat sembang disimpan."
+ },
+ "g_set_h": {
+  "message": "Sesuaikan"
+ },
+ "g_set_p": {
+  "message": "Di tab Tetapan, pilih item yang ditunjukkan menu Eksport, nama fail, tema halaman, dan nama anda di halaman."
+ },
+ "g_clip": {
+  "message": "Jika Chrome meminta untuk melihat papan keratan anda, klik Benarkan. ChatSave menggunakannya hanya untuk membaca kod yang anda terbitkan dan menyalin pautan baharu anda."
+ },
+ "g_private": {
+  "message": "Peribadi sejak awal: tidak ada yang dimuat naik melainkan anda memilih Terbitkan atau Notion."
+ },
+ "g_help": {
+  "message": "Perlukan bantuan?"
+ },
+ "g_privacy": {
+  "message": "Privasi"
+ },
+ "pv_open": {
+  "message": "Buka pratonton penuh"
+ },
+ "pv_download": {
+  "message": "Muat turun"
+ },
+ "pv_include": {
+  "message": "Sertakan"
+ },
+ "pv_meta": {
+  "message": "Tajuk & metadata"
+ },
+ "pv_yours": {
+  "message": "Mesej anda"
+ },
+ "pv_ai": {
+  "message": "Mesej AI"
+ },
+ "t_saved_pdf": {
+  "message": "Disimpan sebagai PDF"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "Balasan"
+ },
+ "m_s_whole": {
+  "message": "Seluruh sembang"
+ },
+ "m_s_copy": {
+  "message": "Salin"
+ },
+ "m_s_preview": {
+  "message": "Pratonton"
+ },
+ "m_s_chat": {
+  "message": "Sembang"
+ },
+ "m_s_code": {
+  "message": "Kod"
+ },
+ "m_s_prompts": {
+  "message": "Prompt saya"
+ },
+ "m_s_update": {
+  "message": "Kemas kini"
+ },
+ "m_s_new": {
+  "message": "Laman baharu"
+ },
+ "t_guest": {
+  "message": "Aktif hingga $1 · pautan disalin"
+ },
+ "t_keep": {
+  "message": "Simpan"
+ },
+ "t_kept": {
+  "message": "Disimpan ke akaun anda"
+ },
+ "t_expired": {
+  "message": "Pautan ini telah tamat tempoh. Terbitkan semula."
+ },
+ "p_guest": {
+  "message": "Tiada akaun? Pautan anda berfungsi selama 30 minit. Sambung Fylo.Host untuk menyimpannya dan mengemas kininya nanti."
+ },
+ "r_ask": {
+  "message": "Anda telah menggunakan ChatSave $1 kali. Mahu beri penilaian?"
+ },
+ "r_rate": {
+  "message": "Nilai ChatSave"
+ },
+ "r_later": {
+  "message": "Bukan sekarang"
+ },
+ "r_report": {
+  "message": "Laporkan masalah"
+ }
+}

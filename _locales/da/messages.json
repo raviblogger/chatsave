@@ -1,0 +1,449 @@
+{
+ "extName": {
+  "message": "ChatSave: eksportér AI-chats – ChatGPT, Claude, Gemini til PDF, MD m.m."
+ },
+ "extDesc": {
+  "message": "Eksportér ChatGPT, Claude, Gemini, Grok, DeepSeek m.fl. til PDF, Word, Markdown, Notion. Gratis, ingen konto."
+ },
+ "m_head_reply": {
+  "message": "Eksportér dette svar"
+ },
+ "m_md": {
+  "message": "Gem som Markdown"
+ },
+ "m_copy": {
+  "message": "Kopiér som Markdown"
+ },
+ "m_docx": {
+  "message": "Gem som Word (.docx)"
+ },
+ "m_pdf": {
+  "message": "Gem som PDF"
+ },
+ "m_html": {
+  "message": "Gem som webside (HTML)"
+ },
+ "m_txt": {
+  "message": "Gem som tekst"
+ },
+ "m_json": {
+  "message": "Gem som JSON"
+ },
+ "m_notion": {
+  "message": "Synkronisér med Notion"
+ },
+ "m_pubpage": {
+  "message": "Udgiv som webside"
+ },
+ "m_pubcode": {
+  "message": "Udgiv koden som et live-website"
+ },
+ "m_updcode": {
+  "message": "Opdater live-websitet"
+ },
+ "m_prompts": {
+  "message": "Medtag mine prompts"
+ },
+ "m_asnew": {
+  "message": "Udgiv som nyt website"
+ },
+ "b_publish": {
+  "message": "Udgiv"
+ },
+ "b_publishing": {
+  "message": "Udgiver…"
+ },
+ "b_pub_title": {
+  "message": "Udgiv denne kode som et live-website på Fylo.Host"
+ },
+ "t_notpage": {
+  "message": "Denne kode er ikke en HTML-webside, så der er intet at udgive."
+ },
+ "t_pubfail": {
+  "message": "Udgivelsen mislykkedes"
+ },
+ "t_empty": {
+  "message": "Intet at eksportere endnu. Chatten ser tom ud."
+ },
+ "t_saved_md": {
+  "message": "Gemt som Markdown"
+ },
+ "t_copied_md": {
+  "message": "Markdown kopieret"
+ },
+ "t_saved_txt": {
+  "message": "Gemt som tekst"
+ },
+ "t_saved_json": {
+  "message": "Gemt som JSON"
+ },
+ "t_saved_docx": {
+  "message": "Gemt som Word"
+ },
+ "t_saved_html": {
+  "message": "Gemt som webside"
+ },
+ "t_notion_sending": {
+  "message": "Sender til Notion…"
+ },
+ "t_notion_fail": {
+  "message": "Synkronisering med Notion mislykkedes"
+ },
+ "t_notion_saved": {
+  "message": "Gemt i Notion ($1 blokke)"
+ },
+ "t_print_fail": {
+  "message": "Udskriftsvisningen kunne ikke åbnes"
+ },
+ "t_pdf_hint": {
+  "message": "Vælg \"Gem som PDF\" i udskriftsvinduet"
+ },
+ "t_export_fail": {
+  "message": "Eksporten mislykkedes"
+ },
+ "t_publishing_site": {
+  "message": "Udgiver website…"
+ },
+ "t_publishing_page": {
+  "message": "Udgiver side…"
+ },
+ "t_pending": {
+  "message": "Venter på din godkendelse · AI Safe Mode er slået til, så ændringen er ikke live endnu. Godkend den i dit Fylo-dashboard, så går den live på denne adresse."
+ },
+ "t_open_preview": {
+  "message": "Åbn forhåndsvisning"
+ },
+ "t_approve": {
+  "message": "Godkend i Fylo"
+ },
+ "t_updated": {
+  "message": "Dit website er opdateret · Samme adresse, ny version · link kopieret"
+ },
+ "t_published": {
+  "message": "Udgivet · link kopieret"
+ },
+ "t_open": {
+  "message": "Åbn"
+ },
+ "t_close": {
+  "message": "Luk"
+ },
+ "t_plans": {
+  "message": "Se abonnementer"
+ },
+ "t_loading": {
+  "message": "Indlæser hele chatten… $1 beskeder"
+ },
+ "e_not_connected": {
+  "message": "Ikke forbundet til Fylo.Host"
+ },
+ "e_plan": {
+  "message": "Grænsen for dit Fylo-abonnement er nået."
+ },
+ "e_rate": {
+  "message": "For mange forespørgsler. Prøv igen om et minut."
+ },
+ "e_signin": {
+  "message": "Login blev afbrudt. Prøv igen."
+ },
+ "e_notion_nc": {
+  "message": "Ikke forbundet til Notion"
+ },
+ "e_notion_token": {
+  "message": "Tilføj først dit Notion-token i ChatSave-vinduet."
+ },
+ "e_notion_parent": {
+  "message": "Vælg en side til Notion-eksport i ChatSave-vinduet."
+ },
+ "p_tab_export": {
+  "message": "Eksportér"
+ },
+ "p_tab_connect": {
+  "message": "Forbind"
+ },
+ "p_tab_settings": {
+  "message": "Indstillinger"
+ },
+ "p_save_chat": {
+  "message": "Gem hele chatten"
+ },
+ "p_word": {
+  "message": "Word"
+ },
+ "p_md": {
+  "message": "Markdown"
+ },
+ "p_pdf": {
+  "message": "PDF"
+ },
+ "p_web": {
+  "message": "Webside"
+ },
+ "p_text": {
+  "message": "Tekst"
+ },
+ "p_json": {
+  "message": "JSON"
+ },
+ "p_works": {
+  "message": "Virker på"
+ },
+ "p_diag": {
+  "message": "Kopiér sidediagnostik"
+ },
+ "p_diag_done": {
+  "message": "Diagnostik kopieret"
+ },
+ "p_open_chat": {
+  "message": "Åbn en AI-chat"
+ },
+ "p_reload": {
+  "message": "Genindlæs chatfanen"
+ },
+ "p_no_msgs": {
+  "message": "Ingen beskeder endnu"
+ },
+ "p_msgs": {
+  "message": "$1 beskeder"
+ },
+ "p_fylo_desc": {
+  "message": "Udgiv en chat som webside, eller koden i et svar som et live-website."
+ },
+ "p_connect": {
+  "message": "Forbind"
+ },
+ "p_disconnect": {
+  "message": "Afbryd"
+ },
+ "p_connected": {
+  "message": "Forbundet"
+ },
+ "p_not_connected": {
+  "message": "Ikke forbundet"
+ },
+ "p_notion_desc": {
+  "message": "Opret en intern integration på notion.so/my-integrations, del en side med den, og indsæt dens token. (Notion: ••• → More → Connections → Add connection)"
+ },
+ "p_save_under": {
+  "message": "Gem under"
+ },
+ "p_choose_page": {
+  "message": "Vælg en side…"
+ },
+ "p_loading_pages": {
+  "message": "Indlæser sider…"
+ },
+ "p_no_pages": {
+  "message": "Ingen sider er delt med integrationen"
+ },
+ "p_paste_token": {
+  "message": "Indsæt dit Notion-integrationstoken"
+ },
+ "p_token_rejected": {
+  "message": "Notion afviste tokenet"
+ },
+ "p_no_pages_yet": {
+  "message": "Forbundet, men ingen sider er delt med integrationen endnu"
+ },
+ "p_wrong": {
+  "message": "Noget gik galt"
+ },
+ "p_show_menu": {
+  "message": "Vis i eksportmenuen"
+ },
+ "p_pub_web": {
+  "message": "Udgiv webside"
+ },
+ "p_pub_code": {
+  "message": "Udgiv kode"
+ },
+ "p_keep_one": {
+  "message": "Behold mindst ét punkt i menuen"
+ },
+ "p_filename": {
+  "message": "Filnavn"
+ },
+ "p_filename_hint": {
+  "message": "Brug {title} {date} {time} {source}"
+ },
+ "p_theme": {
+  "message": "Sidetema"
+ },
+ "p_light": {
+  "message": "Lyst"
+ },
+ "p_dark": {
+  "message": "Mørkt"
+ },
+ "p_auto": {
+  "message": "Som systemet"
+ },
+ "p_author": {
+  "message": "Dit navn på sider"
+ },
+ "p_optional": {
+  "message": "valgfrit"
+ },
+ "p_privacy": {
+  "message": "Alt laves i din browser. Intet uploades, medmindre du udgiver."
+ },
+ "pr_nothing": {
+  "message": "Intet at udskrive. Gå tilbage til chatten, og prøv igen."
+ },
+ "g_title": {
+  "message": "Velkommen til ChatSave"
+ },
+ "g_eyebrow": {
+  "message": "Installeret og klar"
+ },
+ "g_h1": {
+  "message": "Tak, fordi du installerede ChatSave"
+ },
+ "g_lead": {
+  "message": "Gem enhver AI-chat som PDF, Word, Markdown og mere med ét klik. Alt sker i din browser."
+ },
+ "g_open": {
+  "message": "Åbn $1"
+ },
+ "g_pin_h": {
+  "message": "Fastgør den først på værktøjslinjen"
+ },
+ "g_pin_p": {
+  "message": "Klik på puslespilsikonet øverst til højre i Chrome og derefter på nålen ved ChatSave."
+ },
+ "g_how": {
+  "message": "Sådan gemmer du en chat"
+ },
+ "g_s1_h": {
+  "message": "Åbn en chat"
+ },
+ "g_s1_p": {
+  "message": "I ChatGPT, Claude, Gemini, Grok, DeepSeek, Perplexity, Copilot m.fl."
+ },
+ "g_s2_h": {
+  "message": "Hele chatten: ikonet på værktøjslinjen"
+ },
+ "g_s2_p": {
+  "message": "Klik på ChatSave på værktøjslinjen. Vælg PDF, Word, Markdown, Webside, Tekst eller JSON på fanen Eksportér."
+ },
+ "g_s3_h": {
+  "message": "Ét svar: eksportikonet"
+ },
+ "g_s3_p": {
+  "message": "Under hvert AI-svar, ved siden af Kopiér, gemmer eksportikonet svaret, kopierer det eller sender det til Notion."
+ },
+ "g_tip": {
+  "message": "PDF-filer downloades med det samme. Hvis udskriftsvinduet åbner i stedet, skal du vælge \"Gem som PDF\"."
+ },
+ "g_more": {
+  "message": "Mere du kan gøre"
+ },
+ "g_pub_h": {
+  "message": "Udgiv på nettet"
+ },
+ "g_pub_p": {
+  "message": "HTML-kode i et svar får en Udgiv-knap. Udgiver du igen fra samme chat, opdateres samme link."
+ },
+ "g_notion_h": {
+  "message": "Synkronisér med Notion"
+ },
+ "g_notion_p": {
+  "message": "Indsæt et Notion-integrationstoken på fanen Forbind, og vælg en side, chats skal gemmes under."
+ },
+ "g_set_h": {
+  "message": "Gør den til din egen"
+ },
+ "g_set_p": {
+  "message": "På fanen Indstillinger vælger du, hvad eksportmenuen viser, filnavnet, sidetemaet og dit navn på sider."
+ },
+ "g_clip": {
+  "message": "Hvis Chrome beder om at se din udklipsholder, skal du klikke på Tillad. ChatSave bruger den kun til at læse den kode, du udgiver, og til at kopiere dit nye link."
+ },
+ "g_private": {
+  "message": "Privat fra starten: intet uploades, medmindre du vælger Udgiv eller Notion."
+ },
+ "g_help": {
+  "message": "Brug for hjælp?"
+ },
+ "g_privacy": {
+  "message": "Privatliv"
+ },
+ "pv_open": {
+  "message": "Åbn fuld forhåndsvisning"
+ },
+ "pv_download": {
+  "message": "Download"
+ },
+ "pv_include": {
+  "message": "Medtag"
+ },
+ "pv_meta": {
+  "message": "Titel og metadata"
+ },
+ "pv_yours": {
+  "message": "Dine beskeder"
+ },
+ "pv_ai": {
+  "message": "AI-beskeder"
+ },
+ "t_saved_pdf": {
+  "message": "Gemt som PDF"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "m_s_reply": {
+  "message": "Svar"
+ },
+ "m_s_whole": {
+  "message": "Hele chatten"
+ },
+ "m_s_copy": {
+  "message": "Kopiér"
+ },
+ "m_s_preview": {
+  "message": "Vis"
+ },
+ "m_s_chat": {
+  "message": "Chat"
+ },
+ "m_s_code": {
+  "message": "Kode"
+ },
+ "m_s_prompts": {
+  "message": "Mine prompts"
+ },
+ "m_s_update": {
+  "message": "Opdater"
+ },
+ "m_s_new": {
+  "message": "Nyt site"
+ },
+ "t_guest": {
+  "message": "Live indtil $1 · link kopieret"
+ },
+ "t_keep": {
+  "message": "Behold det"
+ },
+ "t_kept": {
+  "message": "Gemt på din konto"
+ },
+ "t_expired": {
+  "message": "Linket er udløbet. Udgiv igen."
+ },
+ "p_guest": {
+  "message": "Ingen konto? Dit link virker i 30 minutter. Forbind Fylo.Host for at beholde det og opdatere det senere."
+ },
+ "r_ask": {
+  "message": "Du har brugt ChatSave $1 gange. Vil du bedømme den?"
+ },
+ "r_rate": {
+  "message": "Bedøm ChatSave"
+ },
+ "r_later": {
+  "message": "Ikke nu"
+ },
+ "r_report": {
+  "message": "Rapportér et problem"
+ }
+}
