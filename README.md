@@ -55,7 +55,7 @@ All text the extension shows (menu, messages, popup, guide page, store name and 
 
 ## Tests
 
-`node tests/e2e.js` loads a copy of the extension in Chrome (pointed at `tests/mock-fylo.js`) on a fake claude.ai chat. Needs `playwright`; set `CHROME_PATH` to use a local Chrome.
+`tests/*.test.cjs` run the real extension on fake chat pages; see `tests/README.md`. `tests/e2e.js` is from 1.0.5 and fails on the current menu.
 
 ## Formats
 
