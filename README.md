@@ -14,6 +14,7 @@ No build step, no bundler, no server. Load the folder and go.
    - Under each reply, a new **Export** icon appears beside **Copy**.
    - HTML code in a reply gets a **Publish** button.
    - The toolbar popup exports the current chat, holds settings, and connects Fylo.
+   - **Show in the Export menu** (popup) picks which items the in-chat menu lists (`hiddenItems` in `chrome.storage.sync`).
 
 Works in Edge and Brave the same way.
 
@@ -23,25 +24,38 @@ Works in Edge and Brave the same way.
 manifest.json
 src/shared/model.js         Conversation / Message / Block data model (platform-neutral)
 src/shared/selectors.js     Every site's DOM selectors, in one place
-src/shared/{i18n,sites,zip}.js   Translations, the supported-site list, ZIP writer
+src/shared/{sites,zip}.js   The supported-site list, ZIP writer
 src/content/parser.js       DOM → model, driven by the platform entry from selectors.js
 src/content/ui.js           Injected button, menu, toasts
 src/content/content.css
 src/content/main.js         Wiring: observe DOM, run exports, call background
 src/content/{grok,copilot}.js        Site-specific code and file capture (copilot.js also covers Kimi)
 src/content/{gemini,qwen}-page.js    Page-side helpers for Gemini and Qwen
-src/export/{inline,markdown,text,json,html,docx,pdf,download}.js   docx.js = OOXML + tiny ZIP writer, no library
+src/export/{inline,markdown,text,json,html,docx,download}.js   docx.js = OOXML + tiny ZIP writer, no library
 src/bg/notion.js            Notion sync (model → Notion blocks, batched appends)
 src/bg/service-worker.js    Fylo OAuth 2.1 (PKCE + dynamic registration), publish API, print tab
-src/print/print.{html,css,js}   Preview page; also prints text the PDF fonts can't draw
+src/export/pdf.js           PDF built in the page with pdfmake (no print window)
+src/print/print.{html,css,js}  Full preview page: the chat as it prints, Download buttons, Include switches
+lib/pdfmake.min.js          pdfmake 0.2.23 (MIT, see lib/pdfmake.LICENSE), loaded only when a PDF is made
+lib/marked.umd.js           marked 15 (MIT, see lib/marked.LICENSE.md): turns Claude's Markdown into blocks, loaded only for a whole-chat Claude export
+lib/pdf-fonts.js            Fonts for it: Roboto (Apache-2.0) with symbols from DejaVu Sans, DejaVu Sans Mono subset (Bitstream Vera licence, see lib/dejavu.LICENSE)
 src/popup/popup.{html,css,js}
-src/welcome/                Guide shown after install
-lib/                        pdfmake and the PDF fonts
-_locales/                   52 languages
+src/welcome/welcome.{html,css}  Guide page, opened once on install
+src/shared/i18n.js          Fills extension pages from _locales
+_locales/<code>/messages.json  UI text, 52 languages
+tests/e2e.js, tests/mock-fylo.js   End-to-end test: real Chrome + the extension against a mock Fylo
 icons/
 ```
 
 Exporters consume the model, never the DOM, so a new site needs a `selectors` entry and a `content_scripts` match.
+
+## Languages
+
+All text the extension shows (menu, messages, popup, guide page, store name and description) comes from `_locales/<code>/messages.json`, in the 52 languages the Chrome Web Store supports. Chrome picks the one matching the browser's language; Arabic, Hebrew and Persian lay out right to left. Exported files (Markdown, Word, HTML, PDF) keep their labels in English.
+
+## Tests
+
+`node tests/e2e.js` loads a copy of the extension in Chrome (pointed at `tests/mock-fylo.js`) on a fake claude.ai chat. Needs `playwright`; set `CHROME_PATH` to use a local Chrome.
 
 ## Formats
 
@@ -51,11 +65,11 @@ Exporters consume the model, never the DOM, so a new site needs a `selectors` en
 | Copy as Markdown | client | clipboard |
 | Word | client | Real `.docx` (OOXML written in JS, store-only ZIP). Title, headings, lists with restart numbering, code with shading, tables, hyperlinks. Verified with python-docx and LibreOffice. |
 | Sync to Notion | Notion API | Connection token pasted in the popup; pick a parent page. Headings, lists, code (with language), quotes, tables, images (external), dividers. Batched 100 blocks per request. |
-| PDF | client | Downloads directly (pdfmake). Text the bundled fonts can't draw (CJK, Arabic, Indic) opens the print page instead. No server. |
+| PDF | client | Built in the page with pdfmake and downloaded straight away: A4, compact layout, dark code blocks, "Exported with ChatSave · n / N" footer. Each reply shows the AI site's own favicon, read from the page at export time (a sparkle if the site's icon can't be read); your messages show a person icon. The page export and full preview use the same icons. Emoji are dropped. Chats with text the bundled fonts can't draw (Chinese, Japanese, Korean, Arabic, Indic scripts…) open the full preview with the print window instead, where Chrome's own fonts draw them. Images in the chat (your pasted screenshots and images the AI sends) are fetched with your login and embedded, so the PDF, preview and web page show them; one that can't be fetched shows its file name. No server. |
 | HTML | client | Self-contained share page (same design as the Fylo publish). |
 | Text / JSON | client | JSON includes the full block model. |
-| Publish as web page | Fylo | Chat → `index.html` → `POST /api/v1/sites`. Re-publishing the same chat does `PUT /api/v1/sites/:id` so the URL stays. |
-| Publish code as a live site | Fylo | Shown only when the reply contains an HTML code block or artifact code. |
+| Publish as web page | Fylo | Chat → `index.html` → `POST /api/v1/sites`. Re-publishing the same chat does `PUT /api/v1/sites/:id` so the URL stays (menu reads **Update web page**; **Publish as a new site** skips it). Chats are remembered in `fylo.sites` by a SHA-256 of origin + path, never the raw URL. With AI Safe Mode on, the PUT returns 202 and the toast says the change waits for approval. |
+| Publish code as a live site | Fylo | Shown only when the reply contains an HTML code block or artifact code. HTML code blocks also get an indigo **Publish** pill in their own toolbar (placed like Fylo Deployer's; hidden where Fylo Deployer already shows one). |
 
 Tool-use chips and thinking summaries are skipped, and any text Claude renders in stacked duplicate layers is collapsed. For whole-chat exports the extension first scrolls to the top until no more turns load, since Claude lazy-loads older messages.
 
@@ -103,3 +117,7 @@ Open DevTools on a chat, inspect a reply, and add the new stable attribute (`dat
 
 1. Message selection UI (checkboxes + Shift-click range) for partial exports.
 2. Firefox build (MV3 with `browser_specific_settings`), Edge Add-ons listing.
+
+## Claude whole-chat exports
+
+claude.ai keeps only the messages near the screen in the page. A whole-chat export (toolbar icon, or "Export whole chat" in a reply's menu) therefore reads the conversation from claude.ai's own API with your login: `/api/organizations/{org}/chat_conversations/{id}`, following the branch you're viewing. That gives every message, the chat's title, the model and each message's time; text parts only (no tool calls, tool output or thinking). If the API read fails, ChatSave falls back to scrolling the page. Exporting a single reply still reads the page.
